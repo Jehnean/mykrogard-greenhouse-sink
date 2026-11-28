@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Mykrogard Greenhouse Sink 3D CAD - Install Sequence, Sharpie Cuts &amp; Structural Supports</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --primary-soft: rgba(26, 115, 232, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.14);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --rose: #dc2626;
+      --rose-soft: rgba(220, 38, 38, 0.13);
+      --fuchsia: #c026d3;
+      --fuchsia-soft: rgba(192, 38, 211, 0.13);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c2e;
+        --surface-alt: #1e293b;
+        --border: #334155;
+        --border-soft: #243247;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #60a5fa;
+        --primary-soft: rgba(96, 165, 250, 0.16);
+        --emerald: #34d399;
+        --emerald-soft: rgba(52, 211, 153, 0.16);
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.16);
+        --rose: #f87171;
+        --rose-soft: rgba(248, 113, 113, 0.16);
+        --fuchsia: #e879f9;
+        --fuchsia-soft: rgba(232, 121, 249, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--fg);
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    #rootWrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 6px 0;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    #topBar {
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .grp {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .sep { color: var(--border); margin: 0 2px; }
+    button {
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.25;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    button:hover { border-color: var(--primary); color: var(--fg); }
+    button.btn-primary {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    button.btn-emerald {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    button.btn-amber {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 600;
+    }
+    button.btn-rose {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-weight: 600;
+    }
+    button.btn-fuchsia {
+      border-color: var(--fuchsia);
+      background: var(--fuchsia-soft);
+      color: var(--fuchsia);
+      font-weight: 600;
+    }
+    button.btn-fuchsia-on {
+      border-color: var(--fuchsia);
+      background: #a21caf;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    button.btn-solid {
+      border-color: var(--primary);
+      background: var(--surface);
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .chk input { margin: 0; accent-color: var(--primary); cursor: pointer; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    #zoomReadout { width: 38px; text-align: center; color: var(--muted); font-size: 11px; }
+
+    #mainGrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    #mainGrid.wide { grid-template-columns: 1fr; }
+    #mainGrid.wide #sidePane { display: none; }
+    @media (max-width: 820px) {
+      #mainGrid { grid-template-columns: 1fr; }
+      #sidePane { height: auto !important; max-height: 360px; }
+    }
+    #canvasPane {
+      position: relative;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      height: 430px;
+    }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .hud-top {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      pointer-events: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+    .pill {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+    .pill-hot { background: rgba(220, 38, 38, 0.92); }
+    .pill-cold { background: rgba(37, 99, 235, 0.92); }
+    .pill-ok { background: rgba(5, 150, 105, 0.92); }
+    .pill-warn { background: rgba(217, 119, 6, 0.94); }
+    #measHud {
+      position: absolute;
+      top: 34px;
+      left: 10px;
+      pointer-events: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f5d0fe;
+      border: 1px solid rgba(232, 121, 249, 0.65);
+    }
+    .hidden { display: none !important; }
+    .hud-bottom {
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      pointer-events: none;
+      font-size: 11px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    #sidePane {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      height: 430px;
+      min-width: 0;
+    }
+    .stepper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11.5px;
+    }
+    #stepList {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+    #stepList::-webkit-scrollbar { width: 5px; }
+    #stepList::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--fg);
+    }
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-btn.active .step-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .step-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    #stepDetail {
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 9px 10px;
+      font-size: 11.5px;
+      line-height: 1.42;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .detail-seal {
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--emerald);
+      font-size: 11px;
+    }
+    .detail-cut {
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      font-size: 11px;
+      color: var(--fg);
+    }
+
+    #legendBar {
+      padding-top: 5px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+  </style>
+</head>
+<body>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;background:#0f172a;color:#f1f5f9;font-size:12px;border-bottom:1px solid #334155;">
+  <a href="../" style="color:#60a5fa;text-decoration:none;font-weight:600;">&larr; Mykrogard Greenhouse Sink Portal</a>
+  <span style="color:#94a3b8;font-family:ui-monospace,monospace;">Master 3D Sink Install, Sharpie Cuts & Supports</span>
+</div>
+  <div id="rootWrap">
+    <!-- Top Control Strip -->
+    <div id="topBar" class="bar">
+      <div class="grp">
+        <button id="btnAllSteps" class="btn-emerald" title="Show complete installed sink, cuts, supports, AAV and Waterdrop RO">Full Sink (All 8 Steps)</button>
+        <button id="btnStepPrev" title="Previous install step">&larr; Prev</button>
+        <span id="stepCounter" class="mono" style="font-size:11px; color:var(--muted); padding:0 2px;">Step 8/8</span>
+        <button id="btnStepNext" title="Next install step">Next &rarr;</button>
+        <span class="sep">|</span>
+        <button data-v="iso" class="vbtn btn-solid">3D Iso</button>
+        <button data-v="drawBot" class="vbtn btn-rose" title="Top-down Sharpie marking template for 4 in. Bottom Shelf">Draw Bottom Cuts</button>
+        <button data-v="drawMid" class="vbtn btn-amber" title="Top-down Sharpie marking template for 16.5 in. Middle Shelf (1 in. rear inset)">Draw Mid Cuts</button>
+        <button data-v="supports" class="vbtn btn-emerald" title="Low underside angle showing 5 in. intact bridge, 3-1/8 in. paver block, L-legs & wall brackets">Under-Shelf Supports</button>
+        <button data-v="aav" class="vbtn" title="Close-up of trimmed tailpiece, AirGap, Dearborn P-trap above shelf, and RAGNAR20 AAV">AAV / DWV</button>
+        <button data-v="front" class="vbtn">Front</button>
+        <button data-v="side" class="vbtn">Left Side</button>
+      </div>
+
+      <div class="grp">
+        <label class="chk" title="Overlay red cut-waste zones and Sharpie tape-measure lines on steel shelves"><input id="chkSharpie" type="checkbox" checked /><span>Sharpie Cuts</span></label>
+        <label class="chk" title="Show 4 corner pavers, 3-1/8 in. center support block, intact green factory lips, and wall anti-tip brackets"><input id="chkSupports" type="checkbox" checked /><span>Supports</span></label>
+        <label class="chk"><input id="chkCabinet" type="checkbox" checked /><span>Cabinet</span></label>
+        <label class="chk"><input id="chkMidShelf" type="checkbox" checked /><span>16.5" Shelf</span></label>
+        <label class="chk"><input id="chkDoors" type="checkbox" /><span>Doors</span></label>
+        <label class="chk"><input id="chkLabels" type="checkbox" checked /><span>Labels</span></label>
+        <label class="chk"><input id="chkRuler" type="checkbox" checked /><span>Inches</span></label>
+        <span class="sep">|</span>
+        <button id="btnMeasure" class="btn-fuchsia" title="Snap-to-point 3D tape measure (Shortcut: M)">Measure (M)</button>
+        <button id="btnClearMeas" class="hidden" title="Clear measurements (Esc)">Clear</button>
+        <button id="zoomOut" title="Zoom out">&minus;</button>
+        <span id="zoomReadout" class="mono">100%</span>
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="resetView" title="Reset camera">Reset</button>
+        <button id="togglePanel" title="Expand 3D canvas">Wide</button>
+        <button id="btnFull" class="btn-solid" title="Full Screen">Full Screen</button>
+      </div>
+    </div>
+
+    <!-- Main CAD Viewport + 8-Step Sink Install / Sharpie / Support Guide -->
+    <div id="mainGrid">
+      <div id="canvasPane">
+        <canvas id="cad"></canvas>
+        <div class="hud-top">
+          <span class="pill pill-hot">HOT = LEFT</span>
+          <span class="pill pill-cold">COLD = RIGHT</span>
+          <span id="statusBadge" class="pill pill-ok">FULL SINK + SHARPIE CUTS + ZERO-WOOD SUPPORTS</span>
+        </div>
+        <div id="measHud" class="hidden mono">
+          Measure ON: hover any Sharpie corner, support block, or pipe &rarr; click Point A &rarr; Point B
+        </div>
+        <div class="hud-bottom">
+          Exact inches &middot; Drag: orbit &middot; Wheel/Pinch: zoom (up to 4.5x) &middot; Shift/Right-drag: pan &middot; M: tape measure
+        </div>
+      </div>
+
+      <div id="sidePane">
+        <div class="stepper-head">
+          <strong>Sink Install, Sharpie Cuts &amp; Support Guide</strong>
+          <span class="mono" style="color:var(--muted);">IKEA 205.232.77</span>
+        </div>
+        <div id="stepList"></div>
+        <div id="stepDetail"></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div id="legendBar" class="bar">
+      <div class="grp" style="gap:10px;">
+        <span><span class="sw" style="background:#ef4444; opacity:0.55; border:1px solid #ef4444;"></span>Sharpie Cut &amp; Remove</span>
+        <span><span class="sw" style="background:#10b981;"></span>Intact Factory Lip (5" Bridge) &amp; Supports</span>
+        <span><span class="sw" style="background:#f59e0b;"></span>YANRUIPRO EPDM Edge Trim</span>
+        <span><span class="sw" style="background:#64748b;"></span>Zero-Wood Paver / FOAMGLAS Support</span>
+        <span><span class="sw" style="background:#dc2626;"></span>1/2" Hot PEX</span>
+        <span><span class="sw" style="background:#2563eb;"></span>1/2" Cold PEX</span>
+        <span><span class="sw" style="background:#38bdf8;"></span>RO Pure ("F")</span>
+        <span><span class="sw" style="background:#f97316;"></span>RO Waste ("W")</span>
+        <span><span class="sw" style="background:#1e293b; border:1px solid #f59e0b;"></span>ABS DWV + AAV</span>
+      </div>
+      <span class="mono">Stops @ 20" AFF (1 Gentle 4" Braid Loop) &middot; Mid Shelf 1" Rear Inset</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TRUE SOLID-POLYGON 3D CAD ENGINE (Exact Real-World Inches)
+    //   X: 0" = North concrete wall -> negative LEFT (-34.875" = cabinet left edge)
+    //   Y: 0" = Finished paver floor -> positive UP (4" bot shelf, 16.5" mid shelf, 36.25" top)
+    //   Z: 0" = West concrete wall -> positive FORWARD (+24.3" = cabinet front)
+    //   Zero external CDN dependencies - works identically offline, mobile & GitHub Pages!
+    // =========================================================================
+    const V3 = {
+      add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]],
+      sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]],
+      mul: (a, s) => [a[0]*s, a[1]*s, a[2]*s],
+      dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
+      cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+      len: a => Math.hypot(a[0], a[1], a[2]),
+      norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+    };
+
+    const MATS = {
+      concrete:   { rgb: [164, 170, 178], spec: 0.05, alpha: 0.30, stroke: 'rgba(100,116,139,0.22)' },
+      concreteSd: { rgb: [148, 155, 165], spec: 0.05, alpha: 0.24, stroke: 'rgba(100,116,139,0.20)' },
+      footing:    { rgb: [132, 138, 148], spec: 0.06, alpha: 0.62, stroke: 'rgba(71,85,105,0.42)' },
+      dirt:       { rgb: [112, 94, 76],   spec: 0.04, alpha: 0.26, stroke: null },
+      foamBlue:   { rgb: [37, 99, 235],   spec: 0.12, alpha: 0.50, stroke: null },
+      paverPad:   { rgb: [120, 130, 142], spec: 0.08, alpha: 0.88, stroke: 'rgba(51,65,85,0.55)' },
+      centerBlk:  { rgb: [16, 185, 129],  spec: 0.20, alpha: 0.92, stroke: 'rgba(4,120,87,0.80)' },
+      lipGood:    { rgb: [16, 185, 129],  spec: 0.25, alpha: 0.96, stroke: 'rgba(6,95,70,0.80)' },
+      wasteCut:   { rgb: [239, 68, 68],   spec: 0.10, alpha: 0.44, stroke: 'rgba(220,38,38,0.92)' },
+      bracketSS:  { rgb: [203, 213, 225], spec: 0.62, alpha: 1.0,  stroke: 'rgba(15,118,110,0.75)' },
+      heaterWht:  { rgb: [242, 245, 249], spec: 0.28, alpha: 0.95, stroke: 'rgba(100,116,139,0.45)' },
+      heaterTrim: { rgb: [30, 41, 59],    spec: 0.32, alpha: 1.0,  stroke: null },
+      brass:      { rgb: [212, 170, 62],  spec: 0.60, alpha: 1.0,  stroke: 'rgba(113,63,18,0.45)' },
+      brassBright:{ rgb: [236, 198, 92],  spec: 0.72, alpha: 1.0,  stroke: 'rgba(113,63,18,0.35)' },
+      chrome:     { rgb: [218, 226, 236], spec: 0.75, alpha: 1.0,  stroke: 'rgba(71,85,105,0.45)' },
+      ss:         { rgb: [188, 198, 210], spec: 0.65, alpha: 1.0,  stroke: 'rgba(71,85,105,0.38)' },
+      ssDark:     { rgb: [130, 140, 152], spec: 0.45, alpha: 1.0,  stroke: 'rgba(51,65,85,0.35)' },
+      braid:      { rgb: [168, 178, 190], spec: 0.58, alpha: 1.0,  stroke: 'rgba(71,85,105,0.55)' },
+      redValve:   { rgb: [220, 38, 38],   spec: 0.35, alpha: 1.0,  stroke: 'rgba(127,29,29,0.50)' },
+      blueValve:  { rgb: [37, 99, 235],   spec: 0.35, alpha: 1.0,  stroke: 'rgba(30,58,138,0.50)' },
+      pexWhite:   { rgb: [236, 240, 246], spec: 0.30, alpha: 1.0,  stroke: 'rgba(100,116,139,0.45)' },
+      pexBlue:    { rgb: [37, 99, 235],   spec: 0.36, alpha: 1.0,  stroke: 'rgba(30,58,138,0.55)' },
+      pexRed:     { rgb: [220, 38, 38],   spec: 0.36, alpha: 1.0,  stroke: 'rgba(127,29,29,0.55)' },
+      pexRing:    { rgb: [248, 250, 252], spec: 0.25, alpha: 1.0,  stroke: 'rgba(100,116,139,0.55)' },
+      tapeBlue:   { rgb: [56, 189, 248],  spec: 0.20, alpha: 1.0,  stroke: 'rgba(2,132,199,0.65)' },
+      gasketClr:  { rgb: [230, 244, 255], spec: 0.40, alpha: 0.90, stroke: 'rgba(148,163,184,0.6)' },
+      conduit:    { rgb: [100, 112, 126], spec: 0.22, alpha: 0.85, stroke: 'rgba(51,65,85,0.5)' },
+      cabFrame:   { rgb: [38, 46, 58],    spec: 0.28, alpha: 0.92, stroke: 'rgba(15,23,42,0.55)' },
+      cabShelf:   { rgb: [56, 66, 80],    spec: 0.25, alpha: 0.84, stroke: 'rgba(15,23,42,0.55)' },
+      midShelf:   { rgb: [72, 86, 104],   spec: 0.25, alpha: 0.78, stroke: 'rgba(15,23,42,0.55)' },
+      cabTop:     { rgb: [198, 206, 216], spec: 0.55, alpha: 0.42, stroke: 'rgba(100,116,139,0.48)' },
+      cabPanel:   { rgb: [44, 52, 66],    spec: 0.22, alpha: 0.24, stroke: 'rgba(71,85,105,0.40)' },
+      sinkBowl:   { rgb: [176, 186, 198], spec: 0.52, alpha: 0.48, stroke: 'rgba(71,85,105,0.52)' },
+      notchTrim:  { rgb: [245, 158, 11],  spec: 0.25, alpha: 1.0,  stroke: 'rgba(146,64,14,0.75)' },
+      roUnit:     { rgb: [244, 247, 251], spec: 0.30, alpha: 0.90, stroke: 'rgba(100,116,139,0.55)' },
+      roFace:     { rgb: [34, 44, 60],    spec: 0.35, alpha: 0.94, stroke: 'rgba(15,23,42,0.5)' },
+      peWhite:    { rgb: [244, 248, 252], spec: 0.25, alpha: 1.0,  stroke: 'rgba(100,116,139,0.4)' },
+      pePure:     { rgb: [56, 189, 248],  spec: 0.35, alpha: 1.0,  stroke: 'rgba(3,105,161,0.5)' },
+      peWaste:    { rgb: [249, 115, 22],  spec: 0.35, alpha: 1.0,  stroke: 'rgba(154,52,18,0.5)' },
+      matteBlack: { rgb: [32, 36, 44],    spec: 0.28, alpha: 1.0,  stroke: 'rgba(15,23,42,0.6)' },
+      absBlack:   { rgb: [26, 30, 38],    spec: 0.30, alpha: 1.0,  stroke: 'rgba(15,23,42,0.65)' },
+      absHub:     { rgb: [42, 48, 58],    spec: 0.35, alpha: 1.0,  stroke: 'rgba(15,23,42,0.7)' },
+      aavCap:     { rgb: [54, 62, 74],    spec: 0.35, alpha: 1.0,  stroke: 'rgba(245,158,11,0.75)' },
+      aavSlot:    { rgb: [245, 158, 11],  spec: 0.25, alpha: 1.0,  stroke: 'rgba(146,64,14,0.85)' },
+      pvcWhite:   { rgb: [242, 245, 250], spec: 0.25, alpha: 1.0,  stroke: 'rgba(100,116,139,0.5)' },
+      slipBlue:   { rgb: [37, 99, 235],   spec: 0.25, alpha: 1.0,  stroke: 'rgba(30,64,175,0.6)' },
+      airGapWht:  { rgb: [246, 248, 252], spec: 0.35, alpha: 1.0,  stroke: 'rgba(37,99,235,0.65)' },
+      airGapWin:  { rgb: [37, 99, 235],   spec: 0.30, alpha: 1.0,  stroke: 'rgba(30,58,138,0.6)' },
+      qcAdapter:  { rgb: [14, 165, 233],  spec: 0.35, alpha: 1.0,  stroke: 'rgba(3,105,161,0.7)' },
+      gfciGood:   { rgb: [16, 185, 129],  spec: 0.25, alpha: 0.94, stroke: 'rgba(6,95,70,0.75)' },
+      hazardBox:  { rgb: [220, 38, 38],   spec: 0.25, alpha: 0.85, stroke: 'rgba(127,29,29,0.85)' },
+      powerCord:  { rgb: [28, 32, 38],    spec: 0.20, alpha: 1.0,  stroke: null }
+    };
+
+    class MeshScene {
+      constructor() {
+        this.faces = []; this.lines = []; this.labels = []; this.snaps = []; this.dims = [];
+        this._snapPool = null;
+      }
+      addSnap(p, name) { this.snaps.push({ p: [p[0], p[1], p[2]], name, priority: true }); this._snapPool = null; }
+      addDim(p0, p1, text, color, offset = [0, 0, 0]) {
+        this.dims.push({ p0, p1, text, color, offset });
+      }
+      getSnapPool() {
+        if (this._snapPool) return this._snapPool;
+        const pool = [...this.snaps];
+        const seen = new Set(pool.map(s => `${Math.round(s.p[0]*8)},${Math.round(s.p[1]*8)},${Math.round(s.p[2]*8)}`));
+        for (let i = 0; i < this.faces.length; i++) {
+          const f = this.faces[i];
+          if (f.group === 'env') continue;
+          for (let k = 0; k < f.verts.length; k++) {
+            const v = f.verts[k];
+            const key = `${Math.round(v[0]*4)},${Math.round(v[1]*4)},${Math.round(v[2]*4)}`;
+            if (!seen.has(key)) { seen.add(key); pool.push({ p: v, name: null, priority: false }); }
+          }
+        }
+        this._snapPool = pool;
+        return pool;
+      }
+      addQuad(v0, v1, v2, v3, mat, group = 'env', doubleSided = false) {
+        this.faces.push({ verts: [v0, v1, v2, v3], mat, group, doubleSided });
+      }
+      addBox(x0, x1, y0, y1, z0, z1, mat, group = 'env') {
+        const p = [
+          [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+          [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+        ];
+        this.addQuad(p[4],p[5],p[6],p[7], mat, group);
+        this.addQuad(p[1],p[0],p[3],p[2], mat, group);
+        this.addQuad(p[0],p[4],p[7],p[3], mat, group);
+        this.addQuad(p[5],p[1],p[2],p[6], mat, group);
+        this.addQuad(p[3],p[7],p[6],p[2], mat, group);
+        this.addQuad(p[0],p[1],p[5],p[4], mat, group);
+      }
+      addFrustum(p0, p1, r0, r1, segs, mat, group = 'env', cap0 = true, cap1 = true) {
+        const axis = V3.sub(p1, p0);
+        if (V3.len(axis) < 1e-5) return;
+        const t = V3.norm(axis);
+        const ref = Math.abs(t[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        const u = V3.norm(V3.cross(ref, t)), v = V3.cross(t, u);
+        const ring0 = [], ring1 = [];
+        for (let i = 0; i < segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const dir = V3.add(V3.mul(u, Math.cos(a)), V3.mul(v, Math.sin(a)));
+          ring0.push(V3.add(p0, V3.mul(dir, r0)));
+          ring1.push(V3.add(p1, V3.mul(dir, r1)));
+        }
+        for (let i = 0; i < segs; i++) {
+          const n = (i + 1) % segs;
+          this.addQuad(ring0[i], ring0[n], ring1[n], ring1[i], mat, group);
+        }
+        if (cap0 && r0 > 0.01) {
+          for (let i = 0; i < segs; i += 2) {
+            const j = (i + 1) % segs, k = (i + 2) % segs;
+            this.addQuad(p0, ring0[k], ring0[j], ring0[i], mat, group);
+          }
+        }
+        if (cap1 && r1 > 0.01) {
+          for (let i = 0; i < segs; i += 2) {
+            const j = (i + 1) % segs, k = (i + 2) % segs;
+            this.addQuad(p1, ring1[i], ring1[j], ring1[k], mat, group);
+          }
+        }
+      }
+      addSweptTube(pts, radius, segs, mat, group = 'env') {
+        if (pts.length < 2) return;
+        let t0 = V3.norm(V3.sub(pts[1], pts[0]));
+        let ref = Math.abs(t0[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0];
+        let u = V3.norm(V3.cross(ref, t0)), v = V3.cross(t0, u);
+        const rings = [];
+        for (let i = 0; i < pts.length; i++) {
+          let tCur;
+          if (i === 0) tCur = V3.norm(V3.sub(pts[1], pts[0]));
+          else if (i === pts.length - 1) tCur = V3.norm(V3.sub(pts[i], pts[i-1]));
+          else tCur = V3.norm(V3.sub(pts[i+1], pts[i-1]));
+          const uProj = V3.sub(u, V3.mul(tCur, V3.dot(u, tCur)));
+          u = V3.len(uProj) > 1e-4 ? V3.norm(uProj) : V3.norm(V3.cross(Math.abs(tCur[1]) < 0.9 ? [0,1,0] : [1,0,0], tCur));
+          v = V3.cross(tCur, u);
+          const ring = [];
+          for (let k = 0; k < segs; k++) {
+            const a = (k / segs) * Math.PI * 2;
+            ring.push(V3.add(pts[i], V3.add(V3.mul(u, Math.cos(a)*radius), V3.mul(v, Math.sin(a)*radius))));
+          }
+          rings.push(ring);
+        }
+        for (let i = 0; i < rings.length - 1; i++) {
+          for (let k = 0; k < segs; k++) {
+            const kn = (k + 1) % segs;
+            this.addQuad(rings[i][k], rings[i][kn], rings[i+1][kn], rings[i+1][k], mat, group);
+          }
+        }
+      }
+      addCorrugatedHose(pts, rIn, rOut, group = 'env') {
+        const n = pts.length; if (n < 4) return;
+        this.addFrustum(pts[0], pts[1], 0.72, 0.72, 6, MATS.brassBright, group);
+        this.addFrustum(pts[n-2], pts[n-1], 0.72, 0.72, 6, MATS.brassBright, group);
+        const segs = 10;
+        let t0 = V3.norm(V3.sub(pts[2], pts[1]));
+        let ref = Math.abs(t0[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0];
+        let u = V3.norm(V3.cross(ref, t0)), v = V3.cross(t0, u);
+        const rings = [];
+        for (let i = 1; i <= n - 2; i++) {
+          const tCur = i < n - 2 ? V3.norm(V3.sub(pts[i+1], pts[i-1])) : V3.norm(V3.sub(pts[i], pts[i-1]));
+          u = V3.norm(V3.sub(u, V3.mul(tCur, V3.dot(u, tCur)))); v = V3.cross(tCur, u);
+          const rad = (i % 2 === 0) ? rOut : rIn;
+          const ring = [];
+          for (let k = 0; k < segs; k++) {
+            const a = (k / segs) * Math.PI * 2;
+            ring.push(V3.add(pts[i], V3.add(V3.mul(u, Math.cos(a)*rad), V3.mul(v, Math.sin(a)*rad))));
+          }
+          rings.push(ring);
+        }
+        for (let i = 0; i < rings.length - 1; i++) {
+          const mat = (i % 2 === 0) ? MATS.ss : MATS.ssDark;
+          for (let k = 0; k < segs; k++) {
+            const kn = (k + 1) % segs;
+            this.addQuad(rings[i][k], rings[i][kn], rings[i+1][kn], rings[i+1][k], mat, group);
+          }
+        }
+      }
+      addLine(p0, p1, color, lw = 1, dash = []) { this.lines.push({ p0, p1, color, lw, dash }); }
+      addLabel(p, text, bg, group = 'all') { this.labels.push({ p, text, bg, group }); }
+    }
+
+    function sampleCubic(p0, p1, p2, p3, steps) {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const s = i / steps, u = 1 - s;
+        pts.push([
+          u*u*u*p0[0] + 3*u*u*s*p1[0] + 3*u*s*s*p2[0] + s*s*s*p3[0],
+          u*u*u*p0[1] + 3*u*u*s*p1[1] + 3*u*s*s*p2[1] + s*s*s*p3[1],
+          u*u*u*p0[2] + 3*u*u*s*p1[2] + 3*u*s*s*p2[2] + s*s*s*p3[2]
+        ]);
+      }
+      return pts;
+    }
+
+    // =========================================================================
+    // 8-STEP SINK INSTALL + SHARPIE DRAWING + STRUCTURAL SUPPORT SPECIFICATION
+    // =========================================================================
+    const STEPS = [
+      {
+        num: 1, id: 'subgrade', tag: 'SUPPORT + ABS', tagStyle: 'background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald);',
+        title: 'Level Paver Pads, Center Block & +2" ABS Stub',
+        cam: 'supports',
+        seal: 'ABS Cement ONLY on buried 90-deg stub (zero primer); tape mouth shut. Zero wood anywhere.',
+        cut: 'ABS Stub Center: 18-1/2" Left of North Wall, 8-1/2" Forward of West Wall (cut +2" AFF so cabinet glides right over).',
+        text: 'Set 4 level paver pads for the 4 L-channel legs, place ONE 3-1/8" tall scrap paver or leftover 3" FOAMGLAS block at 12-1/2" to 17-1/2" from cabinet left (under the future 5" center bridge), and glue a +2" AFF vertical black ABS stub before backfilling. Write down your exact final wall-to-ABS center measurements!'
+      },
+      {
+        num: 2, id: 'botCut', tag: 'SHARPIE: 4" SHELF', tagStyle: 'background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose);',
+        title: 'Draw & Cut Bottom Shelf (2 Notches + Hole)',
+        cam: 'drawBot',
+        seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (zero tape/glue).',
+        cut: 'Measure from LEFT & REAR steel edges: Notch 1A = 2-5/8" to 12-1/2" L (3-1/4" D) | KEEP 5" BRIDGE (12-1/2" to 17-1/2" L) | Notch 1B = 17-1/2" to 28" L (3-1/4" D) | Cut #2 = 2-1/4" ABS Hole @ 16-3/8" L, 8-1/4" Rear.',
+        text: 'Lay blue painter\'s tape along the rear edge and draw straight Sharpie cut lines with a square. Keeping the 5" center bridge intact preserves its factory downturned steel lip (~52x stiffer than one wide notch, zero metal bending!), and resting that 5" bridge on the 3-1/8" center paver block transfers heavy loads straight to the floor.'
+      },
+      {
+        num: 3, id: 'midCut', tag: 'SHARPIE: 16.5" SHELF', tagStyle: 'background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);',
+        title: 'Draw & Cut Middle Shelf (1" Inset -> 3-1/2" D)',
+        cam: 'drawMid',
+        seal: 'Line Cuts #3 & #4 with YANRUIPRO EPDM trim. Optional: 2 stainless L-brackets on rear top rail into concrete wall.',
+        cut: 'Measure from middle shelf\'s OWN rear edge (already 1" inset!): Cut #3 = 5-7/8" L to 30-7/8" L (25" W) x ONLY 3-1/2" D | Cut #4 U-Slot = 15-1/4" to 17-1/2" L (2-1/4" W) x 8-3/8" total D (ABS center = 7-1/4" from mid rear).',
+        text: 'Stopping Cut #3 at 5-7/8" from the left edge leaves 100% of the factory rear flange intact right behind Waterdrop G2P600 (~24 lbs wet). Wait until the electrician relocates the 120V box Wednesday before sliding the cut cabinet flush against the wall.'
+      },
+      {
+        num: 4, id: 'topFaucet', tag: 'SINK + FAUCET', tagStyle: 'background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary);',
+        title: 'Mount Kraus KFF-1610MB & KONE Strainer',
+        cam: 'iso',
+        seal: 'KONE strainer: silicone/gasket per kit (no putty). Kraus faucet: dry rubber base gasket + underside locknut.',
+        cut: 'Verified IKEA PDF: FYNDIG sink is fixed LEFT (center 11-3/8" from left edge = X=23.5", bowl bottom 30-3/8" AFF, faucet hole 3" from rear).',
+        text: 'Install the matte-black Kraus KFF-1610MB faucet and KONE B08TWMP9NL basket strainer into the top BEFORE dropping the countertop onto the frame (much easier than tightening from underneath!). Hang the pull-down sprayer counterweight cleanly inside the Cut #3 rear chase.'
+      },
+      {
+        num: 5, id: 'dwvStack', tag: 'ABS CEMENT + PTFE', tagStyle: 'background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);',
+        title: 'Glue ABS Stack, Cleanout & Taped RAGNAR20 AAV',
+        cam: 'aav',
+        seal: 'Black ABS cement ONLY on hubs (ZERO primer). PTFE Megatape ONLY on RAGNAR20 AAV & cleanout plug (NEVER glue AAV!).',
+        cut: 'Cleanout @ 11-1/2" AFF (below mid shelf, plug facing front) | San Tee @ 19-5/8" AFF (sweep DOWN) | AAV top @ 28-5/8" AFF (1-3/4" clear under bowl).',
+        text: 'Glue the vertical 1-1/2" ABS riser onto the +2" trench stub -> NIBCO C5814HD112 cleanout tee (below 16.5" shelf) -> slides cleanly through Middle Shelf U-Slot Cut #4 -> Charlotte San Tee (sweep down!) -> >=4" vent riser -> NIBCO C5803HD112 female adapter -> 2-3 wraps Hercules Megatape -> screw in RAGNAR20 1051 AAV.'
+      },
+      {
+        num: 6, id: 'ptrap', tag: 'DRY SLIP-JOINTS', tagStyle: 'background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald);',
+        title: 'Trim Oatey Tailpiece (1-1/2"), AirGap & P-Trap',
+        cam: 'aav',
+        seal: '100% BARE & DRY slip-joints (beveled blue washers pointing toward fitting, ZERO tape, ZERO glue, ZERO blue goo!).',
+        cut: 'Trim Oatey HDC9800 white flanged tailpiece to ~1-1/2" exposed so Dearborn P9704AB bottom sits at 17.2" AFF (0.7" ABOVE 16.5" shelf!).',
+        text: 'Stack from KONE strainer down: trimmed Oatey HDC9800 -> white AirGap ET112-001 (4" tall, 1/4" RO waste port facing left toward Waterdrop) -> Dearborn P9704AB J-bend swung right -> 4" horizontal trap arm (>=3" WA UPC 1002.2) -> black ABS trap adapter glued into San Tee.'
+      },
+      {
+        num: 7, id: 'braids', tag: 'BARE / 1 LOOP', tagStyle: 'background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald);',
+        title: 'Connect Feed Tee & Loop 26" Braids to 20" Stops',
+        cam: 'iso',
+        seal: '100% BARE & DRY compression nuts (ZERO tape, ZERO blue goo! Remove loose brass nut + ferrule from BrassCraft stops first).',
+        cut: 'Form ONE smooth 3-3/4" to 4" dia 360-deg loop (coffee-mug width) in each 26" Kraus braid; keep first 1-1/2" straight at both ends.',
+        text: 'Thread the Waterdrop 3/8" feed tee bare onto the COLD 20" BrassCraft stop first (top -> cold Kraus braid; side -> white 3/8" IN tube). Thread hot Kraus braid bare onto HOT 20" stop. Tuck both braid loops flat near the rear wall (Z<=2.5") left and right of the black sprayer counterweight.'
+      },
+      {
+        num: 8, id: 'waterdrop', tag: 'RO + GFCI TEST', tagStyle: 'background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary);',
+        title: 'Set Waterdrop G2P600 on 16.5" Shelf & Test',
+        cam: 'iso',
+        seal: 'Push-to-connect PE tubes: cut square, push in 5/8" firmly, install blue locking clips. Zero tape/goo.',
+        cut: 'Waterdrop footprint: far-left on 16.5" shelf (X = 1.2" to 7.1" from Left, top = 30.48" AFF tucked beside left bowl rim, 4.5" rear hose room).',
+        text: 'Connect white 3/8" IN tube from feed tee, cyan 1/4" F (pure RO) tube -> Kraus 3/8"-to-1/4" QC adapter, and red/orange 1/4" W (waste) tube -> AirGap ET112-001. Plug power brick into the relocated high-left 120V GFCI (26-29.5" AFF), slowly open both 20" stops, flush RO 30 min per manual, and leak-check every joint.'
+      }
+    ];
+
+    // =========================================================================
+    // REUSED VERIFIED PART CONSTRUCTORS + SUPPORTS + SHARPIE CUT OVERLAYS
+    // =========================================================================
+    function buildOpti18Plus(sc) {
+      sc.addBox(-15.9, -4.5, 16.625, 33.5, 0.1, 4.1, MATS.heaterWht, 'heater');
+      sc.addBox(-8.9, -4.8, 27.6, 33.1, 4.1, 4.35, MATS.heaterTrim, 'heater');
+      sc.addFrustum([-13.2, 16.625, 2.0], [-13.2, 16.3, 2.0], 0.65, 0.65, 12, MATS.redValve, 'heater');
+      sc.addFrustum([-13.2, 16.3, 2.0], [-13.2, 15.5, 2.0], 0.52, 0.52, 12, MATS.tapeBlue, 'heater');
+      sc.addFrustum([-7.2, 16.625, 2.0], [-7.2, 16.3, 2.0], 0.65, 0.65, 12, MATS.blueValve, 'heater');
+      sc.addFrustum([-7.2, 16.3, 2.0], [-7.2, 15.5, 2.0], 0.52, 0.52, 12, MATS.tapeBlue, 'heater');
+      sc.addSweptTube([[-10.2, 16.625, 1.3], [-10.5, 12.0, 1.1], [-10.8, 4.0, 1.1], [-10.8, -9.0, 1.1]], 0.45, 8, MATS.conduit, 'env');
+    }
+
+    function buildHydroMasterValve(sc, x, z, isHot) {
+      const grp = isHot ? 'hotStack' : 'coldStack';
+      const handleMat = isHot ? MATS.redValve : MATS.blueValve;
+      sc.addFrustum([x, 15.7, z], [x, 14.95, z], 0.68, 0.68, 6, MATS.brassBright, grp);
+      sc.addFrustum([x, 14.95, z], [x, 14.78, z], 0.72, 0.72, 12, MATS.gasketClr, grp);
+      sc.addFrustum([x, 14.78, z], [x, 13.9, z], 0.86, 0.86, 6, MATS.brass, grp);
+      sc.addFrustum([x, 13.9, z], [x, 12.2, z], 0.68, 0.68, 12, MATS.brass, grp);
+      sc.addFrustum([x, 12.2, z], [x, 11.65, z], 0.72, 0.72, 6, MATS.brassBright, grp);
+      sc.addFrustum([x, 12.9, z+0.5], [x, 12.9, z+1.55], 0.56, 0.56, 12, MATS.brass, grp);
+      sc.addFrustum([x, 12.9, z+1.55], [x, 12.9, z+2.05], 0.66, 0.66, 12, MATS.brassBright, grp);
+      sc.addBox(x-0.9, x+0.9, 13.5, 13.88, z+0.85, z+1.3, handleMat, grp);
+      sc.addFrustum([x+0.6, 12.85, z], [x+1.1, 12.85, z], 0.24, 0.24, 8, MATS.brass, grp);
+      sc.addBox(x+1.05, x+1.35, 10.6, 13.1, z-0.2, z+0.35, handleMat, grp);
+      sc.addFrustum([x, 11.65, z], [x, 11.2, z], 0.52, 0.52, 10, MATS.tapeBlue, grp);
+      sc.addFrustum([x, 11.2, z], [x, 10.75, z], 0.70, 0.70, 6, MATS.ss, grp);
+      sc.addFrustum([x, 10.75, z], [x, 10.45, z], 0.52, 0.52, 10, MATS.ssDark, grp);
+      if (isHot) {
+        const xPrv = x - 2.9;
+        sc.addFrustum([x-0.65, 13.1, z], [x-1.6, 13.1, z], 0.52, 0.52, 10, MATS.tapeBlue, 'prv');
+        sc.addFrustum([xPrv, 14.0, z], [xPrv, 12.3, z], 0.68, 0.68, 12, MATS.brassBright, 'prv');
+        sc.addBox(xPrv-1.2, xPrv-0.5, 12.7, 13.8, z-0.12, z+0.12, MATS.chrome, 'prv');
+        sc.addFrustum([xPrv, 12.3, z], [xPrv, 11.9, z], 0.52, 0.52, 10, MATS.tapeBlue, 'prv');
+        sc.addFrustum([xPrv, 11.9, z], [xPrv, 1.0, z], 0.525, 0.525, 12, MATS.ss, 'prv');
+      }
+    }
+
+    function buildBrassPexTee(sc, pCenter, dirRun, dirBranch, rRun, rBranch, group) {
+      const dr = V3.norm(dirRun), db = V3.norm(dirBranch);
+      sc.addFrustum(V3.add(pCenter, V3.mul(dr, -1.05)), V3.add(pCenter, V3.mul(dr, 1.05)), rRun+0.14, rRun+0.14, 10, MATS.brass, group);
+      sc.addFrustum(pCenter, V3.add(pCenter, V3.mul(db, 1.05)), rBranch+0.14, rBranch+0.14, 10, MATS.brass, group);
+      sc.addFrustum(V3.add(pCenter, V3.mul(dr, -0.55)), V3.add(pCenter, V3.mul(dr, -1.35)), rRun+0.13, rRun+0.13, 10, MATS.pexRing, group);
+      sc.addFrustum(V3.add(pCenter, V3.mul(dr,  0.55)), V3.add(pCenter, V3.mul(dr,  1.35)), rRun+0.13, rRun+0.13, 10, MATS.pexRing, group);
+      sc.addFrustum(V3.add(pCenter, V3.mul(db,  0.55)), V3.add(pCenter, V3.mul(db,  1.35)), rBranch+0.13, rBranch+0.13, 10, MATS.pexRing, group);
+    }
+
+    function buildAngleStop(sc, x, y, z, isHot) {
+      const grp = isHot ? 'hotStack' : 'coldStack';
+      sc.addFrustum([x, y-0.9, z], [x, y-0.2, z], 0.42, 0.42, 10, MATS.pexRing, grp);
+      sc.addFrustum([x, y-0.2, z], [x, y+0.65, z], 0.44, 0.44, 8, MATS.chrome, grp);
+      sc.addFrustum([x, y+0.65, z], [x, y+1.25, z], 0.30, 0.30, 8, MATS.brassBright, grp);
+      sc.addFrustum([x, y+0.2, z+0.3], [x, y+0.2, z+1.05], 0.22, 0.22, 8, MATS.chrome, grp);
+      sc.addBox(x-0.65, x+0.65, y+0.08, y+0.34, z+0.98, z+1.35, isHot ? MATS.redValve : MATS.blueValve, grp);
+    }
+
+    // Structural Support Base: 4 Level Corner Paver Pads + 3-1/8" Zero-Wood Center Bridge Support Block
+    function buildStructuralSupports(sc, xL, xR, zBack, zFront, step) {
+      // 4 Level Paver Footing Pads directly under the 4 L-channel legs (Y = -0.35 .. 0.0")
+      const pad = 2.6;
+      sc.addBox(xL-0.5, xL+pad, -0.35, 0.0, zBack, zBack+pad+0.4, MATS.paverPad, 'support');
+      sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zBack, zBack+pad+0.4, MATS.paverPad, 'support');
+      sc.addBox(xL-0.5, xL+pad, -0.35, 0.0, zFront-pad-0.4, zFront+0.5, MATS.paverPad, 'support');
+      sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zFront-pad-0.4, zFront+0.5, MATS.paverPad, 'support');
+
+      // Zero-Wood 3-1/8" Center Support Block (Scrap Paver / FOAMGLAS Cellular Glass)
+      // Placed squarely under the intact 5" Center Bridge (X = -22.375" .. -17.375", Y = 0.0" .. 3.125"!)
+      sc.addBox(-22.1, -17.65, 0.0, 3.125, zBack+0.25, 4.6, MATS.centerBlk, 'support');
+      sc.addSnap([-19.875, 3.125, 2.4], 'Center Support Block Top (3-1/8" H under 5" Bridge)');
+      sc.addLabel([-19.9, 1.55, 5.1], '3-1/8" Paver/FOAMGLAS Center Support Block', '#059669', 'support');
+
+      // Optional Stainless Steel Wall Anti-Tip L-Brackets at top rear steel cross rail (Step >= 3)
+      if (step >= 3 && showCabinet) {
+        [-31.5, -4.5].forEach(bx => {
+          sc.addBox(bx-0.6, bx+0.6, 33.8, 35.2, 0.0, 0.35, MATS.bracketSS, 'support');
+          sc.addBox(bx-0.6, bx+0.6, 34.4, 34.65, 0.0, 1.35, MATS.bracketSS, 'support');
+        });
+        sc.addLabel([-31.5, 35.8, 1.4], 'Optional SS Wall Anti-Tip Bracket', '#0f766e', 'support');
+      }
+    }
+
+    function buildGrillskarExact(sc, step, showMid, showPanels, showSharpie, showSup, xStack, zStack) {
+      const xL = -34.875, xR = -1.0, zBack = 0.3, zFront = 24.3, legW = 1.125, legT = 0.14;
+      // 4 L-Shaped Angle-Steel Corner Legs (real IKEA geometry!)
+      const legH = step >= 3 ? 35.2 : 16.0;
+      sc.addBox(xL, xL+legW, 0.0, legH, zBack, zBack+legT, MATS.cabFrame, 'cabinet');
+      sc.addBox(xL, xL+legT, 0.0, legH, zBack, zBack+legW, MATS.cabFrame, 'cabinet');
+      sc.addBox(xR-legW, xR, 0.0, legH, zBack, zBack+legT, MATS.cabFrame, 'cabinet');
+      sc.addBox(xR-legT, xR, 0.0, legH, zBack, zBack+legW, MATS.cabFrame, 'cabinet');
+      sc.addBox(xL, xL+legW, 0.0, legH, zFront-legT, zFront, MATS.cabFrame, 'cabinet');
+      sc.addBox(xL, xL+legT, 0.0, legH, zFront-legW, zFront, MATS.cabFrame, 'cabinet');
+      sc.addBox(xR-legW, xR, 0.0, legH, zFront-legT, zFront, MATS.cabFrame, 'cabinet');
+      sc.addBox(xR-legT, xR, 0.0, legH, zFront-legW, zFront, MATS.cabFrame, 'cabinet');
+
+      if (step >= 3) {
+        sc.addBox(xL+legW, xR-legW, 34.4, 35.2, zBack, zBack+0.8, MATS.cabFrame, 'cabinet');
+      }
+
+      // --- BOTTOM SHELF (Y = 3.125" .. 4.0" AFF, FLUSH TO REAR OF L-LEGS @ Z=0.3"!) ---
+      sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, 3.55, zFront-0.14, MATS.cabShelf, 'cabinet');
+      sc.addBox(xL+0.14, -32.25, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');   // Left tab (2-5/8")
+      sc.addBox(-22.375, -17.375, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');  // Center 5" bridge
+      sc.addBox(-6.875, xR-0.14, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');   // Right tab (5-7/8")
+
+      // Highlight intact factory 7/8" downturned rear & front steel lips (Y = 3.125..4.0") when Supports ON!
+      const lipMat = showSup ? MATS.lipGood : MATS.cabFrame;
+      sc.addBox(xL+0.14, -32.25, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(-22.375, -17.375, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet'); // 5" Bridge Factory Lip!
+      sc.addBox(-6.875, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(xL+0.14, xR-0.14, 3.125, 4.0, zFront-0.28, zFront-0.14, MATS.cabFrame, 'cabinet'); // Intact Front Lip
+
+      // Amber YANRUIPRO EPDM edge trim lining Notch 1A, Notch 1B & Cut #2 ABS hole
+      [[-32.25, -22.375], [-17.375, -6.875]].forEach(([a, b]) => {
+        sc.addBox(a, b, 3.35, 4.08, 3.43, 3.67, MATS.notchTrim, 'cabinet');
+        sc.addBox(a-0.11, a+0.11, 3.35, 4.08, zBack, 3.55, MATS.notchTrim, 'cabinet');
+        sc.addBox(b-0.11, b+0.11, 3.35, 4.08, zBack, 3.55, MATS.notchTrim, 'cabinet');
+      });
+      sc.addFrustum([xStack, 3.35, zStack], [xStack, 4.08, zStack], 1.25, 1.25, 14, MATS.notchTrim, 'cabinet', false, false);
+
+      // SHARPIE DRAWING OVERLAYS ON BOTTOM SHELF (Red Cut-Out Waste + Exact Tape Dimensions!)
+      if (showSharpie) {
+        sc.addBox(-32.25, -22.375, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
+        sc.addBox(-17.375, -6.875, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
+        sc.addFrustum([xStack, 3.55, zStack], [xStack, 4.06, zStack], 1.125, 1.125, 16, MATS.wasteCut, 'sharpie');
+        if (activeCam === 'drawBot' || activeStep === 2) {
+          const yd = 4.25;
+          sc.addDim([xL, yd, -1.2], [-32.25, yd, -1.2], '2-5/8"', '#10b981');
+          sc.addDim([-32.25, yd, -1.2], [-22.375, yd, -1.2], '1A: 9-7/8" W', '#ef4444');
+          sc.addDim([-22.375, yd, -1.2], [-17.375, yd, -1.2], 'KEEP 5" BRIDGE', '#10b981');
+          sc.addDim([-17.375, yd, -1.2], [-6.875, yd, -1.2], '1B: 10-1/2" W', '#ef4444');
+          sc.addDim([-6.875, yd, -1.2], [xR, yd, -1.2], '5-7/8"', '#10b981');
+          sc.addDim([-32.25, yd, zBack], [-32.25, yd, 3.55], '3-1/4" D', '#ef4444', [-2.2, 0, 0]);
+          sc.addDim([xL, yd, zStack], [xStack, yd, zStack], '16-3/8" from Left', '#38bdf8', [0, 0, 2.0]);
+          sc.addDim([xStack, yd, zBack], [xStack, yd, zStack], '8-1/4" from Rear', '#38bdf8', [3.2, 0, 0]);
+        }
+      }
+
+      // --- MIDDLE SHELF (TOP AT 16.5" AFF, BUILT-IN 1" FACTORY REAR INSET -> Z = 1.3" .. 23.3"!) ---
+      if (step >= 3 && showMid) {
+        const zMidRear = zBack + 1.0, zMidFront = zFront - 1.0;
+        // Factory side support brackets (10050776) holding removable middle shelf
+        const railMat = showSup ? MATS.lipGood : MATS.cabFrame;
+        sc.addBox(xL+0.2, xL+1.1, 15.2, 15.65, zMidRear, zMidFront, railMat, 'cabinet');
+        sc.addBox(xR-1.1, xR-0.2, 15.2, 15.65, zMidRear, zMidFront, railMat, 'cabinet');
+
+        const y0 = 15.7, y1 = 16.5;
+        sc.addBox(xL+0.14, xR-0.14, y0, y1, 9.675, zMidFront, MATS.midShelf, 'cabinet');
+        sc.addBox(xL+0.14, -19.625, y0, y1, 4.8, 9.675, MATS.midShelf, 'cabinet');
+        sc.addBox(-17.375, xR-0.14, y0, y1, 4.8, 9.675, MATS.midShelf, 'cabinet');
+        sc.addBox(xL+0.14, -29.0, y0, y1, zMidRear, 4.8, MATS.midShelf, 'cabinet');
+        sc.addBox(-4.0, xR-0.14, y0, y1, zMidRear, 4.8, MATS.midShelf, 'cabinet');
+
+        // Intact factory rear flanges on left (5-7/8" behind Waterdrop!) & right (3") tabs
+        sc.addBox(xL+0.14, -29.0, y0-0.2, y1, zMidRear, zMidRear+0.14, lipMat, 'cabinet');
+        sc.addBox(-4.0, xR-0.14, y0-0.2, y1, zMidRear, zMidRear+0.14, lipMat, 'cabinet');
+
+        // Continuous Amber YANRUIPRO EPDM edge trim outlining Cut #3 + Cut #4
+        sc.addBox(-29.12, -28.88, y0-0.05, y1+0.08, zMidRear, 4.8, MATS.notchTrim, 'cabinet');
+        sc.addBox(-29.0, -19.625, y0-0.05, y1+0.08, 4.68, 4.92, MATS.notchTrim, 'cabinet');
+        sc.addBox(-19.75, -19.51, y0-0.05, y1+0.08, 4.8, 9.675, MATS.notchTrim, 'cabinet');
+        sc.addBox(-19.625, -17.375, y0-0.05, y1+0.08, 9.56, 9.80, MATS.notchTrim, 'cabinet');
+        sc.addBox(-17.49, -17.25, y0-0.05, y1+0.08, 4.8, 9.675, MATS.notchTrim, 'cabinet');
+        sc.addBox(-17.375, -4.0, y0-0.05, y1+0.08, 4.68, 4.92, MATS.notchTrim, 'cabinet');
+        sc.addBox(-4.12, -3.88, y0-0.05, y1+0.08, zMidRear, 4.8, MATS.notchTrim, 'cabinet');
+
+        if (showSharpie) {
+          sc.addBox(-29.0, -4.0, y0+0.15, y1+0.04, zMidRear, 4.7, MATS.wasteCut, 'sharpie');
+          sc.addBox(-19.625, -17.375, y0+0.15, y1+0.04, 4.7, 9.6, MATS.wasteCut, 'sharpie');
+          if (activeCam === 'drawMid' || activeStep === 3) {
+            const yd = 16.78;
+            sc.addDim([xL, yd, -0.6], [-29.0, yd, -0.6], '5-7/8" (Waterdrop Lip)', '#10b981');
+            sc.addDim([-29.0, yd, -0.6], [-4.0, yd, -0.6], 'CUT #3: 25" W', '#f59e0b');
+            sc.addDim([-4.0, yd, -0.6], [xR, yd, -0.6], '3"', '#10b981');
+            sc.addDim([-29.0, yd, zMidRear], [-29.0, yd, 4.8], 'ONLY 3-1/2" D', '#ef4444', [-2.8, 0, 0]);
+            sc.addDim([xL, yd, 9.675], [-19.625, yd, 9.675], '15-1/4" from Left', '#38bdf8', [0, 0, 2.0]);
+            sc.addDim([-19.625, yd, 9.675], [-17.375, yd, 9.675], '2-1/4" W', '#ef4444', [0, 0, 1.3]);
+            sc.addDim([-17.375, yd, zMidRear], [-17.375, yd, 9.675], '8-3/8" from Mid Rear', '#38bdf8', [3.6, 0, 0]);
+          }
+        }
+      }
+
+      if (showPanels && step >= 4) {
+        sc.addBox(xL, xL+0.35, 4.0, 35.0, zBack+1.0, zFront-1.0, MATS.cabPanel, 'cabinet');
+        sc.addBox(xR-0.35, xR, 4.0, 35.0, zBack+1.0, zFront-1.0, MATS.cabPanel, 'cabinet');
+        sc.addBox(xL+1.1, -18.1, 4.0, 34.8, zFront-0.35, zFront, MATS.cabPanel, 'cabinet');
+        sc.addBox(-17.8, xR-1.1, 4.0, 34.8, zFront-0.35, zFront, MATS.cabPanel, 'cabinet');
+      }
+
+      // Stainless Countertop + Fixed-Left FYNDIG Sink Bowl (Step >= 4, hidden in flat Sharpie Draw views!)
+      if (step >= 4 && activeCam !== 'drawBot' && activeCam !== 'drawMid') {
+        sc.addBox(xL, xR, 35.2, 36.25, zBack, zFront, MATS.cabTop, 'cabinet');
+        sc.addBox(xL, xR, 36.25, 37.0, zBack, zBack+0.45, MATS.ss, 'cabinet');
+        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5, 20.9, MATS.sinkBowl, 'cabinet');
+      }
+    }
+
+    function buildKrausFaucet(sc, xFaucet, zFaucet, xColdStop, zColdStop, xHotStop, zHotStop, yStop, showBraids) {
+      sc.addFrustum([xFaucet, 35.0, zFaucet], [xFaucet, 39.2, zFaucet], 1.0, 0.85, 12, MATS.matteBlack, 'sink');
+      const neckPts = sampleCubic([xFaucet, 39.0, zFaucet], [xFaucet, 48.0, zFaucet], [xFaucet, 48.5, zFaucet+9.0], [xFaucet, 41.8, zFaucet+8.6], 18);
+      sc.addSweptTube(neckPts, 0.34, 8, MATS.matteBlack, 'sink');
+      sc.addFrustum([xFaucet, 42.1, zFaucet+8.6], [xFaucet, 39.8, zFaucet+8.6], 0.45, 0.72, 10, MATS.matteBlack, 'sink');
+      sc.addFrustum([xFaucet+0.7, 38.0, zFaucet], [xFaucet+2.4, 38.6, zFaucet+0.8], 0.22, 0.16, 8, MATS.matteBlack, 'sink');
+      sc.addFrustum([xFaucet-0.7, 37.8, zFaucet], [xFaucet-2.0, 38.2, zFaucet+0.5], 0.18, 0.14, 8, MATS.chrome, 'sink');
+      // 3rd drinking-water shank + QC adapter + pull-down spray weight inside rear chase
+      sc.addSweptTube([[xFaucet, 35.1, zFaucet+0.3], [xFaucet-1.2, 32.5, zFaucet+0.4]], 0.18, 8, MATS.peWhite, 'ro');
+      sc.addFrustum([xFaucet-1.2, 32.8, zFaucet+0.4], [xFaucet-1.2, 31.4, zFaucet+0.4], 0.34, 0.28, 10, MATS.qcAdapter, 'ro');
+      const sprayLoop = sampleCubic([xFaucet, 35.1, zFaucet+0.4], [xFaucet-0.8, 25.0, 3.8], [xFaucet-1.6, 17.0, 3.9], [xFaucet-2.4, 25.0, 3.8], 16);
+      sc.addSweptTube(sprayLoop, 0.20, 8, MATS.matteBlack, 'sink');
+      sc.addFrustum([xFaucet-1.5, 19.6, 3.85], [xFaucet-1.5, 17.4, 3.85], 0.72, 0.72, 12, MATS.matteBlack, 'sink');
+
+      if (showBraids) {
+        const yColdTop = yStop + 2.65, yHotTop = yStop + 1.25;
+        const makeLoop = (pTop, pBot, cxL, cyL, zL, rL, signX) => {
+          const pts = [];
+          const enter = sampleCubic(pTop, [pTop[0], pTop[1]-3.5, pTop[2]], [cxL + signX*rL, cyL+rL+1.2, zL], [cxL + signX*rL, cyL, zL], 8);
+          enter.forEach(p => pts.push(p));
+          for (let i = 1; i <= 18; i++) {
+            const a = (i / 18) * Math.PI * 2;
+            pts.push([cxL + signX * rL * Math.cos(a), cyL - rL * Math.sin(a), zL - 0.55 * (i / 18)]);
+          }
+          const exit = sampleCubic(pts[pts.length-1], [cxL + signX*rL, cyL-rL-0.6, zL-0.6], [pBot[0], pBot[1]+1.5, pBot[2]], pBot, 8);
+          exit.slice(1).forEach(p => pts.push(p));
+          return pts;
+        };
+        sc.addSweptTube(makeLoop([xFaucet+0.4, 35.1, zFaucet], [xColdStop, yColdTop, zColdStop], -20.8, 27.6, 2.5, 1.85, 1), 0.22, 8, MATS.braid, 'sink');
+        sc.addSweptTube(makeLoop([xFaucet-0.4, 35.1, zFaucet], [xHotStop, yHotTop, zHotStop], -26.2, 26.8, 2.3, 1.80, -1), 0.22, 8, MATS.braid, 'sink');
+        sc.addLabel([-20.8, 27.6, 3.3], '26" Braids (1 Gentle 3.7" Loop, Bare)', '#0284c7', 'sink');
+      }
+    }
+
+    function buildDwvAndAav(sc, step, xSink, zSink, xStack, zStack) {
+      // KONE basket strainer (Step >= 4)
+      if (step >= 4) {
+        sc.addFrustum([xSink, 30.375, zSink], [xSink, 28.2, zSink], 2.05, 1.05, 14, MATS.matteBlack, 'dwv');
+        sc.addFrustum([xSink, 28.2, zSink], [xSink, 27.6, zSink], 1.05, 0.96, 12, MATS.matteBlack, 'dwv');
+        sc.addFrustum([xSink, 27.6, zSink], [xSink, 27.0, zSink], 1.10, 1.10, 8, MATS.pvcWhite, 'dwv');
+      }
+
+      // Existing buried trench 90-deg ABS + +2" AFF stub (Steps 1..4) OR full ABS stack + cleanout + AAV (Step >= 5)
+      const elbPts = sampleCubic([xStack, -1.6, zStack], [xStack, -3.6, zStack], [xStack-1.4, -4.0, zStack], [xStack-3.6, -4.05, zStack], 12);
+      sc.addSweptTube(elbPts, 1.08, 12, MATS.absHub, 'dwv');
+      sc.addFrustum([xStack-3.5, -4.05, zStack], [-38.5, -4.45, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+
+      if (step < 5) {
+        sc.addFrustum([xStack, -1.6, zStack], [xStack, 2.0, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+        sc.addFrustum([xStack, 1.65, zStack], [xStack, 2.15, zStack], 1.06, 1.06, 12, MATS.tapeBlue, 'dwv');
+        sc.addLabel([xStack, 2.9, zStack+1.2], '+2" AFF Taped ABS Stub (18-1/2" L, 8-1/2" F)', '#2563eb', 'dwv');
+        return;
+      }
+
+      // Full ABS vertical drop + Cleanout (11.5" AFF) + San Tee (19.6" AFF) + NIBCO C5803HD112 + Taped RAGNAR20 1051 AAV!
+      sc.addFrustum([xStack, 9.9, zStack], [xStack, -1.6, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      sc.addFrustum([xStack, 17.8, zStack], [xStack, 13.1, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      sc.addFrustum([xStack, 9.9, zStack], [xStack, 13.1, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
+      sc.addFrustum([xStack, 11.5, zStack], [xStack, 11.5, zStack+1.55], 1.12, 1.12, 10, MATS.absHub, 'dwv');
+      sc.addFrustum([xStack, 11.5, zStack+1.55], [xStack, 11.5, zStack+1.75], 0.95, 0.95, 10, MATS.tapeBlue, 'dwv');
+      sc.addBox(xStack-0.46, xStack+0.46, 11.04, 11.96, zStack+1.75, zStack+2.30, MATS.absHub, 'dwv');
+
+      const xTrapOut = xSink + 3.5, yArm = 19.6;
+      const armDir = V3.norm([xStack - xTrapOut, 0, zStack - zSink]);
+      sc.addFrustum([xStack, 17.8, zStack], [xStack, 21.4, zStack], 1.12, 1.12, 12, MATS.absHub, 'dwv');
+      sc.addSweptTube([V3.add([xStack, yArm, zStack], V3.mul(armDir, -1.45)), V3.add([xStack, yArm-0.2, zStack], V3.mul(armDir, -0.65)), [xStack, yArm-1.1, zStack]], 1.06, 10, MATS.absBlack, 'dwv');
+
+      sc.addFrustum([xStack, 21.4, zStack], [xStack, 23.8, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      sc.addFrustum([xStack, 23.8, zStack], [xStack, 24.55, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
+      sc.addFrustum([xStack, 24.55, zStack], [xStack, 25.15, zStack], 1.20, 1.20, 8, MATS.absHub, 'dwv');
+      sc.addFrustum([xStack, 25.15, zStack], [xStack, 25.45, zStack], 1.02, 1.02, 12, MATS.tapeBlue, 'dwv');
+      sc.addFrustum([xStack, 25.45, zStack], [xStack, 26.05, zStack], 1.05, 1.38, 14, MATS.aavCap, 'dwv');
+      sc.addFrustum([xStack, 26.05, zStack], [xStack, 26.45, zStack], 1.32, 1.32, 14, MATS.aavSlot, 'dwv');
+      sc.addFrustum([xStack, 26.45, zStack], [xStack, 28.35, zStack], 1.40, 1.36, 14, MATS.aavCap, 'dwv');
+      sc.addFrustum([xStack, 28.35, zStack], [xStack, 28.65, zStack], 1.36, 1.10, 14, MATS.aavCap, 'dwv');
+
+      sc.addLabel([xStack, 29.6, zStack+1.0], 'RAGNAR20 1051 AAV (PTFE Tape ONLY)', '#d97706', 'dwv');
+      sc.addLabel([xStack+3.6, 11.5, zStack+2.3], 'ABS Cleanout (Below 16.5" Shelf)', '#334155', 'dwv');
+
+      if (step >= 6) {
+        // Trimmed Oatey HDC9800 (1-1/2") + White AirGap ET112-001 + Dearborn P9704AB P-Trap (clears ABOVE 16.5" shelf!)
+        sc.addFrustum([xSink, 27.0, zSink], [xSink, 25.5, zSink], 0.80, 0.80, 12, MATS.pvcWhite, 'dwv');
+        sc.addFrustum([xSink, 25.5, zSink], [xSink, 24.95, zSink], 1.06, 1.06, 8, MATS.pvcWhite, 'dwv');
+        sc.addFrustum([xSink, 24.95, zSink], [xSink, 22.05, zSink], 0.98, 0.98, 12, MATS.airGapWht, 'dwv');
+        sc.addBox(xSink-1.55, xSink-0.75, 22.6, 24.6, zSink-0.75, zSink+0.75, MATS.airGapWht, 'dwv');
+        sc.addBox(xSink-1.62, xSink-1.15, 23.2, 24.1, zSink-0.38, zSink+0.38, MATS.airGapWin, 'dwv');
+        sc.addFrustum([xSink-1.55, 23.6, zSink], [xSink-2.25, 23.6, zSink], 0.30, 0.24, 8, MATS.airGapWin, 'dwv');
+        sc.addFrustum([xSink, 22.05, zSink], [xSink, 21.5, zSink], 1.06, 1.06, 8, MATS.pvcWhite, 'dwv');
+
+        sc.addFrustum([xSink, 21.5, zSink], [xSink, 21.15, zSink], 0.90, 0.90, 12, MATS.slipBlue, 'dwv');
+        sc.addSweptTube(sampleCubic([xSink, 21.3, zSink], [xSink, 16.4, zSink], [xTrapOut, 16.4, zSink], [xTrapOut, yArm, zSink], 16), 0.84, 12, MATS.pvcWhite, 'dwv');
+        sc.addFrustum([xTrapOut, yArm, zSink], [xTrapOut, yArm+0.5, zSink], 1.08, 1.08, 8, MATS.pvcWhite, 'dwv');
+        const pAdapterStart = V3.add([xStack, yArm, zStack], V3.mul(armDir, -2.45));
+        const pAdapterEnd   = V3.add([xStack, yArm, zStack], V3.mul(armDir, -1.35));
+        sc.addSweptTube([[xTrapOut, yArm, zSink], pAdapterStart], 0.80, 12, MATS.pvcWhite, 'dwv');
+        sc.addFrustum(V3.add(pAdapterStart, V3.mul(armDir, -0.35)), pAdapterStart, 0.95, 0.95, 10, MATS.slipBlue, 'dwv');
+        sc.addFrustum(pAdapterStart, pAdapterEnd, 1.08, 1.08, 10, MATS.absHub, 'dwv');
+        sc.addFrustum(pAdapterEnd, [xStack, yArm, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+        sc.addLabel([xSink-3.2, 24.4, zSink+0.8], 'AirGap ET112-001 (White)', '#2563eb', 'dwv');
+      }
+    }
+
+    // Interactive State
+    let activeStep = 8; // 1..8 (8 = Complete Full Sink!)
+    let activeCam = 'iso';
+    let showSharpie = true, showSupports = true, showCabinet = true, showMidShelf = true, showDoors = false, showLabels = true, showRuler = true, wideCanvas = false;
+    let yaw = -0.34, pitch = 0.17, zoom = 1.0, panX = 0, panY = 0;
+    let cachedScene = null;
+
+    function buildFullScene() {
+      const sc = new MeshScene();
+      const xStack = -18.5, zStack = 8.5, yStop = 20.0;
+      const xSink = -23.50, zSink = 12.16, xFaucet = -23.50, zFaucet = 3.33;
+      const xColdStop = -19.85, zColdStop = 1.5, xHotStop = -27.0, zHotStop = 1.0;
+      const xL = -34.875, xR = -1.0, zBack = 0.3, zFront = 24.3;
+      const drawTopMode = (activeCam === 'drawBot' || activeCam === 'drawMid');
+
+      // 1. Concrete Walls, Footing Ledge (Z=0..5.5"), Blue Foam & Dirt/Paver Grade
+      sc.addBox(-39, 0, -10, 42, -0.8, 0, MATS.concrete, 'env');
+      sc.addBox(0, 0.8, -10, 42, 0, 26, MATS.concreteSd, 'env');
+      sc.addBox(-39, -13.5, -10, 0.0, 0.0, 5.5, MATS.footing, 'env');
+      sc.addBox(-39, 0, -1.5, 0.5, 0.01, 0.35, MATS.foamBlue, 'env');
+      sc.addBox(-39, 0, -0.3, 0.0, 5.5, 26, MATS.dirt, 'env');
+
+      if (showRuler && !drawTopMode) {
+        [0, 4.0, 7, 16.5, 20.0, 28.65, 30.375, 36.25].forEach(yIn => {
+          const isShelf = yIn === 4.0 || yIn === 16.5, isStop = yIn === 20.0, isAav = yIn === 28.65;
+          sc.addLine([-38.8, yIn, 0.15], [-0.2, yIn, 0.15],
+            yIn === 16.5 ? 'rgba(56,189,248,0.72)' : (yIn === 4.0 ? 'rgba(245,158,11,0.58)' : (isAav ? 'rgba(217,119,6,0.52)' : (isStop ? 'rgba(16,185,129,0.55)' : (yIn === 0 ? 'rgba(59,130,246,0.65)' : 'rgba(148,163,184,0.20)')))),
+            isShelf || yIn === 0 || isStop || isAav ? 1.35 : 0.8, isShelf ? [5, 3] : [3, 4]);
+        });
+      }
+
+      // Temporary 120V conduit (moved Wednesday in Step 8 -> high-left GFCI!)
+      sc.addFrustum([-9.2, -10, 1.4], [-9.2, 8.5, 1.4], 0.38, 0.38, 8, MATS.conduit, 'env');
+      if (activeStep < 3) {
+        sc.addBox(-9.5, -6.2, 4.2, 8.6, 2.2, 4.5, MATS.hazardBox, 'env');
+        sc.addLabel([-7.8, 6.4, 5.0], '120V Box (Relocate Wed!)', '#dc2626', 'env');
+      }
+
+      // 2. Installed Opti 18+ + HYDRO MASTER + PRV + Hot & Cold PEX up to 20" AFF Stops
+      if (!drawTopMode) {
+        buildOpti18Plus(sc);
+        buildHydroMasterValve(sc, -13.2, 2.0, true);
+        buildHydroMasterValve(sc,  -7.2, 2.0, false);
+        sc.addLabel([-10.2, 34.8, 2.5], 'OPTIMAL OPTI 18+ (Left=HOT, Right=COLD)', '#1e293b', 'heater');
+        sc.addLabel([-16.1, 13.8, 3.2], 'PRV + 12" SS Drop', '#475569', 'prv');
+      } else {
+        // In Top-Down Sharpie Draw mode, show concise pipe pass-through stubs so clearances are crystal clear!
+        sc.addFrustum([-16.1, 1.0, 2.0], [-16.1, activeCam === 'drawMid' ? 19.0 : 6.8, 2.0], 0.525, 0.525, 12, MATS.ss, 'prv');
+      }
+
+      const hotHosePts = sampleCubic([-13.2, 10.45, 2.0], [-13.2, 7.2, 1.15], [-15.8, 7.0, 1.0], [-23.2, 7.0, 1.0], 22);
+      if (!drawTopMode) sc.addCorrugatedHose(hotHosePts, 0.44, 0.56, 'hotStack');
+      sc.addFrustum([-23.2, 7.0, 1.0], [-24.2, 7.0, 1.0], 0.54, 0.54, 6, MATS.brass, 'hotStack');
+      sc.addSweptTube([[-24.2, 7.0, 1.0], [-26.4, 7.0, 1.0]], 0.34, 10, MATS.pexRed, 'hotStack');
+      buildBrassPexTee(sc, [-27.0, 7.0, 1.0], [-1, 0, 0], [0, 1, 0], 0.34, 0.34, 'hotStack');
+      sc.addSweptTube([[-27.0, 8.1, 1.0], [-27.0, yStop-0.5, 1.0]], 0.34, 10, MATS.pexRed, 'hotStack');
+      buildAngleStop(sc, xHotStop, yStop, zHotStop, true);
+      sc.addSweptTube(sampleCubic([-28.1, 7.0, 1.0], [-30.0, 7.0, 1.0], [-30.4, 5.4, 1.2], [-30.4, -8.0, 1.6], 14), 0.34, 10, MATS.pexRed, 'hotStack');
+
+      const coldHosePts = sampleCubic([-7.2, 10.45, 2.0], [-7.2, 5.4, 1.1], [-9.8, 5.2, 1.0], [-15.65, 5.2, 1.0], 22);
+      if (!drawTopMode) sc.addCorrugatedHose(coldHosePts, 0.44, 0.56, 'coldStack');
+      sc.addFrustum([-15.65, 5.2, 1.0], [-16.65, 5.2, 1.0], 0.56, 0.56, 6, MATS.brass, 'coldStack');
+      sc.addSweptTube([[-16.65, 5.2, 1.0], [-19.25, 5.2, 1.0]], 0.46, 10, MATS.pexWhite, 'coldStack');
+      buildBrassPexTee(sc, [-19.85, 5.2, 1.0], [-1, 0, 0], [0, 1, 0], 0.46, 0.34, 'coldStack');
+      sc.addSweptTube(sampleCubic([-19.85, 6.3, 1.0], [-19.85, 7.4, 2.2], [-19.85, 9.6, 2.0], [xColdStop, yStop-0.5, zColdStop], 14), 0.34, 10, MATS.pexBlue, 'coldStack');
+      buildAngleStop(sc, xColdStop, yStop, zColdStop, false);
+
+      // Natural sweep 3/4" white cold PEX into trench
+      const R = 5.50, cxArc = -20.95, cyArc = 5.2 - R, pexArc = [];
+      for (let i = 0; i <= 14; i++) {
+        const th = (Math.PI / 2) + (Math.PI / 2) * (i / 14);
+        pexArc.push([cxArc + R * Math.cos(th), cyArc + R * Math.sin(th), 1.0 + 0.12 * (i / 14)]);
+      }
+      pexArc.push([cxArc - R, -9.0, 1.15]);
+      sc.addSweptTube(pexArc, 0.46, 10, MATS.pexWhite, 'coldStack');
+
+      // 3. Structural Supports (4 Corner Pavers + 3-1/8" Center Support Block + Wall Anti-Tip Brackets)
+      if (showSupports) {
+        buildStructuralSupports(sc, xL, xR, zBack, zFront, activeStep);
+      }
+
+      // 4. IKEA GRILLSKAR Cabinet + Sharpie Cut Overlays (Step >= 2)
+      if (showCabinet && activeStep >= 2) {
+        const showMidEffective = showMidShelf && activeCam !== 'drawBot';
+        buildGrillskarExact(sc, activeStep, showMidEffective, showDoors, showSharpie, showSupports, xStack, zStack);
+        if (activeCam === 'drawBot') {
+          sc.addLabel([-19.9, 4.4, 15.0], 'BOTTOM SHELF (4" AFF) - FLUSH TO REAR LEGS (ZERO BENDING!)', '#dc2626', 'sharpie');
+        } else if (activeCam === 'drawMid') {
+          sc.addLabel([-18.5, 16.9, 16.5], 'MIDDLE SHELF (16.5" AFF) - 1" REAR INSET -> CUT #3 IS ONLY 3-1/2" DEEP!', '#d97706', 'sharpie');
+        }
+      }
+
+      // 5. DWV Stack, Cleanout, AAV & P-Trap
+      if (!drawTopMode) {
+        buildDwvAndAav(sc, activeStep, xSink, zSink, xStack, zStack);
+      } else {
+        sc.addFrustum([xStack, -1.6, zStack], [xStack, activeCam === 'drawMid' ? 19.5 : 7.0, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      }
+
+      // 6. Kraus Faucet (Step >= 4) + Feed Tee & Looped 26" Braids (Step >= 7)
+      if (activeStep >= 4 && !drawTopMode) {
+        buildKrausFaucet(sc, xFaucet, zFaucet, xColdStop, zColdStop, xHotStop, zHotStop, yStop, activeStep >= 7);
+      }
+      if (activeStep >= 7 && !drawTopMode) {
+        const yFeedSide = yStop + 1.90;
+        sc.addFrustum([xColdStop, yStop+1.15, zColdStop], [xColdStop, yStop+2.65, zColdStop], 0.42, 0.42, 6, MATS.chrome, 'ro');
+        sc.addFrustum([xColdStop-0.95, yFeedSide, zColdStop], [xColdStop, yFeedSide, zColdStop], 0.30, 0.30, 8, MATS.chrome, 'ro');
+        sc.addLabel([xColdStop, yStop+3.2, zColdStop+1.0], 'Waterdrop 3/8" Feed Tee (21-7/8" AFF, Bare)', '#0284c7', 'ro');
+      }
+
+      // 7. Waterdrop G2P600 RO + Tubes + Relocated High-Left 120V GFCI (Step === 8)
+      if (activeStep >= 8 && !drawTopMode) {
+        sc.addBox(-33.7, -27.79, 16.5, 30.48, 4.8, 22.13, MATS.roUnit, 'ro');
+        sc.addBox(-33.3, -28.19, 17.0, 29.9, 22.13, 22.38, MATS.roFace, 'ro');
+        sc.addBox(-33.0, -29.8, 26.0, 29.5, 0.1, 1.6, MATS.gfciGood, 'ro');
+        sc.addBox(-32.4, -30.5, 26.6, 28.4, 1.6, 3.2, MATS.powerCord, 'ro');
+        sc.addSweptTube(sampleCubic([-31.4, 26.6, 2.4], [-32.2, 24.5, 3.0], [-32.4, 22.5, 3.8], [-32.2, 21.0, 4.8], 12), 0.14, 6, MATS.powerCord, 'ro');
+        const yFeedSide = yStop + 1.90;
+        sc.addSweptTube(sampleCubic([xColdStop-0.95, yFeedSide, zColdStop], [-25.0, yFeedSide+2.5, 2.2], [-29.5, 20.5, 3.2], [-30.6, 23.0, 4.8], 16), 0.19, 8, MATS.peWhite, 'ro');
+        sc.addSweptTube(sampleCubic([-31.4, 24.5, 4.8], [-30.0, 28.5, 3.2], [-27.0, 30.8, 3.4], [xFaucet-1.2, 31.4, zFaucet+0.4], 16), 0.14, 8, MATS.pePure, 'ro');
+        sc.addSweptTube(sampleCubic([-29.4, 22.0, 4.8], [-27.8, 23.2, 7.5], [-26.8, 23.6, 10.6], [xSink-2.25, 23.6, zSink], 14), 0.14, 8, MATS.peWaste, 'ro');
+        sc.addLabel([-30.8, 24.0, 22.8], 'Waterdrop G2P600 (On 16.5" Shelf)', '#334155', 'ro');
+        sc.addLabel([-31.4, 30.3, 2.2], 'Relocated 120V GFCI (Wed)', '#059669', 'ro');
+      }
+
+      // Named 3D Snap Landmarks for Snap-to-Point Tape Measure
+      sc.addSnap([0, 0, 0], 'Origin: North/West Corner @ 0" AFF');
+      sc.addSnap([-13.2, 16.625, 2.0], 'Opti 18+ HOT Nipple (Left)');
+      sc.addSnap([-7.2, 16.625, 2.0], 'Opti 18+ COLD Nipple (Right)');
+      sc.addSnap([-27.0, yStop, 1.0], 'Hot BrassCraft Stop (20" AFF)');
+      sc.addSnap([xColdStop, yStop, zColdStop], 'Cold BrassCraft Stop (20" AFF)');
+      sc.addSnap([xStack, 2.0, zStack], '+2" AFF Trench ABS Stub Center');
+      sc.addSnap([xL, 4.0, zBack], 'Bottom Shelf Rear-Left Corner (0" L, 0" R)');
+      sc.addSnap([xR, 4.0, zBack], 'Bottom Shelf Rear-Right Corner (33-7/8" L)');
+      sc.addSnap([-32.25, 4.0, 3.55], 'Notch 1A Left Inner Corner (2-5/8" L, 3-1/4" D)');
+      sc.addSnap([-22.375, 4.0, 3.55], '5" Center Bridge Left Edge (12-1/2" L)');
+      sc.addSnap([-17.375, 4.0, 3.55], '5" Center Bridge Right Edge (17-1/2" L)');
+      sc.addSnap([-6.875, 4.0, 3.55], 'Notch 1B Right Inner Corner (28" L, 3-1/4" D)');
+      sc.addSnap([xStack, 4.0, zStack], 'Cut #2 Bottom ABS Hole (16-3/8" L, 8-1/4" R)');
+      if (activeStep >= 3 && showMidShelf) {
+        sc.addSnap([xL, 16.5, 1.3], 'Middle Shelf Rear-Left (1" Inset)');
+        sc.addSnap([-29.0, 16.5, 4.8], 'Cut #3 Left Inner Corner (5-7/8" L, 3-1/2" D)');
+        sc.addSnap([-4.0, 16.5, 4.8], 'Cut #3 Right Inner Corner (30-7/8" L, 3-1/2" D)');
+        sc.addSnap([-19.625, 16.5, 9.675], 'Cut #4 U-Slot Front-Left (15-1/4" L, 8-3/8" D)');
+        sc.addSnap([-17.375, 16.5, 9.675], 'Cut #4 U-Slot Front-Right (17-1/2" L, 8-3/8" D)');
+      }
+      if (activeStep >= 5 && !drawTopMode) {
+        sc.addSnap([xStack, 11.5, zStack+2.3], 'ABS Cleanout Plug (11-1/2" AFF)');
+        sc.addSnap([xStack, 19.6, zStack], 'Charlotte San Tee (19-5/8" AFF)');
+        sc.addSnap([xStack, 28.65, zStack], 'RAGNAR20 1051 AAV Top (28-5/8" AFF)');
+      }
+      if (activeStep >= 6 && !drawTopMode) {
+        sc.addSnap([-21.75, 17.2, zSink], 'Dearborn P-Trap Bottom (17.2" AFF - Clears Shelf!)');
+        sc.addSnap([xSink, 23.6, zSink], 'AirGap ET112-001 (RO Waste Port)');
+      }
+      return sc;
+    }
+
+    // =========================================================================
+    // RENDERER + FULL-VIEWPORT RESIZE OBSERVER + ZOOM/PAN/ORBIT + 3D TAPE MEASURE
+    // =========================================================================
+    const canvas = document.getElementById('cad');
+    const ctx = canvas.getContext('2d');
+    const canvasPane = document.getElementById('canvasPane');
+    const sidePane = document.getElementById('sidePane');
+    const rootWrap = document.getElementById('rootWrap');
+    const mainGrid = document.getElementById('mainGrid');
+    const zoomReadout = document.getElementById('zoomReadout');
+    const btnFull = document.getElementById('btnFull');
+    const togglePanel = document.getElementById('togglePanel');
+    const statusBadge = document.getElementById('statusBadge');
+    const btnMeasure = document.getElementById('btnMeasure');
+    const btnClearMeas = document.getElementById('btnClearMeas');
+    const measHud = document.getElementById('measHud');
+    const stepCounter = document.getElementById('stepCounter');
+
+    let measureMode = false, hoverSnap = null, pendingPointA = null, measurements = [];
+
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function toFractionInches(val) {
+      const sixteenths = Math.round(Math.abs(val) * 16);
+      const whole = Math.floor(sixteenths / 16), rem = sixteenths % 16;
+      if (rem === 0) return `${whole}"`;
+      const g = gcd(rem, 16);
+      return whole > 0 ? `${whole}-${rem/g}/${16/g}"` : `${rem/g}/${16/g}"`;
+    }
+    function fmtCoord(p) {
+      const fromCabL = p[0] + 34.875;
+      return `CabL:${toFractionInches(fromCabL)}, Y:${p[1].toFixed(1)}" AFF, Z:${p[2].toFixed(1)}"`;
+    }
+    function updateMeasHud() {
+      btnClearMeas.classList.toggle('hidden', measurements.length === 0 && !pendingPointA);
+      if (!measureMode) { measHud.classList.add('hidden'); return; }
+      measHud.classList.remove('hidden');
+      if (pendingPointA && hoverSnap) {
+        const d = V3.len(V3.sub(hoverSnap.p, pendingPointA.p));
+        const dx = Math.abs(hoverSnap.p[0] - pendingPointA.p[0]);
+        const dy = Math.abs(hoverSnap.p[1] - pendingPointA.p[1]);
+        const dz = Math.abs(hoverSnap.p[2] - pendingPointA.p[2]);
+        measHud.innerHTML = `<strong>${toFractionInches(d)}</strong> (${d.toFixed(2)}") &middot; &Delta;X:${toFractionInches(dx)} &Delta;Y:${toFractionInches(dy)} &Delta;Z:${toFractionInches(dz)} &rarr; ${hoverSnap.name || fmtCoord(hoverSnap.p)}`;
+      } else if (pendingPointA) {
+        measHud.innerHTML = `Point A locked (${pendingPointA.name || fmtCoord(pendingPointA.p)}) - click Point B`;
+      } else if (hoverSnap) {
+        measHud.innerHTML = `Snap: <strong>${hoverSnap.name || 'Vertex'}</strong> (${fmtCoord(hoverSnap.p)}) - click Point A`;
+      } else if (measurements.length > 0) {
+        const last = measurements[measurements.length - 1];
+        const d = V3.len(V3.sub(last.b.p, last.a.p));
+        measHud.innerHTML = `Last: <strong>${toFractionInches(d)}</strong> (${d.toFixed(2)}") - click any point to measure again`;
+      } else {
+        measHud.innerHTML = 'Measure ON: hover any Sharpie cut corner, support block, or pipe &rarr; click Point A &rarr; Point B';
+      }
+    }
+
+    function getTarget() {
+      if (activeCam === 'drawBot') return [-17.9, 4.0, 10.0];
+      if (activeCam === 'drawMid') return [-17.9, 16.5, 10.5];
+      if (activeCam === 'supports') return [-18.5, 6.2, 8.5];
+      if (activeCam === 'aav') return [-20.0, 21.0, 10.0];
+      return [-18.2, 17.0, 8.0];
+    }
+    const LIGHT_DIR = V3.norm([0.35, 0.68, 0.70]);
+
+    function worldToCam(p) {
+      const T = getTarget();
+      const rx = p[0] - T[0], ry = p[1] - T[1], rz = p[2] - T[2];
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = rx * cy + rz * sy, z1 = -rx * sy + rz * cy;
+      return [x1, ry * cp - z1 * sp, ry * sp + z1 * cp];
+    }
+    function camToScreen(c, cx, cy, sc) {
+      const camDist = 98;
+      const f = camDist / Math.max(12, camDist - c[2]);
+      return { sx: cx + panX + c[0] * sc * f, sy: cy + panY - c[1] * sc * f, z: c[2], f };
+    }
+
+    function findNearestSnap(mx, my, cx, cy, sc) {
+      if (!cachedScene) return null;
+      const pool = cachedScene.getSnapPool();
+      let best = null, bestScore = Infinity;
+      for (let i = 0; i < pool.length; i++) {
+        const s = pool[i], camP = worldToCam(s.p);
+        if (camP[2] > 86) continue;
+        const sp = camToScreen(camP, cx, cy, sc);
+        const distPx = Math.hypot(sp.sx - mx, sp.sy - my);
+        if (distPx <= (s.priority ? 22 : 15)) {
+          const score = distPx - (s.priority ? 10 : 0) - camP[2] * 0.04;
+          if (score < bestScore) { bestScore = score; best = { p: s.p, name: s.name, sx: sp.sx, sy: sp.sy }; }
+        }
+      }
+      return best;
+    }
+
+    function drawMeasureDim(a, b, cx, cy, sc, isLive) {
+      const sa = camToScreen(worldToCam(a.p), cx, cy, sc), sb = camToScreen(worldToCam(b.p), cx, cy, sc);
+      const d = V3.len(V3.sub(b.p, a.p));
+      ctx.save();
+      ctx.strokeStyle = isLive ? '#e879f9' : '#22d3ee';
+      ctx.lineWidth = isLive ? 2.2 : 2.5;
+      if (isLive) ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(sa.sx, sa.sy); ctx.lineTo(sb.sx, sb.sy); ctx.stroke();
+      ctx.setLineDash([]);
+      [sa, sb].forEach(pt => {
+        ctx.fillStyle = isLive ? '#e879f9' : '#22d3ee';
+        ctx.beginPath(); ctx.arc(pt.sx, pt.sy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4; ctx.stroke();
+      });
+      const mx = (sa.sx + sb.sx) * 0.5, my = (sa.sy + sb.sy) * 0.5;
+      const txt = `${toFractionInches(d)} (${d.toFixed(2)}")`;
+      ctx.font = '700 11px ui-monospace, monospace';
+      const w = ctx.measureText(txt).width + 12, h = 19;
+      ctx.fillStyle = isLive ? 'rgba(134,25,143,0.95)' : 'rgba(14,116,144,0.95)';
+      ctx.strokeStyle = isLive ? '#f5d0fe' : '#a5f3fc'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(mx - w/2, my - h/2, w, h, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(txt, mx, my + 0.5);
+      ctx.restore();
+    }
+
+    function renderFrame() {
+      if (!cachedScene) cachedScene = buildFullScene();
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.max(260, Math.round(rect.width * dpr));
+        canvas.height = Math.max(220, Math.round(rect.height * dpr));
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W * 0.50, cy = H * 0.53;
+      const sc = Math.min(W / 47, H / 48) * zoom;
+
+      const drawList = [];
+      for (let i = 0; i < cachedScene.faces.length; i++) {
+        const f = cachedScene.faces[i];
+        const cv = f.verts.map(worldToCam);
+        const n = V3.norm(V3.cross(V3.sub(cv[1], cv[0]), V3.sub(cv[2], cv[0])));
+        if (!f.doubleSided && f.mat.alpha >= 0.99 && n[2] < -0.18) continue;
+        const avgZ = (cv[0][2] + cv[1][2] + cv[2][2] + cv[3][2]) * 0.25;
+        const nUse = n[2] < 0 ? V3.mul(n, -1) : n;
+        const diff = Math.max(0, V3.dot(nUse, LIGHT_DIR));
+        const halfV = V3.norm(V3.add(LIGHT_DIR, [0, 0, 1]));
+        const spec = Math.pow(Math.max(0, V3.dot(nUse, halfV)), 22) * f.mat.spec;
+        const shade = 0.44 + 0.56 * diff;
+        const r = Math.min(255, Math.round(f.mat.rgb[0] * shade + 255 * spec));
+        const g = Math.min(255, Math.round(f.mat.rgb[1] * shade + 255 * spec));
+        const b = Math.min(255, Math.round(f.mat.rgb[2] * shade + 255 * spec));
+        drawList.push({ z: avgZ, sp: cv.map(c => camToScreen(c, cx, cy, sc)), fill: `rgba(${r},${g},${b},${f.mat.alpha})`, stroke: f.mat.stroke });
+      }
+      drawList.sort((a, b) => a.z - b.z);
+
+      for (let i = 0; i < drawList.length; i++) {
+        const d = drawList[i];
+        ctx.beginPath();
+        ctx.moveTo(d.sp[0].sx, d.sp[0].sy); ctx.lineTo(d.sp[1].sx, d.sp[1].sy);
+        ctx.lineTo(d.sp[2].sx, d.sp[2].sy); ctx.lineTo(d.sp[3].sx, d.sp[3].sy);
+        ctx.closePath(); ctx.fillStyle = d.fill; ctx.fill();
+        if (d.stroke) { ctx.strokeStyle = d.stroke; ctx.lineWidth = 0.65; ctx.stroke(); }
+      }
+
+      // Ruler & helper lines
+      cachedScene.lines.forEach(ln => {
+        const a = camToScreen(worldToCam(ln.p0), cx, cy, sc), b = camToScreen(worldToCam(ln.p1), cx, cy, sc);
+        ctx.save(); ctx.strokeStyle = ln.color; ctx.lineWidth = ln.lw;
+        if (ln.dash.length) ctx.setLineDash(ln.dash);
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); ctx.restore();
+      });
+
+      // 3D Sharpie Dimension Bars (direct on-shelf tape measurements!)
+      cachedScene.dims.forEach(dm => {
+        const a = camToScreen(worldToCam(dm.p0), cx, cy, sc);
+        const b = camToScreen(worldToCam(dm.p1), cx, cy, sc);
+        const midW = V3.add(V3.mul(V3.add(dm.p0, dm.p1), 0.5), dm.offset);
+        const m = camToScreen(worldToCam(midW), cx, cy, sc);
+        ctx.save();
+        ctx.strokeStyle = dm.color; ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        [a, b].forEach(pt => {
+          ctx.fillStyle = dm.color;
+          ctx.beginPath(); ctx.arc(pt.sx, pt.sy, 3.0, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        const tw = ctx.measureText(dm.text).width + 10, th = 16;
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.strokeStyle = dm.color; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(m.sx - tw/2, m.sy - th/2, tw, th, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(dm.text, m.sx, m.sy + 0.5);
+        ctx.restore();
+      });
+
+      if (showRuler && activeCam !== 'drawBot' && activeCam !== 'drawMid') {
+        [0, 4.0, 7, 16.5, 20, 28.65, 30.375, 36.25].forEach(yIn => {
+          const pt = camToScreen(worldToCam([-38.6, yIn, 0.2]), cx, cy, sc);
+          ctx.save(); ctx.font = '600 9.5px ui-monospace, monospace';
+          ctx.fillStyle = yIn === 16.5 ? '#38bdf8' : (yIn === 4.0 ? '#f59e0b' : (yIn === 28.65 ? '#d97706' : (yIn === 20 ? '#10b981' : (yIn === 0 ? '#3b82f6' : '#94a3b8'))));
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`${yIn}"`, pt.sx + 2, pt.sy); ctx.restore();
+        });
+      }
+
+      if (showLabels) {
+        cachedScene.labels.forEach(lb => {
+          const pt = camToScreen(worldToCam(lb.p), cx, cy, sc);
+          if (pt.sx < -40 || pt.sx > W + 40 || pt.sy < -20 || pt.sy > H + 20) return;
+          ctx.save(); ctx.font = `600 ${zoom > 1.5 ? 11 : 9.5}px system-ui, sans-serif`;
+          const w = ctx.measureText(lb.text).width + 10, h = 16;
+          const bx = Math.min(Math.max(4, pt.sx - w / 2), W - w - 4);
+          const by = Math.min(Math.max(26, pt.sy - h / 2), H - h - 22);
+          ctx.fillStyle = lb.bg; ctx.beginPath(); ctx.roundRect(bx, by, w, h, 4); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(lb.text, bx + w / 2, by + h / 2 + 0.5); ctx.restore();
+        });
+      }
+
+      // Snap-to-Point Tape Measure overlay
+      if (measureMode) {
+        ctx.save();
+        cachedScene.snaps.forEach(s => {
+          const camP = worldToCam(s.p); if (camP[2] > 86) return;
+          const sp = camToScreen(camP, cx, cy, sc);
+          ctx.fillStyle = 'rgba(232,121,249,0.58)'; ctx.strokeStyle = 'rgba(245,208,254,0.9)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(sp.sx, sp.sy, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        ctx.restore();
+      }
+      measurements.forEach(m => drawMeasureDim(m.a, m.b, cx, cy, sc, false));
+      if (measureMode) {
+        if (pendingPointA) {
+          const sa = camToScreen(worldToCam(pendingPointA.p), cx, cy, sc);
+          ctx.save(); ctx.fillStyle = '#e879f9'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(sa.sx, sa.sy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+          if (hoverSnap) drawMeasureDim(pendingPointA, hoverSnap, cx, cy, sc, true);
+        }
+        if (hoverSnap) {
+          const sp = camToScreen(worldToCam(hoverSnap.p), cx, cy, sc);
+          ctx.save(); ctx.strokeStyle = '#f0abfc'; ctx.lineWidth = 1.8; ctx.setLineDash([3, 2]);
+          ctx.beginPath(); ctx.arc(sp.sx, sp.sy, 9.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]); ctx.fillStyle = '#e879f9';
+          ctx.beginPath(); ctx.arc(sp.sx, sp.sy, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+      }
+    }
+
+    // Dynamic Full-Viewport Resizer (NEVER gated on window.self === window.top!)
+    function syncViewportSize() {
+      const INLINE_MIN_H = 430;
+      const topH = document.getElementById('topBar')?.offsetHeight || 42;
+      const legH = document.getElementById('legendBar')?.offsetHeight || 28;
+      const targetH = Math.max(INLINE_MIN_H, Math.floor(window.innerHeight - topH - legH - 42));
+      const fullMode = targetH > INLINE_MIN_H + 18 || !!document.fullscreenElement;
+      document.body.style.background = fullMode ? 'var(--bg)' : 'transparent';
+      rootWrap.style.padding = fullMode ? '10px 14px' : '6px 0';
+      canvasPane.style.height = targetH + 'px';
+      sidePane.style.height = targetH + 'px';
+      mainGrid.classList.toggle('wide', wideCanvas);
+      togglePanel.textContent = wideCanvas ? 'Guide' : 'Wide';
+      btnFull.textContent = document.fullscreenElement ? 'Exit Full' : 'Full Screen';
+      renderFrame();
+    }
+
+    function setZoom(next) {
+      zoom = Math.max(0.55, Math.min(4.5, next));
+      zoomReadout.textContent = `${Math.round(zoom * 100)}%`;
+      renderFrame();
+    }
+
+    function setCamera(v) {
+      activeCam = v;
+      cachedScene = null;
+      document.querySelectorAll('.vbtn').forEach(x => {
+        x.className = 'vbtn';
+        if (x.dataset.v === 'drawBot') x.classList.add('btn-rose');
+        else if (x.dataset.v === 'drawMid') x.classList.add('btn-amber');
+        else if (x.dataset.v === 'supports') x.classList.add('btn-emerald');
+        if (x.dataset.v === v) x.className = 'vbtn btn-solid';
+      });
+      if (v === 'iso')      { yaw = -0.34; pitch = 0.17; panX = 0; panY = 0; zoom = 1.0; }
+      if (v === 'drawBot')  { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.18; statusBadge.textContent = 'SHARPIE TEMPLATE: BOTTOM SHELF (4" AFF) - 2 NOTCHES + 5" BRIDGE'; }
+      if (v === 'drawMid')  { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.18; statusBadge.textContent = 'SHARPIE TEMPLATE: MIDDLE SHELF (16.5", 1" INSET -> ONLY 3-1/2" DEEP!)'; }
+      if (v === 'supports') { yaw = -0.42; pitch = -0.16; panX = 0; panY = -14; zoom = 1.32; statusBadge.textContent = 'STRUCTURAL SUPPORTS: 5" INTACT LIP + 3-1/8" PAVER BLOCK + 4 CORNER PADS'; }
+      if (v === 'aav')      { yaw = -0.45; pitch = 0.10; panX = 12; panY = 20; zoom = 1.78; statusBadge.textContent = 'DWV & AAV: P-TRAP CLEARS 16.5" SHELF + TAPED RAGNAR20 1051 AAV'; }
+      if (v === 'front')    { yaw = 0.0;   pitch = 0.02; panX = 0; panY = 0; zoom = 1.0; }
+      if (v === 'side')     { yaw = -1.35; pitch = 0.08; panX = 0; panY = 0; zoom = 1.0; }
+      zoomReadout.textContent = `${Math.round(zoom * 100)}%`;
+      renderFrame();
+    }
+
+    function setStep(num, autoCam = false) {
+      activeStep = Math.max(1, Math.min(8, num));
+      stepCounter.textContent = `Step ${activeStep}/8`;
+      const cur = STEPS[activeStep - 1];
+      statusBadge.textContent = activeStep === 8 && activeCam === 'iso'
+        ? 'FULL SINK + SHARPIE CUTS + ZERO-WOOD SUPPORTS'
+        : `STEP ${cur.num}/8: ${cur.title.toUpperCase()}`;
+      cachedScene = null;
+      renderSteps();
+      if (autoCam && cur.cam) setCamera(cur.cam);
+      else renderFrame();
+    }
+
+    function renderSteps() {
+      const list = document.getElementById('stepList');
+      const det = document.getElementById('stepDetail');
+      list.innerHTML = '';
+      STEPS.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = `step-btn ${s.num === activeStep ? 'active' : ''}`;
+        btn.innerHTML = `
+          <span class="step-title">
+            <span class="step-num">${s.num}</span>
+            <span class="step-text">${s.title}</span>
+          </span>
+          <span class="tag" style="${s.tagStyle}">${s.tag}</span>
+        `;
+        btn.addEventListener('click', () => setStep(s.num, true));
+        list.appendChild(btn);
+      });
+      const cur = STEPS[activeStep - 1];
+      det.innerHTML = `
+        <div style="font-weight:700; color:var(--fg);">Step ${cur.num}: ${cur.title}</div>
+        <div class="detail-cut"><strong>Exact Cut / Position:</strong> ${cur.cut}</div>
+        <div class="detail-seal"><strong>Seal / Hardware:</strong> ${cur.seal}</div>
+        <div style="color:var(--muted);">${cur.text}</div>
+      `;
+    }
+
+    // Pointer Orbit / Pan / Pinch / Measure
+    let dragMode = null, lx = 0, ly = 0, downX = 0, downY = 0, movedPx = 0;
+    const pointers = new Map(); let pinchDist0 = 0, zoom0 = 1;
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('pointerdown', e => {
+      canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        const [a, b] = Array.from(pointers.values()); pinchDist0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; dragMode = 'pinch';
+      } else {
+        dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+        lx = downX = e.clientX; ly = downY = e.clientY; movedPx = 0;
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      if (!pointers.has(e.pointerId)) {
+        if (measureMode) {
+          const cx = rect.width * 0.50, cy = rect.height * 0.53;
+          const sc = Math.min(rect.width / 47, rect.height / 48) * zoom;
+          hoverSnap = findNearestSnap(e.clientX - rect.left, e.clientY - rect.top, cx, cy, sc);
+          updateMeasHud(); renderFrame();
+        }
+        return;
+      }
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2 && pinchDist0 > 0) {
+        const [a, b] = Array.from(pointers.values()); setZoom(zoom0 * (Math.hypot(a.x - b.x, a.y - b.y) / pinchDist0));
+      } else {
+        movedPx = Math.max(movedPx, Math.hypot(e.clientX - downX, e.clientY - downY));
+        if (movedPx >= 5) {
+          if (dragMode === 'orbit') {
+            yaw += (e.clientX - lx) * 0.011;
+            pitch = Math.max(-0.55, Math.min(1.54, pitch + (e.clientY - ly) * 0.01));
+          } else if (dragMode === 'pan') {
+            panX += e.clientX - lx; panY += e.clientY - ly;
+          }
+          lx = e.clientX; ly = e.clientY; renderFrame();
+        }
+      }
+    });
+    const endP = (e, isCancel) => {
+      const wasClick = !isCancel && movedPx < 5 && dragMode === 'orbit' && pointers.size === 1;
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) dragMode = null;
+      if (wasClick && measureMode) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = rect.width * 0.50, cy = rect.height * 0.53;
+        const sc = Math.min(rect.width / 47, rect.height / 48) * zoom;
+        const snapped = findNearestSnap(e.clientX - rect.left, e.clientY - rect.top, cx, cy, sc);
+        if (snapped) {
+          if (!pendingPointA) pendingPointA = { p: snapped.p, name: snapped.name };
+          else { measurements.push({ a: pendingPointA, b: { p: snapped.p, name: snapped.name } }); pendingPointA = null; }
+          hoverSnap = snapped; updateMeasHud(); renderFrame();
+        }
+      }
+    };
+    canvas.addEventListener('pointerup', e => endP(e, false));
+    canvas.addEventListener('pointercancel', e => endP(e, true));
+    canvas.addEventListener('pointerleave', () => { if (measureMode) { hoverSnap = null; updateMeasHud(); renderFrame(); } });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.12 : 0.89)); }, { passive: false });
+
+    function setMeasureMode(on) {
+      measureMode = on;
+      if (!on) { pendingPointA = null; hoverSnap = null; }
+      canvas.style.cursor = on ? 'crosshair' : 'grab';
+      btnMeasure.className = on ? 'btn-fuchsia-on' : 'btn-fuchsia';
+      updateMeasHud(); renderFrame();
+    }
+    btnMeasure.addEventListener('click', () => setMeasureMode(!measureMode));
+    btnClearMeas.addEventListener('click', () => { measurements = []; pendingPointA = null; updateMeasHud(); renderFrame(); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'm' || e.key === 'M') setMeasureMode(!measureMode);
+      if (e.key === 'ArrowRight') setStep(activeStep + 1, true);
+      if (e.key === 'ArrowLeft') setStep(activeStep - 1, true);
+      if (e.key === 'Escape') {
+        if (pendingPointA) { pendingPointA = null; updateMeasHud(); renderFrame(); }
+        else if (measurements.length) { measurements = []; updateMeasHud(); renderFrame(); }
+        else if (measureMode) setMeasureMode(false);
+      }
+    });
+
+    document.getElementById('btnAllSteps').addEventListener('click', () => { setStep(8, false); setCamera('iso'); });
+    document.getElementById('btnStepPrev').addEventListener('click', () => setStep(activeStep - 1, true));
+    document.getElementById('btnStepNext').addEventListener('click', () => setStep(activeStep + 1, true));
+    document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom * 1.25));
+    document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom / 1.25));
+    document.getElementById('resetView').addEventListener('click', () => setCamera('iso'));
+    togglePanel.addEventListener('click', () => { wideCanvas = !wideCanvas; syncViewportSize(); });
+    btnFull.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject())
+          .catch(() => { wideCanvas = !wideCanvas; syncViewportSize(); });
+      } else { document.exitFullscreen(); }
+    });
+    document.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => setCamera(b.dataset.v)));
+
+    document.getElementById('chkSharpie').addEventListener('change', e => { showSharpie = e.target.checked; cachedScene = null; renderFrame(); });
+    document.getElementById('chkSupports').addEventListener('change', e => { showSupports = e.target.checked; cachedScene = null; renderFrame(); });
+    document.getElementById('chkCabinet').addEventListener('change', e => { showCabinet = e.target.checked; cachedScene = null; renderFrame(); });
+    document.getElementById('chkMidShelf').addEventListener('change', e => { showMidShelf = e.target.checked; cachedScene = null; renderFrame(); });
+    document.getElementById('chkDoors').addEventListener('change', e => { showDoors = e.target.checked; cachedScene = null; renderFrame(); });
+    document.getElementById('chkLabels').addEventListener('change', e => { showLabels = e.target.checked; renderFrame(); });
+    document.getElementById('chkRuler').addEventListener('change', e => { showRuler = e.target.checked; cachedScene = null; renderFrame(); });
+
+    document.addEventListener('fullscreenchange', syncViewportSize);
+    window.addEventListener('resize', syncViewportSize);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncViewportSize).observe(document.documentElement);
+
+    renderSteps();
+    syncViewportSize();
+  </script>
+</body>
+</html>
