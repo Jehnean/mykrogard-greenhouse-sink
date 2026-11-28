@@ -1150,6 +1150,15 @@
         sc.addFrustum(pFlat, pMid, 1.04, 1.04, 14, MATS.tapeBlue, 'dwv');   // Bright flat shoulder facing SCREW NUT!
         sc.addFrustum(pMid, pTaper, 1.04, 0.80, 14, MATS.slipBlue, 'dwv');  // Tapered cone pointing INTO FITTING!
       };
+      // Helper: realistic winged slip-joint twist nut (cylindrical body + 4 molded finger-grip wings!)
+      const addWingNut = (x, yTop, yBot, z, mat) => {
+        sc.addFrustum([x, yTop, z], [x, yBot, z], 1.10, 1.10, 12, mat, 'dwv');
+        const y0 = Math.min(yTop, yBot) + 0.06, y1 = Math.max(yTop, yBot) - 0.06;
+        sc.addBox(x - 1.24, x + 1.24, y0, y1, z - 0.11, z + 0.11, mat, 'dwv');
+        sc.addBox(x - 0.11, x + 0.11, y0, y1, z - 1.24, z + 1.24, mat, 'dwv');
+      };
+      // ONLY show virtual red saw-cut line markers when NOT animating gaskets (prevents mistaking cut marker for a red washer!)
+      const showCutRings = showDrainCuts && !uncutTest && activeCam !== 'gasketAnim' && exp < 0.02;
 
       // A. FLAT TOP-HAT TAILPIECE WASHER (Yellow highlight! Flat on BOTH faces, sits ON TOP of white Oatey flange!)
       sc.addFrustum([xSink, 27.65 + dyFlatW, zSink], [xSink, 27.47 + dyFlatW, zSink], 1.03, 1.03, 14, MATS.flatWasher, 'dwv');
@@ -1159,33 +1168,34 @@
       sc.addFrustum([xSink, yA1, zSink], [xSink, yA1 - 0.16, zSink], 1.03, 1.03, 14, MATS.pvcWhite, 'dwv');
       sc.addFrustum([xSink, yA1 - 0.16, zSink], [xSink, yA0, zSink], 0.80, 0.80, 14, MATS.pvcWhite, 'dwv');
       // C. DARK-GRAY KONE SCREW NUT (Positioned BELOW top flange, slides UP Piece A to clamp flange against KONE!)
-      sc.addFrustum([xSink, 27.60 + dyKoneNut, zSink], [xSink, 27.05 + dyKoneNut, zSink], 1.14, 1.14, 8, MATS.absHub, 'dwv');
+      addWingNut(xSink, 27.60 + dyKoneNut, 27.05 + dyKoneNut, zSink, MATS.absHub);
       if (exp > 0.18 || activeCam === 'gasketAnim') {
         sc.addLabel([xSink + 3.0, 27.55 + dyFlatW, zSink], 'FLAT Washer (ON TOP of White Flange!)', '#ca8a04', 'dwv');
         sc.addLabel([xSink - 3.4, 27.25 + dyKoneNut, zSink], 'KONE Nut (Slides UP Under White Flange)', '#334155', 'dwv');
       }
-      if (showDrainCuts && !uncutTest) {
-        sc.addFrustum([xSink, yA0, zSink], [xSink, yA0 + 0.15, zSink], 0.92, 0.92, 14, MATS.cutRing, 'dwv');
-        if (activeCam === 'drainCuts' || activeCam === 'gasketAnim') {
-          sc.addDim([xSink-1.5, yA1, zSink], [xSink-1.5, yA0, zSink], 'CUT #1: 1-7/8"', '#dc2626', [-1.8, 0, 0]);
-        }
+      if (showCutRings) {
+        sc.addFrustum([xSink, yA0, zSink], [xSink, yA0 + 0.06, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
+      }
+      if (showDrainCuts && !uncutTest && (activeCam === 'drainCuts' || activeCam === 'gasketAnim')) {
+        sc.addDim([xSink-1.5, yA1, zSink], [xSink-1.5, yA0, zSink], 'CUT #1: 1-7/8"', '#dc2626', [-1.8, 0, 0]);
       }
       sc.addSnap([xSink, yA0, zSink], 'Cut #1 Bottom (Oatey Piece A = 1-7/8")');
 
       // D. AIRGAP ET112-001 (OFFICIAL SPEC: 4.00" OVERALL NUT-TO-NUT HEIGHT = 2.75" BODY + 0.625" TOP/BOT NUTS x 3.50" WIDTH!)
-      // Top Slip Nut (Threads DOWN) + Blue Beveled Washer #1 (FLAT UP against nut / TAPER CONE DOWN into AirGap top!)
+      // Top Winged Slip Nut (Threads DOWN) + Blue Beveled Washer #1 (FLAT UP against nut / TAPER CONE DOWN into AirGap top!)
       const yAgTopBody = 26.00 - uncutDrop + dyAirGap;
       const yAgBotBody = 23.25 - uncutDrop + dyAirGap; // EXACT 2.75" body between nuts -> 4.00" exact overall nut-to-nut!
-      sc.addFrustum([xSink, 26.625 - uncutDrop + dyAgTopN, zSink], [xSink, 26.00 - uncutDrop + dyAgTopN, zSink], 1.12, 1.12, 8, MATS.pvcWhite, 'dwv');
+      addWingNut(xSink, 26.625 - uncutDrop + dyAgTopN, 26.00 - uncutDrop + dyAgTopN, zSink, MATS.pvcWhite);
       addBevelWasher([xSink, 26.40 - uncutDrop + dyAgTopW, zSink], [xSink, 26.00 - uncutDrop + dyAgTopW, zSink]);
       if (exp > 0.18 || activeCam === 'gasketAnim') {
         sc.addLabel([xSink + 3.6, 26.20 - uncutDrop + dyAgTopW, zSink], 'Blue Washer #1: FLAT UP (Nut) / TAPER DOWN (AirGap)', '#1d4ed8', 'dwv');
       }
 
-      // E. AIRGAP ET112-001 WHITE 3-WAY INLINE RO DRAIN ADAPTER (EXACT 2.75" BODY, 4.00" NUT-TO-NUT, 3.50" TOTAL WIDTH!)
-      const yAgMid = (yAgTopBody + yAgBotBody) * 0.5; // 24.625" AFF
+      // E. AIRGAP ET112-001 WHITE 3-WAY INLINE RO DRAIN ADAPTER (EXACT 2.75" BODY + MALE THREAD NECKS = 4.00" NUT-TO-NUT x 3.50" WIDTH!)
+      const yAgMid = (yAgTopBody + yAgBotBody) * 0.5;
+      sc.addFrustum([xSink, yAgTopBody + 0.36, zSink], [xSink, yAgTopBody, zSink], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv'); // top male thread neck
       sc.addFrustum([xSink, yAgTopBody, zSink], [xSink, yAgBotBody, zSink], 0.96, 0.96, 14, MATS.airGapWht, 'dwv');
-      // Compact 90-deg side tee collar + white hex/cap + 1/4" quick-connect collet (right edge +0.96" to left tip -2.54" = EXACT 3.50" width!)
+      sc.addFrustum([xSink, yAgBotBody, zSink], [xSink, yAgBotBody - 0.36, zSink], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv'); // bottom male thread neck
       sc.addFrustum([xSink - 0.85, yAgMid, zSink], [xSink - 1.95, yAgMid, zSink], 0.72, 0.64, 12, MATS.airGapWht, 'dwv');
       sc.addFrustum([xSink - 1.95, yAgMid, zSink], [xSink - 2.54, yAgMid, zSink], 0.34, 0.26, 10, MATS.airGapWin, 'dwv');
       sc.addSnap([xSink - 2.54, yAgMid, zSink], 'AirGap ET112-001 Left 1/4" RO Waste Port (3-1/2" W x 4" H Spec)');
@@ -1193,9 +1203,9 @@
         sc.addLabel([xSink - 3.6, yAgMid + 0.85, zSink + 0.5], 'AirGap ET112-001 (4" H x 3-1/2" W, Red Waste IN)', '#2563eb', 'dwv');
       }
 
-      // F. BLUE BEVELED WASHER #2 (TAPER UP into AirGap bottom / FLAT DOWN against bottom nut!) + BOTTOM SLIP NUT (Threads UP)
+      // F. BLUE BEVELED WASHER #2 (TAPER UP into AirGap bottom / FLAT DOWN against bottom nut!) + BOTTOM WINGED SLIP NUT (Threads UP)
       addBevelWasher([xSink, 22.85 - uncutDrop + dyAgBotW, zSink], [xSink, 23.25 - uncutDrop + dyAgBotW, zSink]);
-      sc.addFrustum([xSink, 23.25 - uncutDrop + dyAgBotN, zSink], [xSink, 22.625 - uncutDrop + dyAgBotN, zSink], 1.12, 1.12, 8, MATS.pvcWhite, 'dwv');
+      addWingNut(xSink, 23.25 - uncutDrop + dyAgBotN, 22.625 - uncutDrop + dyAgBotN, zSink, MATS.pvcWhite);
       if (exp > 0.18 || activeCam === 'gasketAnim') {
         sc.addLabel([xSink + 3.6, 23.05 - uncutDrop + dyAgBotW, zSink], 'Blue Washer #2: TAPER UP (AirGap) / FLAT DOWN (Nut)', '#1d4ed8', 'dwv');
       }
@@ -1203,24 +1213,25 @@
       // G. CUT #2: Oatey HDC9800 Piece B (2-1/2" Plain Smooth Cutoff bridging AirGap Bottom -> Dearborn Long Leg!)
       const yB1 = 23.85 - uncutDrop + dyPieceB, yB0 = yB1 - 2.50;
       sc.addFrustum([xSink, yB1, zSink], [xSink, yB0, zSink], 0.80, 0.80, 14, MATS.pvcWhite, 'dwv');
-      if (showDrainCuts && !uncutTest) {
-        sc.addFrustum([xSink, yB1 - 0.14, zSink], [xSink, yB1, zSink], 0.92, 0.92, 14, MATS.cutRing, 'dwv');
-        sc.addFrustum([xSink, yB0, zSink], [xSink, yB0 + 0.14, zSink], 0.92, 0.92, 14, MATS.cutRing, 'dwv');
-        if (activeCam === 'drainCuts' || activeCam === 'gasketAnim') {
-          sc.addFrustum([xSink - 2.2, yB0 + 1.625, zSink], [xSink - 2.2, yB0, zSink], 0.78, 0.78, 10, MATS.offcutRed, 'dwv');
-          sc.addDim([xSink - 1.5, yB1, zSink], [xSink - 1.5, yB0, zSink], 'CUT #2: 2-1/2" (Cutoff)', '#dc2626', [-2.2, 0, 0]);
-        }
+      if (showCutRings) {
+        sc.addFrustum([xSink, yB1 - 0.06, zSink], [xSink, yB1, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
+        sc.addFrustum([xSink, yB0, zSink], [xSink, yB0 + 0.06, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
+      }
+      if (showDrainCuts && !uncutTest && (activeCam === 'drainCuts' || activeCam === 'gasketAnim')) {
+        if (activeCam === 'drainCuts') sc.addFrustum([xSink - 2.2, yB0 + 1.625, zSink], [xSink - 2.2, yB0, zSink], 0.78, 0.78, 10, MATS.offcutRed, 'dwv');
+        sc.addDim([xSink - 1.5, yB1, zSink], [xSink - 1.5, yB0, zSink], 'CUT #2: 2-1/2" (Cutoff)', '#dc2626', [-2.2, 0, 0]);
       }
       sc.addSnap([xSink, yB0, zSink], 'Cut #2 Bottom (Oatey Piece B = 2-1/2")');
 
-      // H. DEARBORN P9704AB INLET SLIP NUT + BLUE BEVELED WASHER #3 (OFFICIAL SPEC: 4-5/8" OVERALL J-BEND HEIGHT!)
-      sc.addFrustum([xSink, 22.35 - uncutDrop + dyJbNut, zSink], [xSink, 21.75 - uncutDrop + dyJbNut, zSink], 1.12, 1.12, 8, MATS.pvcWhite, 'dwv');
+      // H. DEARBORN P9704AB INLET WINGED SLIP NUT + BLUE BEVELED WASHER #3 (OFFICIAL SPEC: 4-5/8" OVERALL J-BEND HEIGHT!)
+      addWingNut(xSink, 22.35 - uncutDrop + dyJbNut, 21.75 - uncutDrop + dyJbNut, zSink, MATS.pvcWhite);
       addBevelWasher([xSink, 22.15 - uncutDrop + dyJbWash, zSink], [xSink, 21.75 - uncutDrop + dyJbWash, zSink]);
       if (exp > 0.18 || activeCam === 'gasketAnim') {
         sc.addLabel([xSink + 3.6, 21.95 - uncutDrop + dyJbWash, zSink], 'Blue Washer #3: FLAT UP (Nut) / TAPER DOWN (J-Bend)', '#1d4ed8', 'dwv');
       }
 
-      // I. REAL DEARBORN P9704AB J-BEND (EXACT 4-5/8" OVERALL HEIGHT: Nut Top 22.35" -> Outer Bottom @ 17-3/4" AFF = +1-1/4" ABOVE 16.5" Shelf!)
+      // I. REAL DEARBORN P9704AB J-BEND (Male thread neck + EXACT 4-5/8" HEIGHT -> Outer Bottom @ 17-3/4" AFF = +1-1/4" ABOVE 16.5" Shelf!)
+      sc.addFrustum([xSink, 22.18 - uncutDrop + dyJbend, zSink], [xSink, 21.75 - uncutDrop + dyJbend, zSink], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv'); // J-bend top male threads
       const jPts = [
         [xSink, 22.15 - uncutDrop + dyJbend, zSink],
         [xSink, 20.40 - uncutDrop + dyJbend, zSink],
@@ -1268,13 +1279,13 @@
         sc.addLabel([pW4[0], pW4[1] + 1.5, pW4[2]], 'Washer #4: FLAT LEFT (Nut) / TAPER RIGHT (Adapter)', '#1d4ed8', 'dwv');
       }
 
-      if (showDrainCuts && !uncutTest) {
-        sc.addFrustum(V3.add(pTubeCutEnd, V3.mul(armDir, -0.10)), V3.add(pTubeCutEnd, V3.mul(armDir, 0.10)), 0.92, 0.92, 12, MATS.cutRing, 'dwv');
-        if (activeCam === 'drainCuts') {
-          const gOff = [0, 1.85, 0];
-          sc.addFrustum(V3.add(pAdapterNutFace, gOff), V3.add(V3.add(pAdapterNutFace, gOff), V3.mul(armDir, 3.20)), 0.78, 0.78, 10, MATS.offcutRed, 'dwv');
-          sc.addDim(pWallTurn, pAdapterNutFace, 'CUT #3: 3-1/2" Straight (Trim ~3-3/8" off 8" Arm)', '#dc2626', [0, 2.2, 0.6]);
-        }
+      if (showCutRings) {
+        sc.addFrustum(V3.add(pTubeCutEnd, V3.mul(armDir, -0.04)), V3.add(pTubeCutEnd, V3.mul(armDir, 0.04)), 0.84, 0.84, 12, MATS.cutRing, 'dwv');
+      }
+      if (showDrainCuts && !uncutTest && activeCam === 'drainCuts') {
+        const gOff = [0, 1.85, 0];
+        sc.addFrustum(V3.add(pAdapterNutFace, gOff), V3.add(V3.add(pAdapterNutFace, gOff), V3.mul(armDir, 3.20)), 0.78, 0.78, 10, MATS.offcutRed, 'dwv');
+        sc.addDim(pWallTurn, pAdapterNutFace, 'CUT #3: 3-1/2" Straight (Trim ~3-3/8" off 8" Arm)', '#dc2626', [0, 2.2, 0.6]);
       }
       sc.addSnap(pWallTurn, 'Cut #3 Straight Start (End of Wall Bend)');
       sc.addSnap(pAdapterNutFace, 'Black Spigot Trap Adapter Nut Face');
