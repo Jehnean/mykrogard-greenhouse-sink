@@ -315,7 +315,8 @@
         <span class="sep">|</span>
         <button data-v="iso" class="vbtn btn-solid">3D Iso</button>
         <button data-v="faucet" class="vbtn btn-amber" title="Hero close-up of the 18-3/4 in. tall Kraus Bolden KFF-1610MB open-coil spring pull-down faucet">Kraus Coil Faucet</button>
-        <button data-v="gasketAnim" class="vbtn btn-sky" title="Animated close-up INSIDE the cabinet showing KONE, flat washer, Oatey A/B, tapered blue washers, AirGap ET112-001, and Dearborn J-bend coming together">ET112 Gasket Anim</button>
+        <button data-v="gasketAnim" class="vbtn btn-sky" title="Animated close-up INSIDE the cabinet showing the full KONE -> Piece A -> AirGap -> Piece B -> P-trap stack">ET112 Gasket Anim</button>
+        <button data-v="ptrapJoin" class="vbtn btn-emerald" title="Zoomed close-up specifically on how the 2-1/2 in. Piece B tube + back-to-back white nuts + thin 1-1/2 in. beveled washers connect into the top of the Dearborn P-trap!">Piece B &rarr; P-Trap</button>
         <button data-v="drainCuts" class="vbtn btn-rose" title="Close-up INSIDE the cabinet on all 6 exact drain saw cuts (1-7/8 in. Piece A!), forward-swiveled Dearborn P-trap, and AAV height">6 Drain Cuts + AAV</button>
         <button data-v="roTubes" class="vbtn btn-primary" title="Focus on Waterdrop G2P600 rear ports (IN 3/8, F 1/4, W 1/4 red), Kraus counterweight, and 20 in. stops">RO Tubing + Weight</button>
         <button data-v="drawBot" class="vbtn btn-rose" title="Top-down Sharpie marking template for 4 in. Bottom Shelf">Draw Bottom</button>
@@ -1032,20 +1033,20 @@
       const zU = zSink + 3.25 * Math.sin(jRad); // +15.25"
       const yArm = 20.525 - uncutDrop; // Lifted +3/8" by 1-7/8" Piece A cut -> +1.0" J-bend clearance above 16.5" shelf!
 
-      // Explode offsets along assembly axes (100% physically ordered, zero overlap at exp=1!)
-      // NOTE: KONE nut slides UP from BELOW the white Oatey flange lip!
-      const dyFlatW   = -0.55 * exp;
-      const dyPieceA  = -1.25 * exp;
-      const dyKoneNut = -2.20 * exp;
-      const dyAgTopN  = -2.90 * exp;
-      const dyAgTopW  = -3.45 * exp;
-      const dyAirGap  = -4.50 * exp;
-      const dyAgBotW  = -5.25 * exp;
-      const dyAgBotN  = -6.05 * exp;
-      const dyPieceB  = -7.65 * exp;
-      const dyJbNut   = -9.30 * exp;
-      const dyJbWash  = -9.95 * exp;
-      const dyJbend   = -10.90 * exp;
+      // Explode offsets along assembly axes (compact, 100% visible from KONE -> Piece A -> AirGap -> Piece B -> Dearborn P-Trap!)
+      // Piece B (2-1/2") carries all 4 pre-loaded rings in real life: Washer #2 (taper UP), AirGap bot nut (UP), P-trap top nut (DOWN), Washer #3 (taper DOWN)!
+      const dyFlatW   = -0.35 * exp;
+      const dyPieceA  = -0.80 * exp;
+      const dyKoneNut = -1.35 * exp;
+      const dyAgTopN  = -1.75 * exp;
+      const dyAgTopW  = -2.25 * exp;
+      const dyAirGap  = -2.90 * exp;
+      const dyAgBotW  = -3.45 * exp;
+      const dyAgBotN  = -4.05 * exp;
+      const dyPieceB  = -4.15 * exp; // Centered inside all 4 pre-loaded rings (Y=19.70 -> 17.20 at exp=1!)
+      const dyJbNut   = -3.95 * exp; // Sits back-to-back right below AirGap Bottom Nut ON Piece B (18.40 -> 17.80 at exp=1)!
+      const dyJbWash  = -4.55 * exp; // Sits at lower end of Piece B (17.60 -> 17.20 at exp=1), taper DOWN into P-trap!
+      const dyJbend   = -5.35 * exp; // P-trap male neck sits right below Washer #3 (16.83 at exp=1), full U-bend 100% in frame!
 
       // 1. KONE B08TWMP9NL Basket Strainer (fixed to FYNDIG bowl underside @ 30.375" AFF)
       if (step >= 4) {
@@ -1158,7 +1159,7 @@
         sc.addBox(x - 0.11, x + 0.11, y0, y1, z - 1.24, z + 1.24, mat, 'dwv');
       };
       // ONLY show virtual red saw-cut line markers when NOT animating gaskets (prevents mistaking cut marker for a red washer!)
-      const showCutRings = showDrainCuts && !uncutTest && activeCam !== 'gasketAnim' && exp < 0.02;
+      const showCutRings = showDrainCuts && !uncutTest && activeCam !== 'gasketAnim' && activeCam !== 'ptrapJoin' && exp < 0.02;
 
       // A. FLAT TOP-HAT TAILPIECE WASHER (Yellow highlight! Flat on BOTH faces, sits ON TOP of white Oatey flange!)
       sc.addFrustum([xSink, 27.65 + dyFlatW, zSink], [xSink, 27.47 + dyFlatW, zSink], 1.03, 1.03, 14, MATS.flatWasher, 'dwv');
@@ -1206,7 +1207,7 @@
       // F. BLUE BEVELED WASHER #2 (TAPER UP into AirGap bottom / FLAT DOWN against bottom nut!) + BOTTOM WINGED SLIP NUT (Threads UP)
       addBevelWasher([xSink, 22.85 - uncutDrop + dyAgBotW, zSink], [xSink, 23.25 - uncutDrop + dyAgBotW, zSink]);
       addWingNut(xSink, 23.25 - uncutDrop + dyAgBotN, 22.625 - uncutDrop + dyAgBotN, zSink, MATS.pvcWhite);
-      if (exp > 0.18 || activeCam === 'gasketAnim') {
+      if (exp > 0.18 || activeCam === 'gasketAnim' || activeCam === 'ptrapJoin') {
         sc.addLabel([xSink + 3.6, 23.05 - uncutDrop + dyAgBotW, zSink], 'Blue Washer #2: TAPER UP (AirGap) / FLAT DOWN (Nut)', '#1d4ed8', 'dwv');
       }
 
@@ -1217,17 +1218,18 @@
         sc.addFrustum([xSink, yB1 - 0.06, zSink], [xSink, yB1, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
         sc.addFrustum([xSink, yB0, zSink], [xSink, yB0 + 0.06, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
       }
-      if (showDrainCuts && !uncutTest && (activeCam === 'drainCuts' || activeCam === 'gasketAnim')) {
+      if (showDrainCuts && !uncutTest && (activeCam === 'drainCuts' || activeCam === 'gasketAnim' || activeCam === 'ptrapJoin')) {
         if (activeCam === 'drainCuts') sc.addFrustum([xSink - 2.2, yB0 + 1.625, zSink], [xSink - 2.2, yB0, zSink], 0.78, 0.78, 10, MATS.offcutRed, 'dwv');
-        sc.addDim([xSink - 1.5, yB1, zSink], [xSink - 1.5, yB0, zSink], 'CUT #2: 2-1/2" (Cutoff)', '#dc2626', [-2.2, 0, 0]);
+        sc.addDim([xSink - 1.5, yB1, zSink], [xSink - 1.5, yB0, zSink], 'CUT #2: 2-1/2" (Piece B)', '#dc2626', [-2.2, 0, 0]);
       }
       sc.addSnap([xSink, yB0, zSink], 'Cut #2 Bottom (Oatey Piece B = 2-1/2")');
 
       // H. DEARBORN P9704AB INLET WINGED SLIP NUT + BLUE BEVELED WASHER #3 (OFFICIAL SPEC: 4-5/8" OVERALL J-BEND HEIGHT!)
       addWingNut(xSink, 22.35 - uncutDrop + dyJbNut, 21.75 - uncutDrop + dyJbNut, zSink, MATS.pvcWhite);
       addBevelWasher([xSink, 22.15 - uncutDrop + dyJbWash, zSink], [xSink, 21.75 - uncutDrop + dyJbWash, zSink]);
-      if (exp > 0.18 || activeCam === 'gasketAnim') {
-        sc.addLabel([xSink + 3.6, 21.95 - uncutDrop + dyJbWash, zSink], 'Blue Washer #3: FLAT UP (Nut) / TAPER DOWN (J-Bend)', '#1d4ed8', 'dwv');
+      if (exp > 0.18 || activeCam === 'gasketAnim' || activeCam === 'ptrapJoin') {
+        sc.addLabel([xSink - 3.6, 22.05 - uncutDrop + dyJbNut, zSink], 'P-Trap White Nut (Threads DOWN)', '#334155', 'dwv');
+        sc.addLabel([xSink + 3.8, 21.95 - uncutDrop + dyJbWash, zSink], 'Thin 1-1/2" Washer #3: FLAT UP (Nut) / TAPER DOWN (P-Trap)', '#1d4ed8', 'dwv');
       }
 
       // I. REAL DEARBORN P9704AB J-BEND (Male thread neck + EXACT 4-5/8" HEIGHT -> Outer Bottom @ 17-3/4" AFF = +1-1/4" ABOVE 16.5" Shelf!)
@@ -1387,7 +1389,7 @@
 
       // 4. IKEA GRILLSKAR Cabinet + Sharpie Cut Overlays
       if (showCabinet && activeStep >= 2) {
-        const showMidEffective = showMidShelf && activeCam !== 'drawBot';
+        const showMidEffective = showMidShelf && activeCam !== 'drawBot' && !(activeCam === 'ptrapJoin' && animProgress < 0.92);
         buildGrillskarExact(sc, activeStep, showMidEffective, showDoors, showSharpie, showSupports, xStack, zStack);
         if (activeCam === 'drawBot') {
           sc.addLabel([-19.9, 4.4, 15.0], 'BOTTOM SHELF (4" AFF) - FLUSH TO REAR LEGS', '#dc2626', 'sharpie');
@@ -1517,17 +1519,21 @@
     }
 
     function updateAnimCallout() {
-      const showBox = (activeCam === 'gasketAnim' || animPlaying || animProgress < 0.99 || uncutTest);
+      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || animPlaying || animProgress < 0.99 || uncutTest);
       animCallout.classList.toggle('hidden', !showBox);
       if (!showBox) return;
       if (uncutTest) {
         animCallout.innerHTML = '<strong style="color:#f87171;">UNCUT 6" OATEY COLLISION TEST:</strong> Leaving Oatey uncut drives your 4-5/8" Dearborn J-bend down to <strong>13-5/8" AFF</strong>, crashing <strong>2-7/8" straight THROUGH your 16.5" middle shelf!</strong> Click the red button to restore Cut #1 (1-7/8") + Cut #2 (2-1/2").';
         return;
       }
+      if (activeCam === 'ptrapJoin') {
+        animCallout.innerHTML = '<strong style="color:#34d399;">PIECE B (2-1/2") &rarr; TOP OF P-TRAP:</strong> Pre-load 4 rings onto Piece B (top to bottom): <strong>(1) Blue Washer #2 (taper UP)</strong> &rarr; <strong>(2) AirGap White Nut (threads UP)</strong> &rarr; <strong>(3) P-Trap White Nut (threads DOWN)</strong> &rarr; <strong>(4) THIN 1-1/2" Beveled Washer #3 (flat UP / taper DOWN into P-trap!)</strong>. Skip any thick 1-1/4" reducing washer!';
+        return;
+      }
       if (animProgress < 0.30) {
         animCallout.innerHTML = '<strong style="color:#38bdf8;">EXPLODED GASKET MAP (0-30%):</strong> <strong>YELLOW FLAT WASHER</strong> sits ON TOP of white flange while <strong>KONE Nut slides UP from BELOW</strong>. Every <strong>BLUE BEVELED WASHER</strong> has its <strong>BRIGHT FLAT RIM facing the screw nut</strong> and its <strong>TAPERED CONE pointing INTO the fitting mouth!</strong>';
       } else if (animProgress < 0.72) {
-        animCallout.innerHTML = '<strong style="color:#38bdf8;">SLIDING TOGETHER (30-72%):</strong> Piece A (1-7/8") seats ~7/8" DOWN into AirGap top (4" nut-to-nut x 3-1/2" W); Piece B (2-1/2") seats into AirGap bottom & Dearborn long leg. Push red 1/4" RO waste tube 5/8" into AirGap left port!';
+        animCallout.innerHTML = '<strong style="color:#38bdf8;">SLIDING TOGETHER (30-72%):</strong> Piece A (1-7/8") seats ~7/8" DOWN into AirGap top (4" nut-to-nut x 3-1/2" W); Piece B (2-1/2") carries BOTH white nuts back-to-back into AirGap bottom & Dearborn long leg!';
       } else {
         animCallout.innerHTML = '<strong style="color:#34d399;">SEATED &amp; HAND-TIGHT (72-100%):</strong> All 4 beveled blue washers wedge watertight into their sockets (100% DRY, zero tape/glue). Dearborn J-bend (4-5/8" H) swivels FORWARD-RIGHT (+1-1/4" above 16.5" shelf!) -> 3-1/2" straight white arm -> black spigot adapter glues straight into San Tee.';
       }
@@ -1601,7 +1607,8 @@
       if (activeCam === 'drawBot')    return [-17.9, 4.0, 10.0];
       if (activeCam === 'drawMid')    return [-17.9, 16.5, 10.5];
       if (activeCam === 'supports')   return [-18.5, 6.2, 8.5];
-      if (activeCam === 'gasketAnim') return [-23.2, 22.5, 12.2];
+      if (activeCam === 'gasketAnim') return [-23.0, 20.6, 12.2];
+      if (activeCam === 'ptrapJoin')  return [-23.0, 17.6, 12.6];
       if (activeCam === 'drainCuts')  return [-21.0, 19.2, 10.5];
       if (activeCam === 'roTubes')    return [-26.5, 24.5, 8.0];
       return [-18.2, 23.0, 8.0];
@@ -1836,12 +1843,13 @@
         else if (x.dataset.v === 'drainCuts' || x.dataset.v === 'drawBot') x.classList.add('btn-rose');
         else if (x.dataset.v === 'roTubes') x.classList.add('btn-primary');
         else if (x.dataset.v === 'drawMid' || x.dataset.v === 'faucet') x.classList.add('btn-amber');
-        else if (x.dataset.v === 'supports') x.classList.add('btn-emerald');
+        else if (x.dataset.v === 'supports' || x.dataset.v === 'ptrapJoin') x.classList.add('btn-emerald');
         if (x.dataset.v === v) x.className = 'vbtn btn-solid';
       });
       if (v === 'iso')        { yaw = -0.34; pitch = 0.14; panX = 0; panY = 0; zoom = 1.02; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'UNIFIED FULL CABINET + KRAUS COIL FAUCET + 6 CUTS + RO + GASKET ANIM'; }
       if (v === 'faucet')     { yaw = -0.52; pitch = 0.12; panX = 0; panY = 6; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'KRAUS BOLDEN KFF-1610MB (18-3/4" OPEN-COIL SPRING, 8-5/8" REACH, 6-3/8" SPOUT)'; }
-      if (v === 'gasketAnim') { yaw = -0.26; pitch = 0.08; panX = 0; panY = 18; zoom = 2.85; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'ET112-001 (4" H x 3-1/2" W) GASKET ANIM: BRIGHT FLAT RIM = NUT, TAPER = FITTING!'; }
+      if (v === 'gasketAnim') { yaw = -0.26; pitch = 0.06; panX = 0; panY = 6; zoom = 2.15; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'FULL STACK GASKET ANIM: KONE -> PIECE A -> AIRGAP -> PIECE B -> P-TRAP!'; }
+      if (v === 'ptrapJoin')  { yaw = -0.22; pitch = 0.05; panX = 0; panY = 12; zoom = 2.85; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'PIECE B (2-1/2") -> TOP OF DEARBORN P-TRAP (4 PRE-LOADED RINGS!)'; }
       if (v === 'drainCuts')  { yaw = -0.38; pitch = 0.12; panX = 8; panY = 14; zoom = 1.95; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ALL 6 SAW CUTS (1-7/8" PIECE A -> +1-1/4" CLEAR ABOVE SHELF!) + 29" AAV'; }
       if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600: 3/8" WHITE (IN), 1/4" WHITE (F), 1/4" RED (W) + WEIGHT'; }
       if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.42; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'SHARPIE TEMPLATE: BOTTOM SHELF (4" AFF) - 2 NOTCHES + 5" BRIDGE'; }
@@ -2022,7 +2030,7 @@
     });
 
     btnAnimPlay.addEventListener('click', () => {
-      if (activeCam !== 'gasketAnim' && activeCam !== 'drainCuts') setCamera('gasketAnim');
+      if (activeCam !== 'gasketAnim' && activeCam !== 'ptrapJoin' && activeCam !== 'drainCuts') setCamera('gasketAnim');
       if (uncutTest) { uncutTest = false; btnUncutTest.className = 'btn-rose'; }
       toggleAnimPlay();
     });
@@ -2071,8 +2079,8 @@
     });
     document.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => {
       setCamera(b.dataset.v);
-      if (b.dataset.v === 'gasketAnim' && animProgress >= 0.99 && !animPlaying) {
-        setAnimProgress(0.10);
+      if ((b.dataset.v === 'gasketAnim' || b.dataset.v === 'ptrapJoin') && animProgress >= 0.99 && !animPlaying) {
+        setAnimProgress(0.08);
       }
     }));
 
