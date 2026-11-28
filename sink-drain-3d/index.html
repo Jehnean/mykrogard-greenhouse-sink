@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Under-Sink Drain, AirGap, P-Trap &amp; RAGNAR20 AAV - 3D Exploded Step-by-Step Assembly</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
+      --border: #cbd5e1; --border-soft: #e2e8f0; --fg: #0f172a; --muted: #475569;
+      --primary: #1a73e8; --primary-soft: rgba(26,115,232,0.12);
+      --emerald: #059669; --emerald-soft: rgba(5,150,105,0.14);
+      --amber: #d97706; --amber-soft: rgba(217,119,6,0.14);
+      --rose: #dc2626; --rose-soft: rgba(220,38,38,0.14);
+      --sky: #0284c7; --sky-soft: rgba(2,132,199,0.14);
+      --fuchsia: #c026d3; --fuchsia-soft: rgba(192,38,211,0.13);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120; --surface: #131c2e; --surface-alt: #1e293b;
+        --border: #334155; --border-soft: #243247; --fg: #f1f5f9; --muted: #94a3b8;
+        --primary: #60a5fa; --primary-soft: rgba(96,165,250,0.16);
+        --emerald: #34d399; --emerald-soft: rgba(52,211,153,0.16);
+        --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.16);
+        --rose: #f87171; --rose-soft: rgba(248,113,113,0.16);
+        --sky: #38bdf8; --sky-soft: rgba(56,189,248,0.16);
+        --fuchsia: #e879f9; --fuchsia-soft: rgba(232,121,249,0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--fg); background: transparent; user-select: none; -webkit-font-smoothing: antialiased;
+    }
+    #rootWrap { display: flex; flex-direction: column; gap: 7px; padding: 6px 0; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; }
+    #topBar { padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
+    .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .sep { color: var(--border); margin: 0 2px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    button {
+      font-family: inherit; font-size: 11.5px; line-height: 1.25; padding: 4px 8px;
+      border-radius: 7px; border: 1px solid var(--border); background: transparent;
+      color: var(--muted); cursor: pointer; font-weight: 500; transition: all 0.12s;
+    }
+    button:hover { border-color: var(--primary); color: var(--fg); }
+    button.btn-solid { border-color: var(--primary); background: var(--surface); color: var(--fg); font-weight: 600; }
+    button.btn-emerald { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); font-weight: 600; }
+    button.btn-amber { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); font-weight: 600; }
+    button.btn-fuchsia { border-color: var(--fuchsia); background: var(--fuchsia-soft); color: var(--fuchsia); font-weight: 600; }
+    button.btn-fuchsia-on { border-color: var(--fuchsia); background: #a21caf; color: #ffffff; font-weight: 600; }
+    input[type="range"] { width: 84px; accent-color: var(--primary); cursor: pointer; }
+    .chk { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); cursor: pointer; }
+    .chk input { margin: 0; accent-color: var(--primary); cursor: pointer; }
+    .hidden { display: none !important; }
+
+    #mainGrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 10px; align-items: stretch; }
+    #mainGrid.wide { grid-template-columns: 1fr; }
+    #mainGrid.wide #sidePane { display: none; }
+    @media (max-width: 820px) {
+      #mainGrid { grid-template-columns: 1fr; }
+      #sidePane { height: auto !important; max-height: 380px; }
+    }
+    #canvasPane {
+      position: relative; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); overflow: hidden; height: 435px;
+    }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .hud-top {
+      position: absolute; top: 8px; left: 10px; right: 10px; pointer-events: none;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11px;
+    }
+    .pill { padding: 2px 7px; border-radius: 5px; font-weight: 700; color: #ffffff; }
+    .pill-dark { background: rgba(15,23,42,0.90); }
+    .pill-ok { background: rgba(5,150,105,0.92); }
+    .pill-rose { background: rgba(220,38,38,0.92); }
+    #measHud {
+      position: absolute; top: 34px; left: 10px; pointer-events: none;
+      padding: 4px 8px; border-radius: 6px; font-size: 11px;
+      background: rgba(15,23,42,0.92); color: #f5d0fe; border: 1px solid rgba(232,121,249,0.65);
+    }
+    .hud-bottom {
+      position: absolute; bottom: 6px; left: 10px; pointer-events: none; font-size: 11px;
+      color: var(--muted); background: color-mix(in srgb, var(--surface) 78%, transparent);
+      padding: 1px 6px; border-radius: 4px;
+    }
+
+    #sidePane { display: flex; flex-direction: column; gap: 7px; height: 435px; min-width: 0; }
+    #partList { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+    #partList::-webkit-scrollbar { width: 5px; }
+    #partList::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .part-btn {
+      width: 100%; text-align: left; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid var(--border-soft); background: var(--surface); color: var(--fg);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .part-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+    .part-left { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11.5px; font-weight: 600; }
+    .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 999px; background: var(--surface-alt);
+      border: 1px solid var(--border); color: var(--fg); font-size: 10px; font-weight: 700; flex-shrink: 0;
+    }
+    .part-btn.active .num { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { padding: 2px 6px; border-radius: 5px; font-size: 9.5px; font-weight: 700; color: #ffffff; flex-shrink: 0; }
+    #detailBox {
+      border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+      padding: 9px 10px; font-size: 11.5px; line-height: 1.42; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+    }
+    .seal-row { padding: 4px 7px; border-radius: 6px; background: var(--surface-alt); border-left: 3px solid var(--emerald); font-size: 11px; }
+    #legendBar { padding-top: 5px; border-top: 1px solid var(--border-soft); font-size: 11px; color: var(--muted); }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 999px; vertical-align: middle; margin-right: 4px; }
+  </style>
+</head>
+<body>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;background:#0f172a;color:#f1f5f9;font-size:12px;border-bottom:1px solid #334155;">
+  <a href="../" style="color:#60a5fa;text-decoration:none;font-weight:600;">&larr; Mykrogard Greenhouse Sink Portal</a>
+  <span style="color:#94a3b8;font-family:ui-monospace,monospace;">Under-Sink Drain, AirGap, P-Trap & RAGNAR20 AAV 3D</span>
+</div>
+  <div id="rootWrap">
+    <!-- Top Controls -->
+    <div id="topBar" class="bar">
+      <div class="grp">
+        <strong style="font-size:11.5px;">Explode</strong>
+        <input id="explodeSlider" type="range" min="0" max="100" value="35" />
+        <span id="explodeVal" class="mono" style="width:32px; color:var(--muted);">35%</span>
+        <span class="sep">|</span>
+        <button data-v="iso" class="vbtn btn-solid">3D Iso</button>
+        <button data-v="front" class="vbtn">Front</button>
+        <button data-v="top" class="vbtn btn-amber" title="Top-down view showing the 5 in. RIGHT + 3-1/2 in. REAR offset from sink bowl to buried 90-deg ABS elbow!">Top (Offset Plan)</button>
+        <button data-v="aav" class="vbtn btn-emerald" title="Close-up on P-trap clearing 16.5 in. shelf and taped RAGNAR20 AAV">P-Trap &amp; AAV</button>
+      </div>
+
+      <div class="grp">
+        <label class="chk"><input id="chkShelves" type="checkbox" checked /><span>Shelves (4" &amp; 16.5")</span></label>
+        <label class="chk"><input id="chkLabels" type="checkbox" checked /><span>Labels</span></label>
+        <span class="sep">|</span>
+        <button id="btnMeasure" class="btn-fuchsia" title="Snap-to-point 3D tape measure (M)">Measure (M)</button>
+        <button id="btnClearMeas" class="hidden">Clear</button>
+        <button id="zoomOut">&minus;</button>
+        <span id="zoomReadout" class="mono" style="width:38px; text-align:center; color:var(--muted);">100%</span>
+        <button id="zoomIn">+</button>
+        <button id="resetView">Reset</button>
+        <button id="togglePanel">Wide</button>
+        <button id="btnFull" class="btn-solid">Full Screen</button>
+      </div>
+    </div>
+
+    <!-- Filter Strip -->
+    <div id="filterBar" class="bar">
+      <div class="grp">
+        <span style="color:var(--muted); font-weight:600;">Filter:</span>
+        <button data-f="all" class="fbtn btn-solid">All (10 Parts)</button>
+        <button data-f="dry" class="fbtn">Dry Slip-Joints</button>
+        <button data-f="cement" class="fbtn">ABS Cement Only</button>
+        <button data-f="tape" class="fbtn">PTFE Tape Only</button>
+      </div>
+      <span class="pill pill-rose" style="font-size:10.5px;">DO NOT ALIGN 90&deg; UNDER SINK HOLE (OFFSET 5" RIGHT &amp; 3-1/2" REAR!)</span>
+    </div>
+
+    <!-- Main Split Viewport + Step-by-Step Inspector -->
+    <div id="mainGrid">
+      <div id="canvasPane">
+        <canvas id="cad"></canvas>
+        <div class="hud-top">
+          <span class="pill pill-dark">SINK CENTER: X=23-1/2" L, Z=12-1/8" F</span>
+          <span class="pill pill-ok">ABS 90&deg; TARGET: 18-1/2" FROM NORTH WALL, 8-1/2" FROM WEST WALL</span>
+        </div>
+        <div id="measHud" class="hidden mono">Measure ON: hover any part landmark &rarr; click Point A &rarr; Point B</div>
+        <div class="hud-bottom">Exact inches &middot; Drag: orbit &middot; Wheel/Pinch: zoom (4.5x) &middot; Shift/Right-drag: pan &middot; Click part on right</div>
+      </div>
+
+      <div id="sidePane">
+        <div id="partList"></div>
+        <div id="detailBox"></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div id="legendBar" class="bar">
+      <div class="grp" style="gap:12px;">
+        <span><span class="sw" style="background:#16a34a;"></span><strong>DRY SLIP-JOINT:</strong> Blue beveled washer ONLY (zero glue, zero tape, zero blue goo)</span>
+        <span><span class="sw" style="background:#ea580c;"></span><strong>ABS CEMENT ONLY:</strong> Black ABS solvent cement (zero primer)</span>
+        <span><span class="sw" style="background:#0284c7;"></span><strong>PTFE TAPE ONLY:</strong> 2-4 wraps Hercules Megatape (NEVER glue AAV or cleanout plug!)</span>
+      </div>
+      <span class="mono">P-Trap Bottom = 17.2" AFF (+0.7" Above 16.5" Shelf)</span>
+    </div>
+  </div>
+
+  <script>
+    const V3 = {
+      add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]],
+      sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]],
+      mul: (a, s) => [a[0]*s, a[1]*s, a[2]*s],
+      dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
+      cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+      len: a => Math.hypot(a[0], a[1], a[2]),
+      norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+    };
+
+    const MATS = {
+      sinkSteel:  { rgb: [184, 194, 206], spec: 0.55, alpha: 0.45, stroke: 'rgba(71,85,105,0.55)' },
+      shelfBot:   { rgb: [71, 85, 105],   spec: 0.18, alpha: 0.25, stroke: 'rgba(245,158,11,0.55)' },
+      shelfMid:   { rgb: [56, 189, 248],  spec: 0.20, alpha: 0.22, stroke: 'rgba(2,132,199,0.65)' },
+      matteBlack: { rgb: [34, 38, 46],    spec: 0.30, alpha: 1.0,  stroke: 'rgba(15,23,42,0.55)' },
+      pvcWhite:   { rgb: [242, 246, 250], spec: 0.28, alpha: 1.0,  stroke: 'rgba(100,116,139,0.50)' },
+      slipBlue:   { rgb: [37, 99, 235],   spec: 0.30, alpha: 1.0,  stroke: 'rgba(30,58,138,0.65)' },
+      airGapWht:  { rgb: [248, 250, 252], spec: 0.36, alpha: 1.0,  stroke: 'rgba(37,99,235,0.65)' },
+      airGapWin:  { rgb: [37, 99, 235],   spec: 0.30, alpha: 1.0,  stroke: 'rgba(30,58,138,0.65)' },
+      roTube:     { rgb: [249, 115, 22],  spec: 0.35, alpha: 1.0,  stroke: 'rgba(154,52,18,0.60)' },
+      absBlack:   { rgb: [30, 34, 42],    spec: 0.30, alpha: 1.0,  stroke: 'rgba(15,23,42,0.65)' },
+      absHub:     { rgb: [48, 54, 66],    spec: 0.35, alpha: 1.0,  stroke: 'rgba(15,23,42,0.70)' },
+      cementOrg:  { rgb: [249, 115, 22],  spec: 0.40, alpha: 0.96, stroke: 'rgba(154,52,18,0.85)' },
+      ptfeSky:    { rgb: [56, 189, 248],  spec: 0.32, alpha: 0.96, stroke: 'rgba(2,132,199,0.85)' },
+      aavCap:     { rgb: [56, 64, 78],    spec: 0.35, alpha: 1.0,  stroke: 'rgba(245,158,11,0.75)' },
+      aavAmber:   { rgb: [245, 158, 11],  spec: 0.30, alpha: 1.0,  stroke: 'rgba(146,64,14,0.85)' },
+      silicone:   { rgb: [20, 184, 166],  spec: 0.45, alpha: 0.92, stroke: 'rgba(15,118,110,0.75)' }
+    };
+
+    const PARTS = [
+      {
+        id: 'kone', order: '1', filter: 'dry', badge: 'GASKET + LOCKNUT', badgeBg: '#0d9488',
+        title: 'KONE B08TWMP9NL Basket Strainer (Under Sink)',
+        seal: 'Included under-sink rubber gasket + bottom locknut (optional 100% silicone under top rim, NO putty).',
+        why: 'Clamps into the 3-1/2" drain opening of your left-offset IKEA FYNDIG bowl (bottom sits at 30-3/8" AFF). Its bottom ends in 1-1/2" male threads + slip nut.'
+      },
+      {
+        id: 'oatey', order: '2', filter: 'dry', badge: 'DRY - TRIM TO 1-1/2"', badgeBg: '#16a34a',
+        title: 'Oatey HDC9800 White Flanged Tailpiece (TRIMMED!)',
+        seal: 'Flat flanged white washer on top lip + KONE slip nut, 100% DRY (zero tape, zero glue).',
+        why: 'CRITICAL CUT: Trim this 6" tailpiece down so ONLY ~1-1/2" of white pipe shows exposed between KONE and AirGap. That single trim lifts your P-trap bottom to 17.2" AFF (+0.7" ABOVE your 16.5" middle shelf!).'
+      },
+      {
+        id: 'airgap', order: '3', filter: 'dry', badge: 'DRY SLIP-JOINT', badgeBg: '#16a34a',
+        title: 'AirGap ET112-001 White RO Drain Adapter (4" Tall)',
+        seal: '100% DRY slip-joint nut + beveled washer onto trimmed Oatey tailpiece.',
+        why: 'Point the 1/4" RO waste barb & air-gap window LEFT toward Waterdrop G2P600 on the 16.5" shelf. Receives the red/orange 1/4" "W" RO waste tube safely above the P-trap water seal.'
+      },
+      {
+        id: 'ptrap', order: '4', filter: 'dry', badge: 'DRY SLIP-JOINT', badgeBg: '#16a34a',
+        title: 'Dearborn P9704AB White P-Trap J-Bend (17.2" AFF)',
+        seal: '100% DRY slip nut + BLUE beveled washer (bevel pointing DOWN into J-bend; zero tape/glue).',
+        why: 'Swing the J-bend RIGHT and slightly REAR toward the ABS stack (away from Waterdrop!). Bottom clears 0.7" ABOVE the 16.5" shelf so the middle shelf stays solid underneath it.'
+      },
+      {
+        id: 'arm', order: '5', filter: 'dry', badge: 'DRY -> ABS ADAPTER', badgeBg: '#16a34a',
+        title: '4" Horizontal Trap Arm + Black ABS Trap Adapter',
+        seal: 'White arm into black adapter = DRY + blue beveled washer (bevel toward adapter). Adapter hub into ABS stub = BLACK ABS CEMENT.',
+        why: 'THIS is why your buried 90-deg elbow must NOT sit directly under the sink hole! WA UPC 1002.2 requires a >=3" horizontal trap arm (~4" here) between the P-trap and the vertical San Tee so the trap cannot self-siphon.'
+      },
+      {
+        id: 'santee', order: '6', filter: 'cement', badge: 'ABS CEMENT (SWEEP DOWN!)', badgeBg: '#ea580c',
+        title: 'Charlotte ABS004000600HD 1-1/2" San Tee (19-5/8" AFF)',
+        seal: 'Black ABS solvent cement ONLY on all 3 hubs (ZERO primer).',
+        why: 'CRITICAL ORIENTATION: The curved inner sweep on the side branch MUST point DOWNWARD toward the floor so sink water sweeps smoothly down into the drain instead of splashing up toward the AAV.'
+      },
+      {
+        id: 'aav', order: '7', filter: 'tape', badge: 'PTFE TAPE ONLY (NO GLUE!)', badgeBg: '#0284c7',
+        title: '4" Vent Riser + NIBCO C5803HD112 + RAGNAR20 1051 AAV',
+        seal: 'Glue riser & C5803HD112 adapter w/ ABS cement. Wrap 2-3 clockwise turns Hercules Megatape on RAGNAR20 threads - NEVER GLUE AAV!',
+        why: 'Rises >=4" above the 19-5/8" trap arm per WA UPC code, topping out at 28-5/8" AFF (1-3/4" clear under the 30-3/8" sink bowl so you can unscrew and replace the AAV by hand later).'
+      },
+      {
+        id: 'cleanout', order: '8', filter: 'tape', badge: 'CEMENT HUBS / TAPE PLUG', badgeBg: '#0284c7',
+        title: 'NIBCO C5814HD112 Cleanout Tee (Below 16.5" Shelf)',
+        seal: 'Black ABS cement on top & bottom hubs (passes through Middle Shelf U-Slot Cut #4 above it). Wrap 4-5 turns Megatape on front plug ONLY!',
+        why: 'Positioned cleanly BELOW the 16.5" shelf at 11-1/2" AFF with its square plug facing straight FRONT for effortless snaking.'
+      },
+      {
+        id: 'drop', order: '9', filter: 'cement', badge: 'ABS CEMENT ONLY', badgeBg: '#ea580c',
+        title: 'Vertical 1-1/2" ABS Drop (Through Bottom Shelf Hole)',
+        seal: 'Black ABS solvent cement ONLY into Cleanout bottom & buried 90-deg hub (ZERO primer).',
+        why: 'Passes straight down through Bottom Shelf Cut #2 (2-1/4" dia hole @ 16-3/8" Left, 8-1/4" Rear). Glue a temporary +2" AFF stub first so the cabinet glides right over it before final vertical glue-up.'
+      },
+      {
+        id: 'elbow90', order: '10', filter: 'cement', badge: 'OFFSET: 18-1/2" L, 8-1/2" F', badgeBg: '#ea580c',
+        title: 'Buried 1-1/2" Black ABS 90-deg Elbow (Trench Target)',
+        seal: 'Black ABS solvent cement ONLY once positioned at exact wall coordinates, sloping 1/4"/ft to existing 2" wye.',
+        why: 'Since this 90-deg elbow is still UNGLUED, place its vertical hub center right at 18-1/2" LEFT of the North concrete wall and 8-1/2" FORWARD of the West wall (5" right & 3-1/2" behind the sink drain!). Clears the 5-1/2" concrete footing ledge, heater, and Waterdrop while matching every shelf cut 1:1!'
+      }
+    ];
+
+    class Scene3D {
+      constructor() { this.faces = []; this.labels = []; this.snaps = []; this.dims = []; }
+      addFace(verts, mat, tag, doubleSided = false) {
+        const n = V3.norm(V3.cross(V3.sub(verts[1], verts[0]), V3.sub(verts[2], verts[0])));
+        this.faces.push({ verts, n, mat, tag, doubleSided });
+      }
+      addLabel(p, text, bg, tag) { this.labels.push({ p, text, bg, tag }); }
+      addSnap(p, name) { this.snaps.push({ p: [p[0], p[1], p[2]], name }); }
+      addDim(p0, p1, text, color, offset = [0, 0, 0]) { this.dims.push({ p0, p1, text, color, offset }); }
+      addBox(x0, x1, y0, y1, z0, z1, mat, tag) {
+        const p = [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+        [[4,5,6,7],[1,0,3,2],[0,4,7,3],[5,1,2,6],[3,7,6,2],[0,1,5,4]].forEach(q => this.addFace(q.map(i => p[i]), mat, tag));
+      }
+      addFrustum(p0, p1, r0, r1, segs, mat, tag, cap0 = true, cap1 = true) {
+        const axis = V3.sub(p1, p0); if (V3.len(axis) < 1e-5) return;
+        const k = V3.norm(axis), ref = Math.abs(k[1]) < 0.9 ? [0,1,0] : [1,0,0];
+        const u = V3.norm(V3.cross(ref, k)), v = V3.cross(k, u);
+        const a0 = [], a1 = [];
+        for (let i = 0; i < segs; i++) {
+          const a = (i / segs) * Math.PI * 2, d = V3.add(V3.mul(u, Math.cos(a)), V3.mul(v, Math.sin(a)));
+          a0.push(V3.add(p0, V3.mul(d, r0))); a1.push(V3.add(p1, V3.mul(d, r1)));
+        }
+        for (let i = 0; i < segs; i++) { const j = (i+1)%segs; this.addFace([a0[i], a0[j], a1[j], a1[i]], mat, tag); }
+        if (cap0 && r0 > 0.01) this.addFace([...a0].reverse(), mat, tag);
+        if (cap1 && r1 > 0.01) this.addFace(a1, mat, tag);
+      }
+      addSweptTube(pts, r, segs, mat, tag) {
+        if (pts.length < 2) return;
+        let t0 = V3.norm(V3.sub(pts[1], pts[0])), ref = Math.abs(t0[2]) < 0.9 ? [0,0,1] : [0,1,0];
+        let u = V3.norm(V3.cross(ref, t0)), v = V3.cross(t0, u);
+        const rings = [];
+        for (let i = 0; i < pts.length; i++) {
+          const tc = i === 0 ? V3.norm(V3.sub(pts[1], pts[0])) : (i === pts.length-1 ? V3.norm(V3.sub(pts[i], pts[i-1])) : V3.norm(V3.sub(pts[i+1], pts[i-1])));
+          const up = V3.sub(u, V3.mul(tc, V3.dot(u, tc)));
+          u = V3.len(up) > 1e-4 ? V3.norm(up) : V3.norm(V3.cross(Math.abs(tc[1]) < 0.9 ? [0,1,0] : [1,0,0], tc));
+          v = V3.cross(tc, u);
+          const ring = [];
+          for (let s = 0; s < segs; s++) {
+            const a = (s / segs) * Math.PI * 2;
+            ring.push(V3.add(pts[i], V3.add(V3.mul(u, Math.cos(a)*r), V3.mul(v, Math.sin(a)*r))));
+          }
+          rings.push(ring);
+        }
+        for (let i = 0; i < rings.length - 1; i++) {
+          for (let s = 0; s < segs; s++) {
+            const ns = (s + 1) % segs;
+            this.addFace([rings[i][s], rings[i][ns], rings[i+1][ns], rings[i+1][s]], mat, tag);
+          }
+        }
+      }
+    }
+
+    function sampleCubic(p0, p1, p2, p3, n) {
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, m = 1 - t;
+        pts.push([
+          m*m*m*p0[0]+3*m*m*t*p1[0]+3*m*t*t*p2[0]+t*t*t*p3[0],
+          m*m*m*p0[1]+3*m*m*t*p1[1]+3*m*t*t*p2[1]+t*t*t*p3[1],
+          m*m*m*p0[2]+3*m*m*t*p1[2]+3*m*t*t*p2[2]+t*t*t*p3[2]
+        ]);
+      }
+      return pts;
+    }
+
+    let selectedId = 'oatey', filterMode = 'all', explode = 0.35;
+    let showShelves = true, showLabels = true, wideCanvas = false;
+    let activeCam = 'iso', yaw = -0.42, pitch = 0.16, zoom = 1.0, panX = 0, panY = 0;
+    let measureMode = false, measurePts = [], hoverSnap = null;
+    let cachedScene = null;
+
+    function buildDrainScene() {
+      const sc = new Scene3D();
+      const e = explode;
+      // Local coordinate frame centered around the drain system (Real-world inches!)
+      // Sink drain center: X = -2.5", Z = +1.83" (corresponds to X=-23.5", Z=12.16" in cabinet)
+      // Vertical ABS stack: X = +2.5", Z = -1.83" (exact +5.0" RIGHT and -3.66" REAR of sink drain!)
+      const xS = -2.50, zS = 1.83;
+      const xA =  2.50, zA = -1.83;
+      const xTrapOut = xS + 3.50; // +1.00", Z=+1.83"
+      const yArm = 19.60;
+
+      // Explode offsets along natural assembly axes!
+      const dyKone   =  3.2 * e;
+      const dyOatey  =  1.8 * e;
+      const dyAirGap =  0.4 * e;
+      const dyPtrap  = -1.2 * e;
+      const dxArm    =  1.8 * e;
+      const dxStack  =  3.0 * e;
+      const dyAav    =  2.8 * e;
+      const dyClean  = -2.0 * e;
+      const dyDrop   = -3.4 * e;
+      const dyElb    = -4.8 * e;
+
+      // Translucent FYNDIG Sink Bowl Reference (Fixed at Y = 30.375..35.0"!)
+      sc.addBox(xS-7.8, xS+7.8, 30.375, 34.8, zS-4.6, zS+5.5, MATS.sinkSteel, 'ref');
+      sc.addLabel([xS-3.8, 34.0, zS+4.0], 'FYNDIG Sink Bowl (Bottom @ 30-3/8" AFF)', '#475569', 'ref');
+      sc.addSnap([xS, 30.375, zS], 'Sink Drain Bottom (30-3/8" AFF)');
+
+      // Translucent Shelf Clearance Reference Planes (16.5" Middle Shelf & 4.0" Bottom Shelf)
+      if (showShelves) {
+        sc.addBox(-8.5, 8.5, 16.0, 16.5, -5.5, 5.5, MATS.shelfMid, 'ref');
+        sc.addBox(-8.5, 8.5, 3.6, 4.0, -5.5, 5.5, MATS.shelfBot, 'ref');
+        sc.addLabel([6.2, 16.5, 4.8], '16.5" Middle Shelf (Cut #4 U-Slot)', '#0284c7', 'ref');
+        sc.addLabel([6.2, 4.0, 4.8], '4.0" Bottom Shelf (Cut #2 2-1/4" Hole)', '#d97706', 'ref');
+      }
+
+      // 1. KONE B08TWMP9NL Matte-Black Basket Strainer (30.375" -> 27.0" AFF)
+      sc.addFrustum([xS, 30.375+dyKone, zS], [xS, 28.2+dyKone, zS], 2.10, 1.05, 14, MATS.matteBlack, 'kone');
+      sc.addFrustum([xS, 30.15+dyKone, zS], [xS, 30.375+dyKone, zS], 2.25, 2.25, 14, MATS.silicone, 'kone');
+      sc.addFrustum([xS, 28.2+dyKone, zS], [xS, 27.6+dyKone, zS], 1.05, 0.96, 12, MATS.matteBlack, 'kone');
+      sc.addFrustum([xS, 27.6+dyKone, zS], [xS, 27.0+dyKone, zS], 1.12, 1.12, 8, MATS.pvcWhite, 'kone');
+      sc.addLabel([xS-3.4, 29.0+dyKone, zS], '1. KONE Strainer (Gasket + Locknut)', '#0f766e', 'kone');
+
+      // 2. Oatey HDC9800 White Flanged Tailpiece TRIMMED to 1-1/2" exposed! (27.0" -> 25.5" AFF)
+      sc.addFrustum([xS, 27.0+dyOatey, zS], [xS, 26.82+dyOatey, zS], 1.04, 1.04, 12, MATS.slipBlue, 'oatey'); // flat flanged washer
+      sc.addFrustum([xS, 26.82+dyOatey, zS], [xS, 25.5+dyOatey, zS], 0.80, 0.80, 12, MATS.pvcWhite, 'oatey');
+      sc.addLabel([xS-3.8, 26.2+dyOatey, zS], '2. Oatey HDC9800 (TRIM TO 1-1/2" EXPOSED!)', '#15803d', 'oatey');
+      sc.addSnap([xS, 25.5+dyOatey, zS], 'Trimmed Tailpiece Bottom (25.5" AFF)');
+
+      // 3. AirGap ET112-001 White Inline RO Drain Adapter (25.5" -> 21.5" AFF, 4" tall)
+      sc.addFrustum([xS, 25.5+dyAirGap, zS], [xS, 24.95+dyAirGap, zS], 1.08, 1.08, 8, MATS.pvcWhite, 'airgap');
+      sc.addFrustum([xS, 24.95+dyAirGap, zS], [xS, 22.05+dyAirGap, zS], 0.98, 0.98, 12, MATS.airGapWht, 'airgap');
+      sc.addBox(xS-1.65, xS-0.78, 22.6+dyAirGap, 24.6+dyAirGap, zS-0.75, zS+0.75, MATS.airGapWht, 'airgap');
+      sc.addBox(xS-1.72, xS-1.20, 23.2+dyAirGap, 24.1+dyAirGap, zS-0.38, zS+0.38, MATS.airGapWin, 'airgap');
+      sc.addFrustum([xS-1.65, 23.6+dyAirGap, zS], [xS-2.45, 23.6+dyAirGap, zS], 0.30, 0.24, 8, MATS.airGapWin, 'airgap');
+      sc.addSweptTube([[xS-2.45, 23.6+dyAirGap, zS], [xS-4.6, 23.2+dyAirGap, zS-0.6]], 0.16, 8, MATS.roTube, 'airgap');
+      sc.addFrustum([xS, 22.05+dyAirGap, zS], [xS, 21.5+dyAirGap, zS], 1.08, 1.08, 8, MATS.pvcWhite, 'airgap');
+      sc.addLabel([xS-4.5, 23.6+dyAirGap, zS], '3. AirGap ET112-001 (RO Port LEFT, Dry)', '#2563eb', 'airgap');
+
+      // 4. Dearborn P9704AB White P-Trap J-Bend (dips to 17.2" AFF -> +0.7" ABOVE 16.5" shelf!)
+      sc.addFrustum([xS, 21.5+dyPtrap, zS], [xS, 21.12+dyPtrap, zS], 0.92, 0.84, 12, MATS.slipBlue, 'ptrap'); // blue beveled washer (bevel DOWN!)
+      const jPts = sampleCubic([xS, 21.25+dyPtrap, zS], [xS, 16.3+dyPtrap, zS], [xTrapOut, 16.3+dyPtrap, zS], [xTrapOut, yArm+dyPtrap, zS], 18);
+      sc.addSweptTube(jPts, 0.84, 12, MATS.pvcWhite, 'ptrap');
+      sc.addFrustum([xTrapOut, yArm+dyPtrap, zS], [xTrapOut, yArm+0.55+dyPtrap, zS], 1.10, 1.10, 8, MATS.pvcWhite, 'ptrap');
+      sc.addLabel([xS+0.4, 17.0+dyPtrap, zS+1.4], '4. Dearborn P-Trap (17.2" AFF = Clears 16.5" Shelf!)', '#15803d', 'ptrap');
+      sc.addSnap([(xS+xTrapOut)/2, 17.2+dyPtrap, zS], 'P-Trap Bottom (17.2" AFF)');
+
+      // 5. Horizontal 4" Trap Arm -> Blue Beveled Washer -> Black ABS Trap Adapter -> Short ABS Stub
+      const armDir = V3.norm([xA - xTrapOut, 0, zA - zS]);
+      const pArmStart = [xTrapOut + dxArm*0.4, yArm, zS];
+      const pStackArm = [xA + dxStack, yArm, zA];
+      const pAdapterStart = V3.add(pStackArm, V3.mul(armDir, -2.55 - dxArm*0.35));
+      const pAdapterEnd   = V3.add(pStackArm, V3.mul(armDir, -1.45 - dxArm*0.35));
+      sc.addSweptTube([pArmStart, V3.add(pAdapterStart, V3.mul(armDir, -0.35))], 0.80, 12, MATS.pvcWhite, 'arm');
+      sc.addFrustum(V3.add(pAdapterStart, V3.mul(armDir, -0.38)), pAdapterStart, 0.96, 0.88, 10, MATS.slipBlue, 'arm');
+      sc.addFrustum(pAdapterStart, pAdapterEnd, 1.10, 1.10, 10, MATS.absHub, 'arm');
+      sc.addFrustum(pAdapterEnd, V3.add(pAdapterEnd, V3.mul(armDir, 0.25)), 1.02, 1.02, 10, MATS.cementOrg, 'arm');
+      sc.addFrustum(V3.add(pAdapterEnd, V3.mul(armDir, 0.25)), V3.add(pStackArm, V3.mul(armDir, -0.8)), 0.95, 0.95, 12, MATS.absBlack, 'arm');
+      sc.addLabel([(pArmStart[0]+pAdapterStart[0])/2, yArm+1.5, (pArmStart[2]+pAdapterStart[2])/2], '5. 4" Trap Arm (>=3" Code) + ABS Trap Adapter', '#15803d', 'arm');
+
+      // 6. Charlotte Pipe ABS004000600HD 1-1/2" San Tee (Y=19.6" AFF, SWEEP POINTING DOWN!)
+      const xSt = xA + dxStack;
+      sc.addFrustum([xSt, 17.8, zA], [xSt, 21.4, zA], 1.14, 1.14, 12, MATS.absHub, 'santee');
+      sc.addFrustum([xSt, 21.25, zA], [xSt, 21.45, zA], 1.17, 1.17, 12, MATS.cementOrg, 'santee');
+      sc.addFrustum([xSt, 17.75, zA], [xSt, 17.95, zA], 1.17, 1.17, 12, MATS.cementOrg, 'santee');
+      sc.addSweptTube([V3.add([xSt, yArm, zA], V3.mul(armDir, -1.45)), V3.add([xSt, yArm-0.25, zA], V3.mul(armDir, -0.65)), [xSt, yArm-1.15, zA]], 1.06, 10, MATS.absBlack, 'santee');
+      sc.addLabel([xSt+2.8, yArm, zA], '6. Charlotte San Tee (SWEEP DOWN, ABS Cement)', '#ea580c', 'santee');
+      sc.addSnap([xSt, yArm, zA], 'San Tee Center (19-5/8" AFF)');
+
+      // 7. Vertical >=4" Vent Riser + NIBCO C5803HD112 + PTFE TAPE + RAGNAR20 1051 AAV (28-5/8" AFF!)
+      sc.addFrustum([xSt, 21.4+dyAav*0.45, zA], [xSt, 23.8+dyAav*0.45, zA], 0.95, 0.95, 12, MATS.absBlack, 'aav');
+      sc.addFrustum([xSt, 23.8+dyAav*0.65, zA], [xSt, 24.55+dyAav*0.65, zA], 1.14, 1.14, 12, MATS.absHub, 'aav');
+      sc.addFrustum([xSt, 23.75+dyAav*0.65, zA], [xSt, 23.95+dyAav*0.65, zA], 1.17, 1.17, 12, MATS.cementOrg, 'aav');
+      sc.addFrustum([xSt, 24.55+dyAav*0.65, zA], [xSt, 25.15+dyAav*0.65, zA], 1.22, 1.22, 8, MATS.absHub, 'aav');
+      // Bright sky-blue PTFE tape threads (NEVER GLUE AAV!) + Bell-hooded RAGNAR20 1051 AAV
+      sc.addFrustum([xSt, 25.15+dyAav, zA], [xSt, 25.60+dyAav, zA], 1.02, 1.02, 12, MATS.ptfeSky, 'aav');
+      sc.addFrustum([xSt, 25.60+dyAav, zA], [xSt, 26.15+dyAav, zA], 1.06, 1.40, 14, MATS.aavCap, 'aav');
+      sc.addFrustum([xSt, 26.15+dyAav, zA], [xSt, 26.55+dyAav, zA], 1.34, 1.34, 14, MATS.aavAmber, 'aav');
+      sc.addFrustum([xSt, 26.55+dyAav, zA], [xSt, 28.40+dyAav, zA], 1.42, 1.38, 14, MATS.aavCap, 'aav');
+      sc.addFrustum([xSt, 28.40+dyAav, zA], [xSt, 28.65+dyAav, zA], 1.38, 1.10, 14, MATS.aavCap, 'aav');
+      sc.addLabel([xSt+3.2, 27.2+dyAav, zA], '7. RAGNAR20 1051 AAV (PTFE Tape ONLY - NEVER GLUE!)', '#0284c7', 'aav');
+      sc.addSnap([xSt, 28.65+dyAav, zA], 'RAGNAR20 1051 AAV Top (28-5/8" AFF)');
+
+      // 8. NIBCO C5814HD112 Cleanout Test Tee BELOW 16.5" Shelf (11-1/2" AFF, Front-Facing Taped Plug!)
+      sc.addFrustum([xSt, 13.1+dyClean*0.5, zA], [xSt, 17.8+dyClean*0.2, zA], 0.95, 0.95, 12, MATS.absBlack, 'cleanout');
+      sc.addFrustum([xSt, 9.9+dyClean, zA], [xSt, 13.1+dyClean, zA], 1.14, 1.14, 12, MATS.absHub, 'cleanout');
+      sc.addFrustum([xSt, 12.95+dyClean, zA], [xSt, 13.15+dyClean, zA], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
+      sc.addFrustum([xSt, 9.85+dyClean, zA], [xSt, 10.05+dyClean, zA], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
+      sc.addFrustum([xSt, 11.5+dyClean, zA], [xSt, 11.5+dyClean, zA+1.55], 1.12, 1.12, 10, MATS.absHub, 'cleanout');
+      const dzPlug = 1.6 * e;
+      sc.addFrustum([xSt, 11.5+dyClean, zA+1.55+dzPlug], [xSt, 11.5+dyClean, zA+2.00+dzPlug], 0.96, 0.96, 10, MATS.ptfeSky, 'cleanout');
+      sc.addBox(xSt-0.46, xSt+0.46, 11.04+dyClean, 11.96+dyClean, zA+2.00+dzPlug, zA+2.58+dzPlug, MATS.absHub, 'cleanout');
+      sc.addLabel([xSt+3.6, 11.5+dyClean, zA+2.2+dzPlug], '8. Cleanout Tee (11-1/2" AFF, Taped Plug Front)', '#0284c7', 'cleanout');
+
+      // 9. Vertical 1-1/2" ABS Drop Through Bottom Shelf Hole (4" AFF)
+      sc.addFrustum([xSt, -1.2+dyDrop, zA], [xSt, 9.9+dyDrop, zA], 0.95, 0.95, 12, MATS.absBlack, 'drop');
+      sc.addFrustum([xSt, -1.2+dyDrop, zA], [xSt, -0.75+dyDrop, zA], 1.00, 1.00, 12, MATS.cementOrg, 'drop');
+      sc.addLabel([xSt+3.2, 5.8+dyDrop, zA], '9. 1-1/2" ABS Drop (Through Bottom Shelf Cut #2)', '#ea580c', 'drop');
+      sc.addSnap([xSt, 4.0, zA], 'Bottom Shelf ABS Hole Center (4" AFF)');
+
+      // 10. Buried 1-1/2" Black ABS 90-deg Elbow (UNGLUED - Set at 18-1/2" L of North Wall, 8-1/2" F of West Wall!)
+      const elbPts = sampleCubic([xSt, -1.2+dyElb, zA], [xSt, -3.4+dyElb, zA], [xSt-1.4, -3.9+dyElb, zA], [xSt-3.8, -3.95+dyElb, zA], 12);
+      sc.addSweptTube(elbPts, 1.10, 12, MATS.absHub, 'elbow90');
+      sc.addFrustum([xSt, -1.45+dyElb, zA], [xSt, -1.15+dyElb, zA], 1.18, 1.18, 12, MATS.cementOrg, 'elbow90');
+      sc.addFrustum([xSt-3.6, -3.95+dyElb, zA], [xSt-10.5, -4.15+dyElb, zA], 0.95, 0.95, 12, MATS.absBlack, 'elbow90');
+      sc.addLabel([xSt-2.5, -4.8+dyElb, zA+1.2], '10. Buried 90-deg Elbow (Set @ 18-1/2" North Wall, 8-1/2" West Wall!)', '#dc2626', 'elbow90');
+      sc.addSnap([xSt, -1.2+dyElb, zA], 'Buried 90-deg Hub Center');
+
+      // Offset Plan Dimension Lines (shows EXACT +5.0" RIGHT and -3.66" REAR offset!)
+      if (activeCam === 'top' || e < 0.1) {
+        sc.addDim([xS, 31.0, zS], [xSt, 31.0, zS], '5" RIGHT of Sink Drain', '#f59e0b', [0, 0, 1.4]);
+        sc.addDim([xSt, 31.0, zS], [xSt, 31.0, zA], '3-5/8" REAR of Sink Drain', '#38bdf8', [2.8, 0, 0]);
+      }
+
+      return sc;
+    }
+
+    const canvas = document.getElementById('cad');
+    const ctx = canvas.getContext('2d');
+    const canvasPane = document.getElementById('canvasPane');
+    const sidePane = document.getElementById('sidePane');
+    const rootWrap = document.getElementById('rootWrap');
+    const mainGrid = document.getElementById('mainGrid');
+    const slider = document.getElementById('explodeSlider');
+    const explodeVal = document.getElementById('explodeVal');
+    const zoomReadout = document.getElementById('zoomReadout');
+    const measHud = document.getElementById('measHud');
+    const btnMeasure = document.getElementById('btnMeasure');
+    const btnClearMeas = document.getElementById('btnClearMeas');
+    const btnFull = document.getElementById('btnFull');
+    const togglePanel = document.getElementById('togglePanel');
+
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function toFrac(val) {
+      const s = Math.round(Math.abs(val) * 16), w = Math.floor(s / 16), r = s % 16;
+      if (r === 0) return `${w}"`;
+      const g = gcd(r, 16);
+      return w > 0 ? `${w}-${r/g}/${16/g}"` : `${r/g}/${16/g}"`;
+    }
+
+    function getTarget() {
+      if (activeCam === 'aav') return [0.8, 21.5, 0.0];
+      if (activeCam === 'top') return [0.0, 18.0, 0.0];
+      return [0.4, 15.5, 0.0];
+    }
+    const LIGHT = V3.norm([0.42, 0.72, 0.65]);
+
+    function worldToCam(p) {
+      const T = getTarget();
+      const rx = p[0]-T[0], ry = p[1]-T[1], rz = p[2]-T[2];
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = rx*cy + rz*sy, z1 = -rx*sy + rz*cy;
+      return [x1, ry*cp - z1*sp, ry*sp + z1*cp];
+    }
+    function camToScreen(c, cx, cy, sc) {
+      const d = 88, f = d / Math.max(12, d - c[2]);
+      return { sx: cx + panX + c[0]*sc*f, sy: cy + panY - c[1]*sc*f, z: c[2] };
+    }
+
+    function renderFrame() {
+      if (!cachedScene) cachedScene = buildDrainScene();
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(260, Math.round(rect.width * dpr));
+      canvas.height = Math.max(220, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W * 0.48, cy = H * 0.52;
+      const sc = Math.min(W / 32, H / 46) * zoom;
+      const activeSet = new Set(filterMode === 'all' ? PARTS.map(p => p.id) : PARTS.filter(p => p.filter === filterMode).map(p => p.id));
+
+      const drawList = [];
+      for (let i = 0; i < cachedScene.faces.length; i++) {
+        const f = cachedScene.faces[i];
+        const cv = f.verts.map(worldToCam);
+        const n = V3.norm(V3.cross(V3.sub(cv[1], cv[0]), V3.sub(cv[2], cv[0])));
+        if (!f.doubleSided && f.mat.alpha >= 0.99 && n[2] < -0.15) continue;
+        let avgZ = 0; for (let k = 0; k < cv.length; k++) avgZ += cv[k][2]; avgZ /= cv.length;
+        const nUse = n[2] < 0 ? V3.mul(n, -1) : n;
+        const diff = Math.max(0, V3.dot(nUse, LIGHT));
+        const halfV = V3.norm(V3.add(LIGHT, [0, 0, 1]));
+        const spec = Math.pow(Math.max(0, V3.dot(nUse, halfV)), 20) * (f.mat.spec || 0);
+        const shade = 0.44 + 0.56 * diff;
+        const isSel = f.tag === selectedId;
+        const inF = f.tag === 'ref' || activeSet.has(f.tag);
+        let alpha = f.mat.alpha * (inF ? 1.0 : 0.14);
+        let r = Math.min(255, Math.round(f.mat.rgb[0]*shade + 255*spec + (isSel ? 22 : 0)));
+        let g = Math.min(255, Math.round(f.mat.rgb[1]*shade + 255*spec + (isSel ? 20 : 0)));
+        let b = Math.min(255, Math.round(f.mat.rgb[2]*shade + 255*spec + (isSel ? 10 : 0)));
+        drawList.push({ z: avgZ, sp: cv.map(c => camToScreen(c, cx, cy, sc)), fill: `rgba(${r},${g},${b},${alpha.toFixed(3)})`, stroke: isSel ? 'rgba(250,204,21,0.85)' : f.mat.stroke, lw: isSel ? 1.15 : 0.6 });
+      }
+      drawList.sort((a, b) => a.z - b.z);
+      for (let i = 0; i < drawList.length; i++) {
+        const d = drawList[i];
+        ctx.beginPath(); ctx.moveTo(d.sp[0].sx, d.sp[0].sy);
+        for (let k = 1; k < d.sp.length; k++) ctx.lineTo(d.sp[k].sx, d.sp[k].sy);
+        ctx.closePath(); ctx.fillStyle = d.fill; ctx.fill();
+        if (d.stroke) { ctx.strokeStyle = d.stroke; ctx.lineWidth = d.lw; ctx.stroke(); }
+      }
+
+      // Dimension Bars
+      cachedScene.dims.forEach(dm => {
+        const a = camToScreen(worldToCam(dm.p0), cx, cy, sc), b = camToScreen(worldToCam(dm.p1), cx, cy, sc);
+        const m = camToScreen(worldToCam(V3.add(V3.mul(V3.add(dm.p0, dm.p1), 0.5), dm.offset)), cx, cy, sc);
+        ctx.save(); ctx.strokeStyle = dm.color; ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        const tw = ctx.measureText(dm.text).width + 10, th = 16;
+        ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.strokeStyle = dm.color; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(m.sx-tw/2, m.sy-th/2, tw, th, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(dm.text, m.sx, m.sy+0.5); ctx.restore();
+      });
+
+      if (showLabels) {
+        ctx.font = '600 10px -apple-system, BlinkMacSystemFont, sans-serif';
+        cachedScene.labels.forEach(lb => {
+          const ok = lb.tag === selectedId || (lb.tag !== 'ref' && activeSet.has(lb.tag)) || (lb.tag === 'ref' && explode < 0.55);
+          if (!ok) return;
+          const pt = camToScreen(worldToCam(lb.p), cx, cy, sc);
+          const tw = ctx.measureText(lb.text).width + 10, th = 16;
+          const bx = Math.max(5, Math.min(W - tw - 5, pt.sx - tw/2));
+          const by = Math.max(28, Math.min(H - th - 22, pt.sy - th/2));
+          ctx.fillStyle = lb.tag === selectedId ? 'rgba(15,23,42,0.94)' : lb.bg;
+          ctx.beginPath(); ctx.roundRect(bx, by, tw, th, 4); ctx.fill();
+          if (lb.tag === selectedId) { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.3; ctx.stroke(); }
+          ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(lb.text, bx + tw/2, by + th/2 + 0.5);
+        });
+      }
+
+      if (measureMode || measurePts.length > 0) {
+        cachedScene.snaps.forEach(sn => {
+          const p = camToScreen(worldToCam(sn.p), cx, cy, sc);
+          const hov = hoverSnap && hoverSnap.name === sn.name;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, hov ? 5.5 : 3.3, 0, Math.PI*2);
+          ctx.fillStyle = hov ? '#facc15' : 'rgba(232,121,249,0.75)'; ctx.fill();
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1; ctx.stroke();
+        });
+        if (measurePts.length === 2) {
+          const a = camToScreen(worldToCam(measurePts[0].p), cx, cy, sc);
+          const b = camToScreen(worldToCam(measurePts[1].p), cx, cy, sc);
+          ctx.save(); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.2; ctx.setLineDash([5,3]);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); ctx.restore();
+          const d = V3.len(V3.sub(measurePts[1].p, measurePts[0].p));
+          const mx = (a.sx+b.sx)/2, my = (a.sy+b.sy)/2, txt = `${toFrac(d)} (${d.toFixed(2)}")`;
+          ctx.font = '700 11px ui-monospace, monospace';
+          const tw = ctx.measureText(txt).width + 12;
+          ctx.fillStyle = 'rgba(15,23,42,0.94)'; ctx.beginPath(); ctx.roundRect(mx-tw/2, my-10, tw, 19, 4); ctx.fill();
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(txt, mx, my);
+        }
+      }
+    }
+
+    function renderInspector() {
+      const list = document.getElementById('partList'), det = document.getElementById('detailBox');
+      list.innerHTML = '';
+      const vis = filterMode === 'all' ? PARTS : PARTS.filter(p => p.filter === filterMode);
+      if (!vis.some(p => p.id === selectedId) && vis.length) selectedId = vis[0].id;
+      vis.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = `part-btn ${p.id === selectedId ? 'active' : ''}`;
+        btn.innerHTML = `<span class="part-left"><span class="num">${p.order}</span><span class="trunc">${p.title}</span></span><span class="badge" style="background:${p.badgeBg};">${p.badge}</span>`;
+        btn.addEventListener('click', () => { selectedId = p.id; renderInspector(); renderFrame(); });
+        list.appendChild(btn);
+      });
+      const cur = PARTS.find(p => p.id === selectedId) || PARTS[0];
+      det.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <strong style="font-size:12px;">Step ${cur.order}: ${cur.title}</strong>
+          <span class="badge" style="background:${cur.badgeBg};">${cur.badge}</span>
+        </div>
+        <div class="seal-row"><strong>Seal / Connection:</strong> ${cur.seal}</div>
+        <div style="color:var(--muted);"><strong>How &amp; Why:</strong> ${cur.why}</div>
+      `;
+    }
+
+    function syncViewportSize() {
+      const INLINE_MIN_H = 435;
+      const topH = (document.getElementById('topBar')?.offsetHeight || 36)
+                 + (document.getElementById('filterBar')?.offsetHeight || 28)
+                 + (document.getElementById('legendBar')?.offsetHeight || 28);
+      const targetH = Math.max(INLINE_MIN_H, Math.floor(window.innerHeight - topH - 42));
+      const fullMode = targetH > INLINE_MIN_H + 18 || !!document.fullscreenElement;
+      document.body.style.background = fullMode ? 'var(--bg)' : 'transparent';
+      rootWrap.style.padding = fullMode ? '10px 14px' : '6px 0';
+      canvasPane.style.height = targetH + 'px';
+      sidePane.style.height = targetH + 'px';
+      mainGrid.classList.toggle('wide', wideCanvas);
+      togglePanel.textContent = wideCanvas ? 'Parts' : 'Wide';
+      btnFull.textContent = document.fullscreenElement ? 'Exit Full' : 'Full Screen';
+      renderFrame();
+    }
+
+    function setZoom(n) { zoom = Math.max(0.55, Math.min(4.5, n)); zoomReadout.textContent = `${Math.round(zoom*100)}%`; renderFrame(); }
+
+    function findNearestSnap(mx, my) {
+      if (!cachedScene) cachedScene = buildDrainScene();
+      const rect = canvas.getBoundingClientRect();
+      const cx = rect.width * 0.48, cy = rect.height * 0.52, sc = Math.min(rect.width / 32, rect.height / 46) * zoom;
+      let best = null, bestD = 22;
+      for (const sn of cachedScene.snaps) {
+        const p = camToScreen(worldToCam(sn.p), cx, cy, sc);
+        const d = Math.hypot(p.sx - mx, p.sy - my);
+        if (d < bestD) { bestD = d; best = sn; }
+      }
+      return best;
+    }
+    function updateMeasHud() {
+      btnClearMeas.classList.toggle('hidden', measurePts.length === 0);
+      measHud.classList.toggle('hidden', !measureMode && measurePts.length === 0);
+      if (measurePts.length === 0) measHud.textContent = 'Measure ON: click any landmark point to start (drag still orbits)';
+      else if (measurePts.length === 1) measHud.textContent = `A: ${measurePts[0].name} -> click Point B`;
+      else {
+        const a = measurePts[0].p, b = measurePts[1].p;
+        const dx = Math.abs(b[0]-a[0]), dy = Math.abs(b[1]-a[1]), dz = Math.abs(b[2]-a[2]);
+        const d = Math.hypot(dx, dy, dz);
+        measHud.innerHTML = `<strong>${toFrac(d)}</strong> (${d.toFixed(2)}") &middot; &Delta;X:${toFrac(dx)} &Delta;Y:${toFrac(dy)} &Delta;Z:${toFrac(dz)} &middot; ${measurePts[0].name} &rarr; ${measurePts[1].name}`;
+      }
+    }
+
+    let dragging = false, moved = false, btnDown = 0, lx = 0, ly = 0;
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('pointerdown', e => { dragging = true; moved = false; btnDown = e.button; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      if (dragging) {
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        if (Math.hypot(dx, dy) > 3) moved = true;
+        lx = e.clientX; ly = e.clientY;
+        if (e.shiftKey || btnDown === 2) { panX += dx; panY += dy; }
+        else { yaw += dx * 0.01; pitch = Math.max(-0.6, Math.min(1.52, pitch + dy * 0.01)); }
+        renderFrame();
+      } else if (measureMode) {
+        hoverSnap = findNearestSnap(e.clientX - rect.left, e.clientY - rect.top);
+        renderFrame();
+      }
+    });
+    canvas.addEventListener('pointerup', e => {
+      const wasClick = dragging && !moved; dragging = false;
+      if (wasClick && measureMode) {
+        const rect = canvas.getBoundingClientRect();
+        const sn = findNearestSnap(e.clientX - rect.left, e.clientY - rect.top);
+        if (sn) { measurePts = measurePts.length >= 2 ? [sn] : [...measurePts, sn]; updateMeasHud(); renderFrame(); }
+      }
+    });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.12 : 0.89)); }, { passive: false });
+
+    slider.addEventListener('input', () => { explode = slider.value / 100; explodeVal.textContent = slider.value + '%'; cachedScene = null; measurePts = []; updateMeasHud(); renderFrame(); });
+    document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom * 1.25));
+    document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom / 1.25));
+    document.getElementById('resetView').addEventListener('click', () => { activeCam = 'iso'; yaw = -0.42; pitch = 0.16; panX = 0; panY = 0; setZoom(1.0); cachedScene = null; renderFrame(); });
+
+    document.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => {
+      activeCam = b.dataset.v; cachedScene = null;
+      document.querySelectorAll('.vbtn').forEach(x => {
+        x.className = x.dataset.v === 'top' ? 'vbtn btn-amber' : (x.dataset.v === 'aav' ? 'vbtn btn-emerald' : 'vbtn');
+      });
+      b.className = 'vbtn btn-solid';
+      if (activeCam === 'iso')   { yaw = -0.42; pitch = 0.16; panX = 0; panY = 0; zoom = 1.0; }
+      if (activeCam === 'front') { yaw = 0.0;   pitch = 0.04; panX = 0; panY = 0; zoom = 1.05; }
+      if (activeCam === 'top')   { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 0; zoom = 1.35; explode = 0; slider.value = 0; explodeVal.textContent = '0%'; }
+      if (activeCam === 'aav')   { yaw = -0.45; pitch = 0.12; panX = 0; panY = 0; zoom = 1.55; }
+      zoomReadout.textContent = `${Math.round(zoom*100)}%`;
+      renderFrame();
+    }));
+
+    document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {
+      filterMode = b.dataset.f;
+      document.querySelectorAll('.fbtn').forEach(x => x.className = 'fbtn');
+      b.className = 'fbtn btn-solid';
+      renderInspector(); renderFrame();
+    }));
+
+    const toggleMeasure = () => {
+      measureMode = !measureMode;
+      btnMeasure.className = measureMode ? 'btn-fuchsia-on' : 'btn-fuchsia';
+      canvas.style.cursor = measureMode ? 'crosshair' : 'grab';
+      if (!measureMode) hoverSnap = null;
+      updateMeasHud(); renderFrame();
+    };
+    btnMeasure.addEventListener('click', toggleMeasure);
+    btnClearMeas.addEventListener('click', () => { measurePts = []; updateMeasHud(); renderFrame(); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'm' || e.key === 'M') toggleMeasure();
+      if (e.key === 'Escape' && measureMode) toggleMeasure();
+    });
+    document.getElementById('chkShelves').addEventListener('change', e => { showShelves = e.target.checked; cachedScene = null; renderFrame(); });
+    document.getElementById('chkLabels').addEventListener('change', e => { showLabels = e.target.checked; renderFrame(); });
+    togglePanel.addEventListener('click', () => { wideCanvas = !wideCanvas; syncViewportSize(); });
+    btnFull.addEventListener('click', () => {
+      if (!document.fullscreenElement) (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject()).catch(() => {});
+      else document.exitFullscreen();
+    });
+
+    window.addEventListener('resize', syncViewportSize);
+    document.addEventListener('fullscreenchange', syncViewportSize);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncViewportSize).observe(document.documentElement);
+
+    renderInspector();
+    syncViewportSize();
+  </script>
+</body>
+</html>
