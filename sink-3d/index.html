@@ -622,7 +622,8 @@
             <option value="kone">KONE Basket Strainer</option>
             <option value="gasketAnim">AirGap &amp; P-Trap Stack</option>
             <option value="ptrapJoin">Piece B &rarr; P-Trap Top</option>
-            <option value="drainCuts">Arm &rarr; ABS &amp; 29&quot; AAV</option>
+            <option value="aavOffset">45&deg; AAV Offset &amp; Bowl Clearance</option>
+            <option value="drainCuts">Arm &rarr; 2&quot; Stub &amp; San Tee</option>
             <option value="cleanoutBox">Outside Sand NDS Cleanout</option>
             <option value="drawBot">Bottom Shelf Blueprint</option>
             <option value="drawMid">Middle Shelf Blueprint</option>
@@ -1025,14 +1026,14 @@
         ]
       },
       {
-        num: 5, code: '5.0', title: 'ABS Coupler Extension, San Tee & AAV',
+        num: 5, code: '5.0', title: 'ABS Coupler, San Tee & 45-deg AAV Offset',
         subs: [
           {
-            code: '5.0', phase: 5, title: 'Dry-Fit Coupler Extension, San Tee & AAV Height',
-            focus: 'drainCuts', sim: null,
-            action: 'Measure LIVE socket-to-socket from your vertical ABS coupler up to the Charlotte San Tee bottom hub so the San Tee side hub matches your actual dry-fitted P-trap arm height minus ~1/8" downhill slope (buried 90-deg depth varies, so never guess a fixed drop length!). Cut upper vent stub so the RAGNAR20 AAV top clears ~1-1/4" below the sink bowl (min 4" above trap arm). Mark a Sharpie alignment line before gluing.',
-            seal: 'Black ABS cement ONLY on all Black-to-Black glued hubs (zero primer). If AAV cap unscrews, wrap 2-3 turns Hercules Megatape on male threads; if one-piece RM201-A, glue lower socket only.',
-            why: 'Measuring socket-to-socket from your real coupler against your dry-fitted P-trap guarantees exact downhill slope and bowl clearance.'
+            code: '5.0', phase: 5, title: 'Dry-Fit Coupler, San Tee & 45-deg Rightward AAV Offset',
+            focus: 'aavOffset', sim: 'slide',
+            action: '1) Measure LIVE socket-to-socket from your vertical ABS coupler up to the Charlotte San Tee bottom hub (side hub matched to P-trap height minus 1/8" slope). 2) To clear the sink bowl and maximize height: glue a 2" vertical starter stub -> 1st 1-1/2" 45-deg ABS elbow (up & RIGHT) -> ~5-3/4" diagonal ABS pipe -> 2nd 45-deg elbow back to DEAD PLUMB 0-deg vertical -> ~2-3/4" vertical riser so the RAGNAR20 AAV base sits +9-7/8" above the TOP of the trap arm (>=4" WA UPC/IPC min) and top cap sits at 33-3/4" AFF (+3-3/8" ABOVE bowl bottom, +1" right of bowl wall, 1-3/8" under flat countertop!).',
+            seal: 'Black ABS cement ONLY on all Black-to-Black glued hubs (zero primer). If AAV cap unscrews, wrap 2-3 turns Hercules Megatape on male threads; if one-piece RM201-A, glue lower socket only. NEVER use 90-deg horizontal elbows below flood rim.',
+            why: 'Both WA UPC and IPC classify 45-deg offsets as vertical vents; shifting 4-3/4" right clears the sink bowl by +1", clears the Opti 18+ heater by +4", and leaves 5/8" under the rear rail so the cabinet still slides straight forward.'
           }
         ]
       },
@@ -1461,9 +1462,9 @@
       }
 
       if (step >= 4 && showSinkTop && activeCam !== 'drawBot' && activeCam !== 'drawMid') {
-        sc.addBox(xL, xR, 35.2, 36.25, zBack, zFront, MATS.cabTop, 'cabinet');
-        sc.addBox(xL, xR, 36.25, 37.0, zBack, zBack+0.45, MATS.ss, 'cabinet');
-        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5 + zOff, 20.9 + zOff, MATS.sinkBowl, 'cabinet');
+        sc.addBox(xL, xR, 35.2, 36.25, zBack, zFront, MATS.cabTop, 'sink_top');
+        sc.addBox(xL, xR, 36.25, 37.0, zBack, zBack+0.45, MATS.ss, 'sink_top');
+        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5 + zOff, 20.9 + zOff, MATS.sinkBowl, 'sink_top');
       }
     }
 
@@ -1703,25 +1704,61 @@
       ], 1.08, 10, MATS.absBlack, 'dwv');
       sc.addSnap([xStack, ySan, zStack], `Charlotte San Tee Center (${toFractionInches(ySan)} AFF, Sweep DOWN)`);
 
-      // 5. CUT #4: Vent Stub (Measure Live So AAV Top Clears ~1-1/4" Below Sink Bowl, Min 4" Above Arm!)
-      const yV0 = ySan + 1.05, yV1 = yV0 + 4.75;
-      sc.addFrustum([xStack, yV0, zStack], [xStack, yV1, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
-      if (showDrainCuts && !uncutTest) {
-        if (activeCam === 'drainCuts' || activeStep === 5) {
-          sc.addFrustum([xStack+2.3, yV1, zStack], [xStack+2.3, yV1+7.2, zStack], 0.92, 0.92, 12, MATS.offcutRed, 'dwv');
-          sc.addLabel([xStack+4.6, yV1+5.6, zStack], 'Trim Excess Tall Vent (Keep AAV ~1-1/4" Under Bowl)', '#dc2626', 'dwv');
-          sc.addDim([xStack-1.5, yV0, zStack], [xStack-1.5, yV1, zStack], 'CUT #4: Vent Stub (Measure Live)', '#dc2626', [-2.2, 0, 0]);
-        }
-      }
-      sc.addFrustum([xStack, yV1-0.75, zStack], [xStack, yV1+0.55, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
-      sc.addFrustum([xStack, yV1-0.80, zStack], [xStack, yV1-0.60, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
-      sc.addFrustum([xStack, yV1+0.55, zStack], [xStack, yV1+0.90, zStack], 1.02, 1.02, 12, MATS.tapeBlue, 'dwv');
-      sc.addFrustum([xStack, yV1+0.90, zStack], [xStack, yV1+1.35, zStack], 1.06, 1.40, 14, MATS.aavCap, 'dwv');
-      sc.addFrustum([xStack, yV1+1.35, zStack], [xStack, yV1+1.70, zStack], 1.34, 1.34, 14, MATS.aavSlot, 'dwv');
-      sc.addFrustum([xStack, yV1+1.70, zStack], [xStack, yV1+2.68, zStack], 1.40, 1.12, 14, MATS.aavCap, 'dwv');
-      sc.addSnap([xStack, yV1+2.68, zStack], `RAGNAR20 1051 AAV Top (${toFractionInches(yV1+2.68)} AFF, 1-3/8" Under Bowl)`);
-      if (activeCam === 'iso' || activeCam === 'drainCuts' || activeCam === 'gasketAnim') {
-        sc.addLabel([xStack+0.6, yV1+3.4, zStack+0.6], 'RAGNAR20 AAV (29" AFF = +8-1/2" Above Arm!)', '#d97706', 'dwv');
+      // 5. CUT #4: DUAL 45-DEG RIGHTWARD OFFSET (+4-3/4" RIGHT PAST SINK BOWL -> DEAD PLUMB 0-DEG RAGNAR20 AAV @ 33-3/4" AFF!)
+      // WA UPC (WAC 51-56 §913.0) & IPC 918.4: 45-deg pipe = legal vertical vent; AAV base sits +10" above TOP of horizontal trap arm (>= 4" min)!
+      const yArmTop = yArm + 0.75; // Top outer wall (crown) of 1-1/2" horizontal trap arm (strictest code datum!)
+      const yElb1 = ySan + 2.40;   // Lower 45-deg elbow center (short ~2" starter stub above San Tee top hub)
+      const dxOff = 4.75;          // +4-3/4" rightward shift -> X = -13.19" (clears -15.62" bowl wall by +1" on cap!)
+      const xAav  = xStack + dxOff;
+      const yElb2 = yElb1 + dxOff; // Exact 45-deg rise = +4-3/4" -> 27.55" AFF!
+      const yAavBase = 31.10;      // AAV base/intake (~10" above TOP of trap arm, +3/4" above bowl bottom!)
+      const yAavTop  = yAavBase + 2.68; // 33.78" AFF (+3-3/8" ABOVE bowl bottom, 1-3/8" BELOW flat countertop, 5/8" BELOW rear rail!)
+
+      // Starter stub + Lower 45-deg elbow + 5-3/4" diagonal ABS pipe + Upper 45-deg elbow + Vertical riser (DEAD PLUMB 0-deg!)
+      sc.addFrustum([xStack, ySan + 1.05, zStack], [xStack, yElb1, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      sc.addSweptTube([
+        [xStack, yElb1 - 0.85, zStack],
+        [xStack, yElb1, zStack],
+        [xStack + 0.65, yElb1 + 0.65, zStack]
+      ], 1.13, 12, MATS.absHub, 'dwv'); // Lower 1-1/2" 45-deg ABS elbow
+      sc.addFrustum([xStack, yElb1 - 0.92, zStack], [xStack, yElb1 - 0.76, zStack], 1.16, 1.16, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum([xStack + 0.45, yElb1 + 0.45, zStack], [xAav - 0.45, yElb2 - 0.45, zStack], 0.95, 0.95, 12, showDrainCuts ? MATS.reuseGrn : MATS.absBlack, 'dwv'); // ~5-3/4" diagonal 45-deg pipe!
+      sc.addFrustum([xStack + 0.56, yElb1 + 0.56, zStack], [xStack + 0.72, yElb1 + 0.72, zStack], 1.16, 1.16, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum([xAav - 0.72, yElb2 - 0.72, zStack], [xAav - 0.56, yElb2 - 0.56, zStack], 1.16, 1.16, 12, MATS.cementOrg, 'dwv');
+      sc.addSweptTube([
+        [xAav - 0.65, yElb2 - 0.65, zStack],
+        [xAav, yElb2, zStack],
+        [xAav, yElb2 + 0.85, zStack]
+      ], 1.13, 12, MATS.absHub, 'dwv'); // Upper 1-1/2" 45-deg ABS elbow back to 0-deg vertical!
+      sc.addFrustum([xAav, yElb2 + 0.76, zStack], [xAav, yElb2 + 0.92, zStack], 1.16, 1.16, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum([xAav, yElb2 + 0.35, zStack], [xAav, yAavBase - 0.20, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+
+      // Coupler + RAGNAR20 1051 AAV (DEAD PLUMB VERTICAL @ 33-3/4" AFF in open right bay!)
+      sc.addFrustum([xAav, yAavBase - 1.15, zStack], [xAav, yAavBase - 0.15, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
+      sc.addFrustum([xAav, yAavBase - 1.22, zStack], [xAav, yAavBase - 1.06, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum([xAav, yAavBase - 0.15, zStack], [xAav, yAavBase + 0.20, zStack], 1.02, 1.02, 12, MATS.tapeBlue, 'dwv');
+      sc.addFrustum([xAav, yAavBase + 0.20, zStack], [xAav, yAavBase + 0.65, zStack], 1.06, 1.40, 14, MATS.aavCap, 'dwv');
+      sc.addFrustum([xAav, yAavBase + 0.65, zStack], [xAav, yAavBase + 1.00, zStack], 1.34, 1.34, 14, MATS.aavSlot, 'dwv');
+      sc.addFrustum([xAav, yAavBase + 1.00, zStack], [xAav, yAavTop, zStack], 1.40, 1.12, 14, MATS.aavCap, 'dwv');
+      sc.addSnap([xAav, yAavBase, zStack], `RAGNAR20 AAV Base/Intake (${toFractionInches(yAavBase)} AFF = +${toFractionInches(yAavBase - yArmTop)} Above Arm Top)`);
+      sc.addSnap([xAav, yAavTop, zStack], `RAGNAR20 AAV Top Cap (${toFractionInches(yAavTop)} AFF = +3-3/8" ABOVE Bowl Bottom, 1-3/8" Under Countertop)`);
+
+      if (activeCam === 'aavOffset') {
+        // Horizontal reference lines showing exact WA UPC/IPC code datums & sink bowl edge!
+        sc.addLine([xStack - 4.2, yArmTop, zStack], [xAav + 3.0, yArmTop, zStack], 'rgba(5,150,105,0.88)', 1.6, [5, 3]);
+        sc.addLine([xAav + 1.1, yAavBase, zStack], [xAav + 3.0, yAavBase, zStack], 'rgba(5,150,105,0.88)', 1.5, [4, 3]);
+        sc.addLine([-15.62, 30.375, zStack], [-15.62, 35.2, zStack], 'rgba(2,132,199,0.85)', 1.6, [4, 3]);
+        // 1. Vertical code-datum bar: TOP outer edge of horizontal trap arm -> BASE/INTAKE of AAV
+        sc.addDim([xAav + 2.6, yArmTop, zStack], [xAav + 2.6, yAavBase, zStack], `CODE: +${toFractionInches(yAavBase - yArmTop)} Above Arm Top (>=4" Min)`, '#059669', [3.6, -1.8, 0]);
+        // 2. Diagonal 45-deg offset pipe dimension
+        sc.addDim([xStack, yElb1, zStack], [xAav, yElb2, zStack], '2x 45-deg Elbows + 5-3/4" Pipe (+4-3/4" R)', '#d97706', [4.2, -2.2, 0]);
+        // 3. Bowl wall horizontal clearance (+1.03") & flat countertop headroom (+1-3/8")
+        sc.addDim([-15.62, 32.6, zStack], [xAav - 1.40, 32.6, zStack], '+1" Clear of Bowl', '#0284c7', [-4.0, 0.2, 0]);
+        sc.addDim([xAav, yAavTop, zStack], [xAav, 35.20, zStack], '1-3/8" Under Top', '#475569', [3.6, 1.5, 0]);
+        sc.addLabel([xAav - 0.8, yAavTop + 2.8, zStack + 0.6], 'RAGNAR20 AAV (33-3/4" AFF, Dead Plumb 0-deg)', '#d97706', 'dwv');
+        sc.addLabel([xStack - 3.6, yArmTop - 1.4, zStack + 0.6], 'Trap Arm TOP Crown (21-1/4" AFF Code Datum)', '#059669', 'dwv');
+      } else if (activeCam === 'iso' || activeCam === 'gasketAnim') {
+        sc.addLabel([xAav + 0.5, yAavTop + 1.1, zStack + 0.6], 'RAGNAR20 AAV (33-3/4" AFF, 45-deg Offset)', '#d97706', 'dwv');
       }
 
       if (step < 6) {
@@ -1917,6 +1954,7 @@
       kone:         { target: [-23.5, 29.2, 12.2], yaw: -0.34, pitch:  0.08, zoom: 2.55, panX:  0, panY:  8, manualZoom: 2.40 },
       gasketAnim:   { target: [-23.0, 22.8, 12.2], yaw: -0.26, pitch:  0.06, zoom: 2.05, panX:  0, panY:  4, manualZoom: 1.95 },
       ptrapJoin:    { target: [-23.0, 21.0, 12.6], yaw: -0.24, pitch:  0.06, zoom: 2.35, panX:  0, panY:  6, manualZoom: 2.25 },
+      aavOffset:    { target: [-16.6, 27.6, 10.0], yaw: -0.18, pitch:  0.08, zoom: 1.72, panX: -8, panY:  8, manualZoom: 1.68 },
       drainCuts:    { target: [-20.5, 20.6, 11.4], yaw: -0.58, pitch:  0.14, zoom: 2.05, panX: -6, panY: 10, manualZoom: 1.95 },
       cleanoutBox:  { target: [-37.0, -2.0, 9.5],  yaw: -0.34, pitch:  0.24, zoom: 2.35, panX: 12, panY: -8, manualZoom: 2.20 },
       drawBot:      { target: [-17.9,  4.0, 10.0], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
@@ -1933,10 +1971,11 @@
       valveFerrule: null,
       supports:     new Set(['support', 'cabinet']),
       cleanoutBox:  new Set(['cleanout']),
-      faucet:       new Set(['sink', 'ro_partJ']),
-      kone:         new Set(['kone']),
+      faucet:       new Set(['sink', 'ro_partJ', 'sink_top']),
+      kone:         new Set(['kone', 'sink_top']),
       gasketAnim:   new Set(['kone', 'airgap', 'dwv']),
       ptrapJoin:    new Set(['airgap', 'dwv']),
+      aavOffset:    new Set(['dwv', 'sink_top']),
       drainCuts:    new Set(['dwv', 'cleanout']),
       roIn:         new Set(['cold_stop', 'feed_tee', 'ro_in', 'ro_body']),
       roF:          new Set(['ro_f', 'ro_partJ', 'ro_body']),
@@ -1944,7 +1983,7 @@
       roTubes:      new Set(['cold_stop', 'feed_tee', 'ro_in', 'ro_f', 'ro_w', 'ro_partJ', 'airgap', 'ro_gfci', 'ro_body'])
     };
 
-    let activeSubIdx = SUBTASK_MAP['6.3'] ? SUBTASK_MAP['6.3'].idx : 0;
+    let activeSubIdx = SUBTASK_MAP['5.0'] ? SUBTASK_MAP['5.0'].idx : 0;
     let activeStep = SUBTASKS[activeSubIdx].phase;
     let cameraMode = 'auto'; // 'auto' | 'iso' | 'front' | 'left' | 'top' | 'under' (persisted in localStorage)
     let focusMode = 'auto';  // 'auto' | 'whole' | any FOCUS_PRESETS key
@@ -1997,8 +2036,8 @@
       // Vertical AFF Elevation Scale Lines (hidden on close-up spotlighted component views to reduce noise!)
       const hideRulerForFocus = (drawTopMode || valveMacro || roMode || activeCam === 'kone' || activeCam === 'ptrapJoin');
       if (showRuler && !hideRulerForFocus) {
-        [0, 4.0, 16.5, 17.71, 20.525, 29.0, 30.375, 36.25, 55.0].forEach(yIn => {
-          const isShelf = yIn === 4.0 || yIn === 16.5, isArm = yIn === 20.525, isAav = yIn === 29.0, isBowl = yIn === 30.375;
+        [0, 4.0, 16.5, 17.71, 20.525, 30.375, 33.78, 36.25, 55.0].forEach(yIn => {
+          const isShelf = yIn === 4.0 || yIn === 16.5, isArm = yIn === 20.525, isAav = yIn === 33.78, isBowl = yIn === 30.375;
           sc.addLine([-38.8, yIn, 0.15], [-0.2, yIn, 0.15],
             yIn === 16.5 ? 'rgba(56,189,248,0.75)' : (yIn === 4.0 ? 'rgba(245,158,11,0.58)' : (isAav ? 'rgba(217,119,6,0.62)' : (isArm ? 'rgba(16,185,129,0.55)' : (isBowl ? 'rgba(148,163,184,0.55)' : (yIn === 0 ? 'rgba(59,130,246,0.65)' : 'rgba(148,163,184,0.22)'))))),
             isShelf || yIn === 0 || isArm || isAav ? 1.35 : 0.85, isShelf ? [5, 3] : [3, 4]);
@@ -2022,7 +2061,7 @@
           buildOpti18Plus(sc);
           buildHydroMasterValve(sc, -13.2, 2.0, true);
           buildHydroMasterValve(sc,  -7.2, 2.0, false);
-          if (activeCam !== 'gasketAnim' && activeCam !== 'ptrapJoin' && activeCam !== 'faucet' && activeCam !== 'drainCuts' && !roMode) {
+          if (activeCam !== 'gasketAnim' && activeCam !== 'ptrapJoin' && activeCam !== 'faucet' && activeCam !== 'drainCuts' && activeCam !== 'aavOffset' && !roMode) {
             sc.addLabel([-10.2, 34.8, 2.5], 'OPTIMAL OPTI 18+ (Left=HOT, Right=COLD)', '#1e293b', 'heater');
           }
         } else {
@@ -2067,8 +2106,8 @@
         const showMidEffective = showMidShelf && activeCam !== 'drawBot' && !(activeCam === 'ptrapJoin' && animProgress < 0.92);
         buildGrillskarExact(sc, activeStep, showMidEffective, showDoors, showSharpie, showSupports, xStack, zStack, drawTopMode ? 0 : cabSlideZ);
       } else if (!showCabinet && showSinkTop && activeStep >= 4 && !drawTopMode) {
-        sc.addBox(xL, xR, 35.2, 36.25, zBack + cabSlideZ, zFront + cabSlideZ, MATS.cabTop, 'cabinet');
-        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5 + cabSlideZ, 20.9 + cabSlideZ, MATS.sinkBowl, 'cabinet');
+        sc.addBox(xL, xR, 35.2, 36.25, zBack + cabSlideZ, zFront + cabSlideZ, MATS.cabTop, 'sink_top');
+        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5 + cabSlideZ, 20.9 + cabSlideZ, MATS.sinkBowl, 'sink_top');
       }
 
       // 5. High-Fidelity DWV Stack, 5 Saw Cuts, Forward-Swivel P-Trap & Animated ET112 Gaskets
@@ -2148,7 +2187,7 @@
           sc.addLabel([-33.2, 30.8, 1.8], '120V GFCI (Plug In LAST -> 30-Min Flush)', '#059669', 'ro');
         } else if (activeCam === 'gasketAnim') {
           sc.addLabel([pWasteEnd[0] - 1.5, pWasteEnd[1] - 0.7, pWasteEnd[2]], '1/4" RED Waste Tube (Push 5/8" IN)', '#dc2626', 'ro');
-        } else if (activeCam !== 'faucet' && activeCam !== 'drainCuts' && activeCam !== 'ptrapJoin') {
+        } else if (activeCam !== 'faucet' && activeCam !== 'drainCuts' && activeCam !== 'aavOffset' && activeCam !== 'ptrapJoin') {
           sc.addLabel([-30.8, 24.0, 21.0], 'Waterdrop G2P600 (9-1/2" Left Deck)', '#334155', 'ro');
         }
       }
@@ -2460,8 +2499,8 @@
           [4.0, '4" Bot Shelf', '#f59e0b'],
           [16.5, '16.5" Mid Shelf', '#38bdf8'],
           [20.525, '20-3/8" Arm / San Tee', '#10b981'],
-          [29.0, '29" AAV Top', '#d97706'],
           [30.375, '30-3/8" Bowl', '#94a3b8'],
+          [33.78, '33-3/4" AAV Top', '#d97706'],
           [36.25, '36-1/4" Top', '#94a3b8'],
           [55.0, '55" Kraus Coil', '#64748b']
         ];
@@ -2670,6 +2709,7 @@
       if (focusMode === 'valveFerrule' && activeStep < 7) activeStep = 7;
       if ((focusMode === 'roIn' || focusMode === 'roF' || focusMode === 'roW' || focusMode === 'roTubes') && activeStep < 8) activeStep = 8;
       if ((focusMode === 'gasketAnim' || focusMode === 'ptrapJoin' || focusMode === 'drainCuts') && activeStep < 6) activeStep = 6;
+      if (focusMode === 'aavOffset' && activeStep < 5) activeStep = 5;
       if ((focusMode === 'kone' || focusMode === 'faucet') && activeStep < 4) activeStep = 4;
       if ((focusMode === 'valveFerrule' || focusMode === 'gasketAnim' || focusMode === 'ptrapJoin') && animProgress >= 0.99) animProgress = 0.0;
       applyFraming();
