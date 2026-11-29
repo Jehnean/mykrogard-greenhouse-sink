@@ -1711,8 +1711,8 @@
       const dxOff = 4.75;          // +4-3/4" rightward shift -> X = -13.19" (clears -15.62" bowl wall by +1" on cap!)
       const xAav  = xStack + dxOff;
       const yElb2 = yElb1 + dxOff; // Exact 45-deg rise = +4-3/4" -> 27.55" AFF!
-      const yAavBase = 31.10;      // AAV base/intake (~10" above TOP of trap arm, +3/4" above bowl bottom!)
-      const yAavTop  = yAavBase + 2.68; // 33.78" AFF (+3-3/8" ABOVE bowl bottom, 1-3/8" BELOW flat countertop, 5/8" BELOW rear rail!)
+      const yAavBase = 31.15;      // AAV base/intake (EXACT +9-7/8" above TOP of trap arm, +3/4" above bowl bottom!)
+      const yAavTop  = yAavBase + 2.68; // 33.83" (~33-3/4" AFF = +3-7/16" ABOVE bowl bottom, 1-3/8" BELOW flat countertop, 9/16" BELOW rear rail!)
 
       // Starter stub + Lower 45-deg elbow + 5-3/4" diagonal ABS pipe + Upper 45-deg elbow + Vertical riser (DEAD PLUMB 0-deg!)
       sc.addFrustum([xStack, ySan + 1.05, zStack], [xStack, yElb1, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
@@ -1754,8 +1754,8 @@
         sc.addDim([xStack, yElb1, zStack], [xAav, yElb2, zStack], '2x 45-deg Elbows + 5-3/4" Pipe (+4-3/4" R)', '#d97706', [4.2, -2.2, 0]);
         // 3. Bowl wall horizontal clearance (+1.03") & flat countertop headroom (+1-3/8")
         sc.addDim([-15.62, 32.6, zStack], [xAav - 1.40, 32.6, zStack], '+1" Clear of Bowl', '#0284c7', [-4.0, 0.2, 0]);
-        sc.addDim([xAav, yAavTop, zStack], [xAav, 35.20, zStack], '1-3/8" Under Top', '#475569', [3.6, 1.5, 0]);
-        sc.addLabel([xAav - 0.8, yAavTop + 2.8, zStack + 0.6], 'RAGNAR20 AAV (33-3/4" AFF, Dead Plumb 0-deg)', '#d97706', 'dwv');
+        sc.addDim([xAav, yAavTop, zStack], [xAav, 35.20, zStack], '1-3/8" Under Top', '#475569', [4.8, 0.3, 0]);
+        sc.addLabel([xAav - 1.2, yAavTop + 3.6, zStack + 0.6], 'RAGNAR20 AAV (33-3/4" AFF, Dead Plumb 0-deg)', '#d97706', 'dwv');
         sc.addLabel([xStack - 3.6, yArmTop - 1.4, zStack + 0.6], 'Trap Arm TOP Crown (21-1/4" AFF Code Datum)', '#059669', 'dwv');
       } else if (activeCam === 'iso' || activeCam === 'gasketAnim') {
         sc.addLabel([xAav + 0.5, yAavTop + 1.1, zStack + 0.6], 'RAGNAR20 AAV (33-3/4" AFF, 45-deg Offset)', '#d97706', 'dwv');
