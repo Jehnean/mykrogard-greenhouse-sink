@@ -93,9 +93,9 @@
     .ctl-field {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 30px;
-      padding: 0 8px;
+      gap: 4px;
+      height: 29px;
+      padding: 0 7px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -110,12 +110,12 @@
       background: transparent;
       color: var(--fg);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       outline: none;
-      padding-right: 4px;
-      max-width: 196px;
+      padding-right: 2px;
+      max-width: 170px;
     }
     .ctl-field select option {
       background: var(--surface);
@@ -125,10 +125,10 @@
     /* Monochrome Buttons & GM3 Segmented Control */
     button {
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1;
-      height: 30px;
-      padding: 0 10px;
+      height: 29px;
+      padding: 0 8px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -138,7 +138,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
       transition: background 0.12s, border-color 0.12s, color 0.12s;
     }
     button:hover { background: var(--surface-hover); border-color: var(--muted); }
@@ -362,8 +363,8 @@
       max-width: calc(100% - 170px);
     }
     #ctxDock input[type="range"] { width: 108px; accent-color: var(--primary); cursor: pointer; }
-    #ctxDock .dock-lbl { font-weight: 600; color: var(--fg); font-size: 11.5px; }
-    #ctxDock .dock-pct { width: 68px; color: var(--muted); font-size: 11px; }
+    #ctxDock .dock-lbl { font-weight: 600; color: var(--fg); font-size: 11.5px; white-space: nowrap; }
+    #ctxDock .dock-pct { min-width: 72px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 
     .hud-nav {
       position: absolute;
@@ -567,7 +568,7 @@
         <label class="ctl-field" title="Viewing angle. Auto adjusts to each step; manual angles persist across steps.">
           <span>Camera</span>
           <select id="selCamera" aria-label="Camera angle">
-            <option value="auto">Auto (Follows Step)</option>
+            <option value="auto">Auto</option>
             <option value="iso">3D Iso</option>
             <option value="front">Front</option>
             <option value="left">Left</option>
@@ -579,7 +580,7 @@
         <label class="ctl-field" title="Object or assembly centered in the viewport">
           <span>Focus</span>
           <select id="selFocus" aria-label="Focus object">
-            <option value="auto">Auto (Active Step)</option>
+            <option value="auto">Active Step</option>
             <option value="whole">Whole Cabinet</option>
             <option value="valveFerrule">Shutoffs: Loose Nut &amp; Ferrule</option>
             <option value="roIn">RO Hose 1: 3/8&quot; White (IN)</option>
@@ -1160,15 +1161,15 @@
       // 1. LOOSE SHIPPING COMPRESSION NUT + BRASS FERRULE LIFTING OFF BOTH SHUTOFF VALVES (SET ASIDE - NOT KRAUS!)
       if (exp > 0.04) {
         const drawDiscardPair = (vx, vz, sideDir, sideName) => {
-          const outX = vx + sideDir * (0.45 + 1.45 * exp);
-          const yFer = yStop + 1.38 + 0.62 * exp;
-          const yNut = yFer + 0.56;
+          const outX = vx + sideDir * (0.45 + 1.55 * exp);
+          const yFer = yStop + 1.52 + 0.52 * exp;
+          const yNut = yFer + 0.58;
           // Dashed crimson pull-off path showing these 2 pieces come directly OFF the shutoff valve top threads
-          sc.addLine([vx, yStop + 1.26, vz], [vx, yFer - 0.05, vz], '#dc2626', 2.0, [4, 3]);
-          sc.addLine([vx, yFer - 0.05, vz], [outX, yFer, vz], '#dc2626', 2.0, [4, 3]);
-          // Tiny loose brass ferrule / compression sleeve (double-tapered ring!)
-          sc.addFrustum([outX, yFer - 0.16, vz], [outX, yFer, vz], 0.24, 0.31, 12, MATS.discardFerrule, 'valve');
-          sc.addFrustum([outX, yFer, vz], [outX, yFer + 0.16, vz], 0.31, 0.24, 12, MATS.discardFerrule, 'valve');
+          sc.addLine([vx, yStop + 1.26, vz], [vx, yFer - 0.04, vz], '#dc2626', 2.0, [4, 3]);
+          sc.addLine([vx, yFer - 0.04, vz], [outX, yFer, vz], '#dc2626', 2.0, [4, 3]);
+          // Tiny loose brass ferrule / compression sleeve (double-tapered ring - 100% uncovered!)
+          sc.addFrustum([outX, yFer - 0.16, vz], [outX, yFer, vz], 0.24, 0.32, 12, MATS.discardFerrule, 'valve');
+          sc.addFrustum([outX, yFer, vz], [outX, yFer + 0.16, vz], 0.32, 0.24, 12, MATS.discardFerrule, 'valve');
           // Loose 6-sided shipping hex compression nut
           sc.addFrustum([outX, yNut - 0.24, vz], [outX, yNut + 0.24, vz], 0.44, 0.44, 6, MATS.discardNut, 'valve');
           sc.addSnap([outX, yFer, vz], `SET ASIDE: Loose Brass Ferrule (${sideName} Shutoff Valve)`);
@@ -1179,23 +1180,23 @@
       }
 
       // 2. INTACT KRAUS HOT BRAIDED HOSE -> DESCENDS BARE ONTO HOT SHUTOFF (LEFT)
-      const yHotNutBot = yStop + 0.72 + 2.35 * dropLift;
+      const yHotNutBot = yStop + 0.72 + 3.20 * dropLift;
       if (exp > 0.08) {
-        sc.addLine([xHot, yStop + 1.26, zHot], [xHot, yHotNutBot - 0.10, zHot], '#0f766e', 1.6, [3, 3]);
+        sc.addLine([xHot, yStop + 1.26, zHot], [xHot, yHotNutBot - 0.12, zHot], '#0f766e', 1.6, [3, 3]);
         // Built-in black rubber cone gasket peeking inside bottom mouth of Kraus captive nut
-        sc.addFrustum([xHot, yHotNutBot, zHot], [xHot, yHotNutBot - 0.22, zHot], 0.25, 0.17, 12, MATS.rubberBlk, 'sink');
+        sc.addFrustum([xHot, yHotNutBot, zHot], [xHot, yHotNutBot - 0.24, zHot], 0.26, 0.17, 12, MATS.rubberBlk, 'sink');
       }
       sc.addFrustum([xHot, yHotNutBot, zHot], [xHot, yHotNutBot + 0.50, zHot], 0.44, 0.44, 6, MATS.chrome, 'sink'); // Kraus captive hex nut
       sc.addFrustum([xHot, yHotNutBot + 0.50, zHot], [xHot, yHotNutBot + 0.96, zHot], 0.29, 0.27, 10, MATS.ssDark, 'sink'); // crimp collar
-      sc.addSweptTube(sampleCubic([xHot, yHotNutBot + 0.96, zHot], [xHot, yHotNutBot + 2.2, zHot], [xHot - 0.3, yHotNutBot + 3.4, zHot + 0.3], [xHot - 0.6, yHotNutBot + 4.8, zHot + 0.6], 12), 0.22, 10, MATS.braid, 'sink');
+      sc.addSweptTube(sampleCubic([xHot, yHotNutBot + 0.96, zHot], [xHot, yHotNutBot + 2.0, zHot], [xHot - 0.3, yHotNutBot + 3.0, zHot + 0.25], [xHot - 0.6, yHotNutBot + 4.1, zHot + 0.5], 12), 0.22, 10, MATS.braid, 'sink');
       sc.addSnap([xHot, yHotNutBot + 0.25, zHot], 'KEEP INTACT: Kraus Hot Braid Captive Nut + Built-In Rubber Cone');
 
       // 3. INTACT WATERDROP CHROME FEED TEE -> DESCENDS BARE ONTO COLD SHUTOFF (RIGHT)
-      const yTeeNutBot = yStop + 0.72 + 1.75 * dropLift;
+      const yTeeNutBot = yStop + 0.72 + 1.65 * dropLift;
       if (exp > 0.08) {
         sc.addLine([xCold, yStop + 1.26, zCold], [xCold, yTeeNutBot - 0.10, zCold], '#0284c7', 1.6, [3, 3]);
         // Built-in black rubber washer inside bottom swivel nut of Waterdrop Feed Tee
-        sc.addFrustum([xCold, yTeeNutBot, zCold], [xCold, yTeeNutBot - 0.16, zCold], 0.30, 0.30, 12, MATS.rubberBlk, 'ro');
+        sc.addFrustum([xCold, yTeeNutBot, zCold], [xCold, yTeeNutBot - 0.18, zCold], 0.31, 0.31, 12, MATS.rubberBlk, 'ro');
       }
       sc.addFrustum([xCold, yTeeNutBot, zCold], [xCold, yTeeNutBot + 0.48, zCold], 0.45, 0.45, 6, MATS.chrome, 'ro'); // swivel female nut
       sc.addFrustum([xCold, yTeeNutBot + 0.48, zCold], [xCold, yTeeNutBot + 1.44, zCold], 0.36, 0.36, 10, MATS.chrome, 'ro'); // tee body
@@ -1205,34 +1206,34 @@
         sc.addFrustum([xCold, yt, zCold], [xCold, yt + 0.08, zCold], 0.31, 0.31, 10, MATS.chrome, 'ro');
         sc.addFrustum([xCold, yt + 0.08, zCold], [xCold, yt + 0.14, zCold], 0.26, 0.26, 10, MATS.ssDark, 'ro');
       }
-      // Side 3/8" quick-connect port + blue collet + Thick 3/8" White IN tube exiting left
+      // Side 3/8" quick-connect port + blue collet + Thick 3/8" White IN tube curving BACK behind HOT riser
       const yTeeSide = yTeeNutBot + 0.98;
-      sc.addFrustum([xCold, yTeeSide, zCold], [xCold - 0.95, yTeeSide, zCold], 0.30, 0.30, 10, MATS.chrome, 'ro');
-      sc.addFrustum([xCold - 0.95, yTeeSide, zCold], [xCold - 1.12, yTeeSide, zCold], 0.34, 0.34, 10, MATS.slipBlue, 'ro');
-      sc.addSweptTube([[xCold - 1.10, yTeeSide, zCold], [xCold - 2.35, yTeeSide, zCold + 0.25], [xCold - 4.4, yTeeSide - 0.15, zCold + 0.45]], 0.21, 8, MATS.peWhite, 'ro');
+      sc.addFrustum([xCold, yTeeSide, zCold], [xCold - 0.92, yTeeSide, zCold], 0.30, 0.30, 10, MATS.chrome, 'ro');
+      sc.addFrustum([xCold - 0.92, yTeeSide, zCold], [xCold - 1.09, yTeeSide, zCold], 0.34, 0.34, 10, MATS.slipBlue, 'ro');
+      sc.addSweptTube(sampleCubic([xCold - 1.08, yTeeSide, zCold], [xCold - 1.9, yTeeSide, zCold - 0.45], [xCold - 3.0, yTeeSide - 0.18, 0.42], [xCold - 4.4, yTeeSide - 0.28, 0.42], 12), 0.21, 8, MATS.peWhite, 'ro');
       sc.addSnap([xCold, yTeeNutBot + 0.24, zCold], 'KEEP INTACT: Waterdrop Feed Tee Swivel Nut + Built-In Black Washer');
 
       // 4. INTACT KRAUS COLD BRAIDED HOSE -> DESCENDS BARE ONTO TOP OF FEED TEE
-      const yColdNutBot = yTeeNutBot + 1.46 + 1.40 * dropLift;
+      const yColdNutBot = yTeeNutBot + 1.46 + 1.38 * dropLift;
       if (exp > 0.08) {
-        sc.addLine([xCold, yTeeNutBot + 1.86, zCold], [xCold, yColdNutBot - 0.10, zCold], '#0f766e', 1.6, [3, 3]);
-        sc.addFrustum([xCold, yColdNutBot, zCold], [xCold, yColdNutBot - 0.22, zCold], 0.25, 0.17, 12, MATS.rubberBlk, 'sink');
+        sc.addLine([xCold, yTeeNutBot + 1.86, zCold], [xCold, yColdNutBot - 0.12, zCold], '#0f766e', 1.6, [3, 3]);
+        sc.addFrustum([xCold, yColdNutBot, zCold], [xCold, yColdNutBot - 0.24, zCold], 0.26, 0.17, 12, MATS.rubberBlk, 'sink');
       }
       sc.addFrustum([xCold, yColdNutBot, zCold], [xCold, yColdNutBot + 0.50, zCold], 0.44, 0.44, 6, MATS.chrome, 'sink');
       sc.addFrustum([xCold, yColdNutBot + 0.50, zCold], [xCold, yColdNutBot + 0.96, zCold], 0.29, 0.27, 10, MATS.ssDark, 'sink');
-      sc.addSweptTube(sampleCubic([xCold, yColdNutBot + 0.96, zCold], [xCold, yColdNutBot + 2.0, zCold], [xCold - 0.2, yColdNutBot + 3.0, zCold + 0.2], [xCold - 0.5, yColdNutBot + 4.2, zCold + 0.5], 12), 0.22, 10, MATS.braid, 'sink');
+      sc.addSweptTube(sampleCubic([xCold, yColdNutBot + 0.96, zCold], [xCold, yColdNutBot + 1.9, zCold], [xCold - 0.2, yColdNutBot + 2.8, zCold + 0.2], [xCold - 0.5, yColdNutBot + 3.8, zCold + 0.45], 12), 0.22, 10, MATS.braid, 'sink');
       sc.addSnap([xCold, yColdNutBot + 0.25, zCold], 'KEEP INTACT: Kraus Cold Braid Captive Nut -> Top of Feed Tee');
 
-      // 5. Crisp, Zero-Overlap Technical Callouts
+      // 5. Crisp, Zero-Overlap Technical Callouts (100% Clear of Ferrules, Nuts & Washers!)
       if (exp > 0.12) {
-        sc.addLabel([xHot - 2.9, yStop + 2.15, zHot + 0.2], 'REMOVE FROM VALVE: Loose Nut + Brass Ferrule', '#b91c1c', 'valve');
-        sc.addLabel([xCold + 2.9, yStop + 2.15, zCold + 0.2], 'REMOVE FROM VALVE: Loose Nut + Brass Ferrule', '#b91c1c', 'valve');
-        sc.addLabel([(xHot + xCold) * 0.5, yStop + 0.95, zCold + 0.4], 'BARE 3/8" Male Threads (ZERO Tape/Goo)', '#b45309', 'valve');
+        sc.addLabel([xHot - 3.3, yStop + 1.30, zHot + 0.2], 'SET ASIDE: Valve Nut + Brass Ferrule', '#b91c1c', 'valve');
+        sc.addLabel([xCold + 3.3, yStop + 1.30, zCold + 0.2], 'SET ASIDE: Valve Nut + Brass Ferrule', '#b91c1c', 'valve');
+        sc.addLabel([(xHot + xCold) * 0.5, yStop + 0.72, zCold + 0.4], 'BARE 3/8" Male Threads (ZERO Tape/Goo)', '#b45309', 'valve');
       }
-      sc.addLabel([xHot - 1.35, yHotNutBot + 1.65, zHot + 0.3], 'KEEP INTACT: Kraus Hot Braid (Built-In Nut + Rubber Cone)', '#0f766e', 'sink');
-      sc.addLabel([xCold + 1.95, yTeeNutBot + 0.85, zCold + 0.3], 'KEEP INTACT: Waterdrop Feed Tee (Built-In Washer)', '#0284c7', 'ro');
-      sc.addLabel([xCold + 1.15, yColdNutBot + 1.45, zCold + 0.3], 'KEEP INTACT: Kraus Cold Braid -> Top of Tee', '#0f766e', 'sink');
-      sc.addLabel([(xHot + xCold) * 0.5, yStop - 0.85, zCold + 0.6], 'HOT Stop (Left)   |   COLD Stop (Right)   -   100% BARE & DRY', '#334155', 'valve');
+      sc.addLabel([xHot - 1.45, yHotNutBot + 1.45, zHot + 0.3], 'KEEP INTACT: Kraus Hot Braid (Nut + Rubber Cone)', '#0f766e', 'sink');
+      sc.addLabel([xCold + 2.95, yTeeNutBot + 1.05, zCold + 0.3], 'KEEP INTACT: Waterdrop Feed Tee (Built-In Washer)', '#0284c7', 'ro');
+      sc.addLabel([xCold + 1.25, yColdNutBot + 1.40, zCold + 0.3], 'KEEP INTACT: Kraus Cold Braid -> Top of Tee', '#0f766e', 'sink');
+      sc.addLabel([(xHot + xCold) * 0.5, yStop - 0.95, zCold + 0.6], 'HOT Stop (Left)   |   COLD Stop (Right)   -   100% BARE & DRY', '#334155', 'valve');
     }
 
     function buildStructuralSupports(sc, xL, xR, zBack, zFront, step) {
