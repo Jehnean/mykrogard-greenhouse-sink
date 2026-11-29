@@ -844,14 +844,14 @@
         sc.addFrustum([xStack, 3.55, zStack], [xStack, 4.06, zStack], 1.125, 1.125, 16, MATS.wasteCut, 'sharpie');
         if (activeCam === 'drawBot' || activeStep === 2) {
           const yd = 4.25;
-          // Staggered 2-tier dims so all 7 widths are 100% crisp with ZERO overlap!
-          sc.addDim([xL, yd, -1.0],   [x1AL, yd, -1.0], '4-1/2" L', '#10b981');
-          sc.addDim([x1AL, yd, -3.0], [x1AR, yd, -3.0], '1A: 3" (Red)', '#ef4444');
-          sc.addDim([x1AR, yd, -1.0], [x1BL, yd, -1.0], 'BRIDGE #1: 4-3/4"', '#10b981');
-          sc.addDim([x1BL, yd, -3.0], [x1BR, yd, -3.0], '1B: 5-1/4" (Cold+PRV)', '#ef4444');
-          sc.addDim([x1BR, yd, -1.0], [x1CL, yd, -1.0], 'BR #2: 2-1/4"', '#10b981');
-          sc.addDim([x1CL, yd, -3.0], [x1CR, yd, -3.0], '1C: 7-3/4" (3 Elec)', '#ef4444');
-          sc.addDim([x1CR, yd, -1.0], [xR, yd, -1.0],   '6-3/8" R', '#10b981');
+          // Clean 3-tier staggered dims so all 7 bottom-shelf widths have ZERO overlap!
+          sc.addDim([xL, yd, -0.9],   [x1AL, yd, -0.9], '4-1/2"', '#10b981');
+          sc.addDim([x1AR, yd, -0.9], [x1BL, yd, -0.9], '4-3/4"', '#10b981');
+          sc.addDim([x1BR, yd, -0.9], [x1CL, yd, -0.9], '2-1/4"', '#10b981');
+          sc.addDim([x1CR, yd, -0.9], [xR, yd, -0.9],   '6-3/8"', '#10b981');
+          sc.addDim([x1AL, yd, -2.9], [x1AR, yd, -2.9], '1A: 3" (Red)', '#ef4444');
+          sc.addDim([x1CL, yd, -2.9], [x1CR, yd, -2.9], '1C: 7-3/4" (3 Elec)', '#ef4444');
+          sc.addDim([x1BL, yd, -4.9], [x1BR, yd, -4.9], '1B: 5-1/4" (Cold+PRV)', '#ef4444');
           sc.addDim([x1AL, yd, zBack], [x1AL, yd, zCutBot], '4-1/4" DEEP', '#ef4444', [-2.6, 0, 1.2]);
           sc.addDim([xL, yd, zStack], [xStack, yd, zStack], '17" Dead Center', '#38bdf8', [0, 0, 2.0]);
           sc.addDim([xStack, yd, zBack], [xStack, yd, zStack], '9-1/4" Rear (9-1/2" Wall)', '#38bdf8', [4.2, 0, 0]);
