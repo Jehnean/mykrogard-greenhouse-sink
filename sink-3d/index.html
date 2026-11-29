@@ -855,13 +855,13 @@
         if (activeCam === 'drawBot' || activeStep === 2) {
           const yd = 4.25;
           // Deterministic beginning-to-end running tape marks from Far-Left (0") on 3 clean non-overlapping tiers!
-          sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (KEEP 9-1/2")', '#10b981');
-          sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981');
-          sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#ef4444');
-          sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4")', '#ef4444');
+          sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (KEEP 9-1/2")', '#10b981', [-1.2, 0, 0]);
+          sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981', [1.2, 0, 0]);
+          sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#ef4444', [-2.2, 0, 0]);
+          sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4")', '#ef4444', [2.2, 0, 0]);
           sc.addDim([xU0, yd, -4.9],   [xU1, yd, -4.9],   'ABS U-SLOT: 15-7/8 -> 18-1/8" (2-1/4" W)', '#38bdf8');
           sc.addDim([xCutL, yd, zBack], [xCutL, yd, zCutBot], '4-1/4" DEEP', '#ef4444', [-3.0, 0, 0.2]);
-          sc.addDim([xU1, yd, zBack],   [xU1, yd, zUFront],   '10-3/8" TOTAL D (+6-1/8")', '#38bdf8', [5.2, 0, 1.4]);
+          sc.addDim([xU1, yd, zBack],   [xU1, yd, zUFront],   '10-3/8" TOTAL D (+6-1/8")', '#38bdf8', [6.2, 0, 1.0]);
           // Show exact footprints of the 2 under-shelf 3-1/8" FOAMGLAS support blocks in dashed green!
           [[-24.875, -19.875], [-15.875, -10.875]].forEach(([bx0, bx1]) => {
             sc.addLine([bx0, yd, 5.0], [bx1, yd, 5.0], '#10b981', 1.8, [4, 3]);
@@ -869,8 +869,8 @@
             sc.addLine([bx1, yd, 11.0], [bx0, yd, 11.0], '#10b981', 1.8, [4, 3]);
             sc.addLine([bx0, yd, 11.0], [bx0, yd, 5.0], '#10b981', 1.8, [4, 3]);
           });
-          sc.addLabel([-22.4, yd, 8.0], 'FOAMGLAS 10..15" L', '#059669', 'sharpie');
-          sc.addLabel([-13.4, yd, 8.0], 'FOAMGLAS 19..24" L', '#059669', 'sharpie');
+          sc.addLabel([-24.2, yd, 9.2], '10..15" L FOAMGLAS', '#059669', 'sharpie');
+          sc.addLabel([-11.6, yd, 9.2], '19..24" L FOAMGLAS', '#059669', 'sharpie');
         }
       }
 
@@ -906,13 +906,13 @@
           sc.addBox(xU0, xU1, y0+0.15, y1+0.04, zMidCut-0.10, zUFront-0.08, MATS.wasteCut, 'sharpie');
           if (activeCam === 'drawMid' || activeStep === 3) {
             const yd = 16.78;
-            sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (Waterdrop Deck)', '#10b981');
-            sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981');
-            sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#f59e0b');
-            sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4" Opti)', '#f59e0b');
+            sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (Waterdrop Deck)', '#10b981', [-1.2, 0, 0]);
+            sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981', [1.2, 0, 0]);
+            sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#f59e0b', [-2.2, 0, 0]);
+            sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4" Opti)', '#f59e0b', [2.2, 0, 0]);
             sc.addDim([xU0, yd, -4.9],   [xU1, yd, -4.9],   'ABS U-SLOT: 15-7/8 -> 18-1/8" (2-1/4" W)', '#38bdf8');
             sc.addDim([xCutL, yd, zMidRear], [xCutL, yd, zMidCut], '3-1/2" DEEP', '#ef4444', [-3.0, 0, 0.2]);
-            sc.addDim([xU1, yd, zMidRear],   [xU1, yd, zUFront],   '9-3/8" TOTAL D (+5-7/8")', '#38bdf8', [5.2, 0, 1.4]);
+            sc.addDim([xU1, yd, zMidRear],   [xU1, yd, zUFront],   '9-3/8" TOTAL D (+5-7/8")', '#38bdf8', [6.0, 0, 1.0]);
           }
         }
       }
