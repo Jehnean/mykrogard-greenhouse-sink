@@ -426,6 +426,10 @@
       overflow: hidden;
     }
     .phase-group.has-active { border-color: var(--border); }
+    .phase-group.is-leaf.has-active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
     .phase-head {
       width: 100%;
       height: auto;
@@ -438,19 +442,23 @@
       justify-content: space-between;
       gap: 8px;
       text-align: left;
+      white-space: normal;
       color: var(--fg);
     }
     .phase-head:hover { background: var(--surface-alt); }
+    .phase-group.is-leaf.has-active .phase-head:hover { background: transparent; }
     .phase-head-l {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
     }
     .phase-num {
-      width: 20px;
+      min-width: 28px;
       height: 20px;
-      border-radius: 999px;
+      padding: 0 5px;
+      border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--muted);
@@ -469,18 +477,40 @@
     .phase-title {
       font-size: 12px;
       font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
     }
-    .phase-chev { font-size: 10px; color: var(--muted); flex-shrink: 0; }
+    .phase-expander {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--fg);
+      font-size: 10.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .phase-group.has-active .phase-expander {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .phase-chev {
+      display: inline-block;
+      transition: transform 0.14s ease;
+      font-size: 10px;
+      line-height: 1;
+    }
+    .phase-expander.open .phase-chev { transform: rotate(90deg); }
 
     .sub-list {
       display: flex;
       flex-direction: column;
       border-top: 1px solid var(--border-soft);
       background: var(--surface-alt);
-      padding: 3px;
+      padding: 4px;
       gap: 2px;
     }
     .sub-btn {
@@ -492,10 +522,12 @@
       background: transparent;
       color: var(--muted);
       justify-content: flex-start;
+      align-items: flex-start;
       text-align: left;
+      white-space: normal;
       font-size: 11.5px;
       font-weight: 500;
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .sub-btn:hover { background: var(--surface-hover); color: var(--fg); border-color: transparent; }
     .sub-btn.active {
@@ -508,7 +540,7 @@
       font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
-      min-width: 20px;
+      min-width: 26px;
       flex-shrink: 0;
     }
     .sub-btn.active .sub-code { color: var(--primary); }
@@ -929,21 +961,22 @@
     }
 
     // =========================================================================
-    // LINEAR 8-PHASE / 16-SUBTASK INSTALL GUIDE (1a -> 8d)
+    // LINEAR 8-PHASE / 16-STEP DECIMAL INSTALL GUIDE (1.1 -> 8.4)
+    // Single-item phases (2.0, 3.0, 5.0) render as direct leaf rows (no expander!)
     // =========================================================================
     const PHASES = [
       {
-        num: 1, title: 'Subgrade, FOAMGLAS & Buried ABS',
+        num: 1, code: '1.0', title: 'Subgrade, FOAMGLAS & Buried ABS',
         subs: [
           {
-            code: '1a', phase: 1, title: 'Place FOAMGLAS Pads & 2 U-Slot Blocks',
+            code: '1.1', phase: 1, title: 'Place FOAMGLAS Pads & 2 U-Slot Blocks',
             focus: 'supports', sim: 'slide',
             action: 'Rest rear legs on existing rear FOAMGLAS bed. Add FOAMGLAS pads under both front legs (esp. front-left SE) plus two 3-1/8" tall FOAMGLAS blocks flanking the ABS U-slot (10..15" L and 19..24" L, Z=4.5..11").',
             seal: 'Zero wood, zero fasteners. Dry-set FOAMGLAS blocks directly on level grade.',
             why: 'Eliminates bottom-shelf cantilever flex (>1,000 lb bearing) while staying 100% decoupled so the entire cabinet slides straight forward.'
           },
           {
-            code: '1b', phase: 1, title: 'Glue Buried 90-deg ABS & Outside Sand NDS Box',
+            code: '1.2', phase: 1, title: 'Glue Buried 90-deg ABS & Outside Sand NDS Box',
             focus: 'cleanoutBox', sim: null,
             action: 'Glue buried 90-deg long-sweep ABS stub at 17" dead center, 9-1/2" from West wall (+2" AFF, tape mouth shut). Glue NIBCO C5814HD112 cleanout horizontally 4-5/8" left of cabinet leg with plug straight UP inside Sand NDS 107BC 6" box (snip 2 shallow U-notches in skirt).',
             seal: 'Black ABS cement ONLY on hubs (zero primer). 4-5 wraps Hercules Megatape on cleanout plug.',
@@ -952,10 +985,10 @@
         ]
       },
       {
-        num: 2, title: 'Cut Bottom Shelf (4" AFF)',
+        num: 2, code: '2.0', title: 'Cut Bottom Shelf (4" AFF, 3-3/4" D)',
         subs: [
           {
-            code: '2a', phase: 2, title: 'Mark & Cut Bottom T-Cut Route (3-3/4" D)',
+            code: '2.0', phase: 2, title: 'Cut Bottom Shelf T-Cut Route (3-3/4" D)',
             focus: 'drawBot', sim: 'slide',
             action: 'Start from right edge: measure 6-3/8" R (7-3/8" from North wall) -> cut 3-3/4" forward -> 9-3/8" left -> 6-5/8" forward (10-3/8" total D) -> 2-1/4" left (15-7/8"..18-1/8" L) -> 6-5/8" back -> 8-3/8" left -> 3-3/4" back. Leaves 7-1/2" intact left wing.',
             seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (~3-9/16" clear inside trim).',
@@ -964,10 +997,10 @@
         ]
       },
       {
-        num: 3, title: 'Cut Middle Shelf (16.5" AFF)',
+        num: 3, code: '3.0', title: 'Cut Middle Shelf (16.5" AFF, 3-1/2" D)',
         subs: [
           {
-            code: '3a', phase: 3, title: 'Mark & Cut Middle T-Cut Route (3-1/2" D)',
+            code: '3.0', phase: 3, title: 'Cut Middle Shelf T-Cut Route (3-1/2" D)',
             focus: 'drawMid', sim: 'slide',
             action: 'Measure from middle shelf rear (1" built-in inset): 3-1/2" R (4-1/2" wall) -> 3-1/2" forward -> 12-1/4" left -> 5-7/8" forward (9-3/8" total D) -> 2-1/4" left -> 5-7/8" back -> 6-3/8" left -> 3-1/2" back. Leaves 9-1/2" left Waterdrop deck.',
             seal: 'Line every cut steel edge with amber YANRUIPRO EPDM trim before sliding shelf onto side rails.',
@@ -976,17 +1009,17 @@
         ]
       },
       {
-        num: 4, title: 'Mount Faucet, Weight & Strainer',
+        num: 4, code: '4.0', title: 'Mount Faucet, Weight & Strainer',
         subs: [
           {
-            code: '4a', phase: 4, title: 'Mount Kraus KFF-1610MB, Weight & Part J',
+            code: '4.1', phase: 4, title: 'Mount Kraus KFF-1610MB, Weight & Part J',
             focus: 'faucet', sim: null,
             action: 'Drop Kraus faucet into countertop with dry rubber base gasket + underside locknut. Clip Part H + QuickWeight Part G onto vertical pull-down loop in rear chase (Z=3.85"). Push Kraus Part J (3/8"->1/4" QC adapter) onto 3rd drinking-water line.',
             seal: 'Dry rubber deck gasket only (zero silicone). Keep Part J push-to-connect port bare and dry.',
             why: 'Mounting faucet and Part J before under-sink drain piping avoids working blind behind the bowl.'
           },
           {
-            code: '4b', phase: 4, title: 'Seat KONE Basket Strainer Under Sink Bowl',
+            code: '4.2', phase: 4, title: 'Seat KONE Basket Strainer Under Sink Bowl',
             focus: 'gasketAnim', sim: 'gasket', defaultAnim: 0.0,
             action: 'Install KONE black basket strainer into left-offset FYNDIG bowl (bottom threads land at 27-5/8" AFF). Tighten large underside locknut snugly with included rubber gasket.',
             seal: 'Included KONE rubber gasket under bowl (zero plumber putty needed on stainless).',
@@ -995,10 +1028,10 @@
         ]
       },
       {
-        num: 5, title: 'ABS Stack, 4-3/4" Vent & 29" AAV',
+        num: 5, code: '5.0', title: 'ABS Stack, 4-3/4" Vent & 29" AAV',
         subs: [
           {
-            code: '5a', phase: 5, title: 'Glue Single ~19-1/4" Drop, San Tee & 29" AAV',
+            code: '5.0', phase: 5, title: 'Glue Single ~19-1/4" Drop, San Tee & 29" AAV',
             focus: 'drainCuts', sim: null,
             action: 'Cut #5: glue one straight ~19-1/4" ABS drop from buried 90-deg up to Charlotte San Tee (20-3/8" AFF, sweep DOWN, side hub angled ~52 deg forward-left). Cut #4: glue 4-3/4" vent stub + NIBCO female adapter -> thread RAGNAR20 AAV (top at 29" AFF).',
             seal: 'Black ABS cement on glued hubs (zero primer). 2-3 wraps Hercules Megatape on AAV threads (NEVER glue AAV!).',
@@ -1007,24 +1040,24 @@
         ]
       },
       {
-        num: 6, title: 'AirGap ET112 & Dearborn P-Trap',
+        num: 6, code: '6.0', title: 'AirGap ET112 & Dearborn P-Trap',
         subs: [
           {
-            code: '6a', phase: 6, title: 'Stack KONE, Flat Washer, Piece A (1-7/8") & AirGap',
+            code: '6.1', phase: 6, title: 'Stack KONE, Flat Washer, Piece A (1-7/8") & AirGap',
             focus: 'gasketAnim', sim: 'gasket', defaultAnim: 0.0,
             action: 'Slide KONE dark nut UP under Piece A flange, drop YELLOW flat washer ON TOP of flange, tighten to KONE. Slide AirGap top white nut + Blue Washer #1 (FLAT UP / TAPER DOWN) onto Piece A bottom and seat into AirGap ET112 top (4" H x 3-1/2" W).',
             seal: '100% DRY slip-joints (zero tape, zero goo). Hand-tight plus 1/4 turn.',
             why: 'Trimming Oatey Piece A to 1-7/8" lifts the J-bend +1-1/4" clear above the 16.5" middle shelf (uncut 6" crashes 2-7/8" through!).'
           },
           {
-            code: '6b', phase: 6, title: 'Pre-Load 4 Rings on Piece B (2-1/2") -> P-Trap Top',
+            code: '6.2', phase: 6, title: 'Pre-Load 4 Rings on Piece B (2-1/2") -> P-Trap Top',
             focus: 'ptrapJoin', sim: 'gasket', defaultAnim: 0.0,
             action: 'Pre-load 4 rings onto 2-1/2" Piece B from top to bottom: (1) Blue Washer #2 taper UP, (2) AirGap bottom white nut threads UP, (3) P-trap white nut threads DOWN, (4) thin 1-1/2" Blue Washer #3 flat UP / taper DOWN into Dearborn J-bend.',
             seal: '100% DRY slip-joints. Discard any thick stepped 1-1/4" reducing washer.',
             why: 'Every beveled blue washer keeps its flat shoulder against the screw nut and wedges its tapered cone INTO the fitting socket.'
           },
           {
-            code: '6c', phase: 6, title: 'Seat Molded Lip, Sloped Arm & Washer #4 -> San Tee',
+            code: '6.3', phase: 6, title: 'Seat Molded Lip, Sloped Arm & Washer #4 -> San Tee',
             focus: 'drainCuts', sim: 'gasket', defaultAnim: 1.0,
             action: 'Glue black spigot trap adapter straight into San Tee side hub. Swivel J-bend forward-right (~72 deg). Trim 8" white arm to 3" exposed straight (~5-5/8" total, trim ~2-3/8" off). Seat molded lip into black union nut (NO washer) and Blue Washer #4 (FLAT LEFT / TAPER RIGHT) into spigot adapter.',
             seal: 'Black union nut = molded plastic lip ONLY (zero washer). Spigot adapter = 1 thin 1-1/2" blue washer DRY.',
@@ -1033,17 +1066,17 @@
         ]
       },
       {
-        num: 7, title: 'Shutoff Valves, Feed Tee & Braids',
+        num: 7, code: '7.0', title: 'Shutoff Valves, Feed Tee & Braids',
         subs: [
           {
-            code: '7a', phase: 7, title: 'Remove Loose Nut & Brass Ferrule From Shutoffs',
+            code: '7.1', phase: 7, title: 'Remove Loose Nut & Brass Ferrule From Shutoffs',
             focus: 'valveFerrule', sim: 'valve', defaultAnim: 0.0,
             action: 'Unscrew and SET ASIDE the loose hex compression nut + tiny loose brass ferrule ring from the TOP of BOTH 3/8" BrassCraft shutoff valves (ghost-red parts lifting off). DO NOT touch or remove anything from your Kraus braided hoses!',
             seal: 'Leave exposed 3/8" male brass shutoff threads 100% BARE & DRY (zero tape, zero pipe dope).',
             why: 'The loose nut + brass ferrule only exist for rigid copper riser tubes. Kraus braids and Waterdrop Feed Tee have built-in rubber seals that thread directly onto those bare valve threads.'
           },
           {
-            code: '7b', phase: 7, title: 'Thread Hot Braid & Cold Feed Tee Bare + Loop Braids',
+            code: '7.2', phase: 7, title: 'Thread Hot Braid & Cold Feed Tee Bare + Loop Braids',
             focus: 'valveFerrule', sim: 'valve', defaultAnim: 1.0,
             action: 'Thread intact Kraus Hot braid directly onto exposed HOT (left) valve. Thread intact Waterdrop chrome 3/8" Feed Tee (built-in black rubber washer inside!) directly onto COLD (right) valve, then thread intact Kraus Cold braid onto top of Feed Tee. Form one 4" loop in each 26" braid.',
             seal: '100% BARE & DRY on all 3 joints (hand-tight + 1/2 to 3/4 wrench turn). Zero tape, zero goo.',
@@ -1052,31 +1085,31 @@
         ]
       },
       {
-        num: 8, title: 'Waterdrop G2P600 RO Tubing & Flush',
+        num: 8, code: '8.0', title: 'Waterdrop G2P600 RO Tubing & Flush',
         subs: [
           {
-            code: '8a', phase: 8, title: 'Hose 1: Thick 3/8" White (Feed Tee -> RO IN)',
+            code: '8.1', phase: 8, title: 'Hose 1: Thick 3/8" White (Feed Tee -> RO IN)',
             focus: 'roIn', sim: null,
-            action: 'Cut thick 3/8" white PE tubing square. Push 3/4" straight into the Cold Feed Tee side quick-connect port and 3/4" straight into Waterdrop rear IN port until hard stop. Tug-test both ends and snap on blue lock clips.',
-            seal: '100% BARE & DRY push-to-connect O-ring (zero tape/grease; must have square burr-free cut).',
+            action: 'Cut thick 3/8" white PE tubing square. Mark 3/4" back, push straight into Cold Feed Tee side quick-connect port and Waterdrop rear IN port PAST the first soft O-ring resistance to the hard stop. Firmly tug-test both ends and snap on blue lock clips.',
+            seal: '100% BARE & DRY push-to-connect O-ring (zero tape/grease; square burr-free cut).',
             why: 'Supplies cold unfiltered feed water into the Waterdrop G2P600 booster pump.'
           },
           {
-            code: '8b', phase: 8, title: 'Hose 2: Thin 1/4" White (RO F -> Kraus Part J)',
+            code: '8.2', phase: 8, title: 'Hose 2: Thin 1/4" White (RO F -> Kraus Part J)',
             focus: 'roF', sim: null,
-            action: 'Cut thin 1/4" white PE tubing square. Push 5/8" into Waterdrop rear F (Filtered) port (+blue lock clip), route cleanly up rear chase behind bowl, and push 5/8" straight into Kraus Part J (3/8"-to-1/4" QC adapter on 3rd faucet line).',
+            action: 'Cut thin 1/4" white PE tubing square. Mark 5/8" back, push past the O-ring into Waterdrop rear F (Filtered) port (+blue lock clip), route cleanly up rear chase behind bowl, and push 5/8" straight into Kraus Part J (3/8"->1/4" QC adapter on 3rd faucet line). Tug-test both ends.',
             seal: '100% BARE & DRY push-to-connect on both ends. Tug-test firmly after inserting.',
             why: 'Delivers dedicated RO drinking water to the Kraus 2-in-1 faucet without touching brass supply valves.'
           },
           {
-            code: '8c', phase: 8, title: 'Hose 3: Thin 1/4" Red (RO W -> AirGap ET112)',
+            code: '8.3', phase: 8, title: 'Hose 3: Thin 1/4" Red (RO W -> AirGap ET112)',
             focus: 'roW', sim: null,
-            action: 'Cut thin 1/4" RED PE tubing square. Push 5/8" into Waterdrop rear W (Waste) port (+blue lock clip), route cleanly with zero kinks or low sags, and push 5/8" straight into the AirGap ET112-001 left 1/4" quick-connect port.',
-            seal: '100% BARE & DRY push-to-connect. Confirm tubing stays clear of Kraus pull-down weight.',
-            why: 'AirGap ET112 provides a WA UPC physical air break so sink wastewater can never back-siphon into the RO membrane.'
+            action: 'Cut thin 1/4" RED PE tubing square and mark 5/8" from the cut end. Push straight into AirGap ET112 left collet port FIRMLY PAST the first soft O-ring bump until it hits the hard internal stop (~1/2" to 5/8" deep). Tug firmly back so internal teeth bite and lock the collar, then snap a 1/4" C-clip behind the collar rim (same lock on Waterdrop W port).',
+            seal: '100% BARE & DRY two-stage push-in collet (zero glue/tape). To release later: remove clip, hold collar IN, pull tube out.',
+            why: 'Stopping at the first O-ring resistance leaves the tube loose; pushing past to the hard stop locks the stainless collet teeth airtight.'
           },
           {
-            code: '8d', phase: 8, title: 'Dry Leak Check, GFCI Power & 30-Min Flush',
+            code: '8.4', phase: 8, title: 'Dry Leak Check, GFCI Power & 30-Min Flush',
             focus: 'roTubes', sim: null,
             action: 'Check Waterdrop height under bowl (13.98" vs 13.875" left edge; slide right bay if kissing). Open Cold & Hot stops slowly, check every dry joint with paper towel, plug Waterdrop into high-left 120V GFCI LAST, and flush filtered water 30 minutes.',
             seal: 'All dry joints verified with zero moisture before energizing 120V GFCI.',
@@ -1088,6 +1121,10 @@
     const SUBTASKS = [];
     PHASES.forEach(ph => ph.subs.forEach(s => SUBTASKS.push(s)));
     const SUBTASK_MAP = Object.fromEntries(SUBTASKS.map((s, idx) => [s.code, { ...s, idx }]));
+    const STEP_ALIASES = {
+      '1a':'1.1','1b':'1.2','2a':'2.0','3a':'3.0','4a':'4.1','4b':'4.2','5a':'5.0',
+      '6a':'6.1','6b':'6.2','6c':'6.3','7a':'7.1','7b':'7.2','8a':'8.1','8b':'8.2','8c':'8.3','8d':'8.4'
+    };
 
     // =========================================================================
     // REUSED VERIFIED PART CONSTRUCTORS
@@ -1872,11 +1909,11 @@
       supports:     { target: [-18.5,  6.2, 8.5],  yaw: -0.44, pitch: -0.14, zoom: 1.55, panX:  0, panY: -8, manualZoom: 1.48 }
     };
 
-    let activeSubIdx = SUBTASK_MAP['7a'] ? SUBTASK_MAP['7a'].idx : 0;
+    let activeSubIdx = SUBTASK_MAP['8.3'] ? SUBTASK_MAP['8.3'].idx : 0;
     let activeStep = SUBTASKS[activeSubIdx].phase;
     let cameraMode = 'auto'; // 'auto' | 'iso' | 'front' | 'left' | 'top' | 'under' (persisted in localStorage)
     let focusMode = 'auto';  // 'auto' | 'whole' | any FOCUS_PRESETS key
-    let activeCam = 'valveFerrule'; // resolved effective focus key consumed by 3D scene builders
+    let activeCam = SUBTASKS[activeSubIdx].focus; // resolved effective focus key consumed by 3D scene builders
     let expandedPhase = SUBTASKS[activeSubIdx].phase;
 
     try {
@@ -2064,7 +2101,7 @@
           sc.addLabel([xFaucet - 0.5, 32.6, zFaucet + 0.8], '2. Kraus Part J (3/8"->1/4" QC, Push 5/8" Bare)', '#0284c7', 'ro');
         } else if (activeCam === 'roW') {
           sc.addLabel([-33.2, 22.0, 3.4], '1. Waterdrop W Port: Thin 1/4" RED (+Blue Clip)', '#b91c1c', 'ro');
-          sc.addLabel([pWasteEnd[0] + 0.6, pWasteEnd[1] + 1.1, pWasteEnd[2] + 0.4], '2. AirGap ET112 Left Port (Push 5/8" Bare)', '#dc2626', 'ro');
+          sc.addLabel([pWasteEnd[0] + 0.6, pWasteEnd[1] + 1.1, pWasteEnd[2] + 0.4], '2. AirGap ET112 Collet: Push 5/8" Past O-Ring -> Tug -> C-Clip', '#dc2626', 'ro');
         } else if (activeCam === 'roTubes') {
           sc.addLabel([-34.8, 21.6, 3.8], 'IN: Thick 3/8" White', '#334155', 'ro');
           sc.addLabel([-24.2, 32.6, 3.2], 'F: Thin 1/4" White -> Kraus Part J', '#0369a1', 'ro');
@@ -2516,24 +2553,27 @@
       list.innerHTML = '';
 
       PHASES.forEach(ph => {
+        const isLeaf = (ph.subs.length === 1);
         const isCurrentPhase = (ph.num === cur.phase);
-        const isOpen = (ph.num === expandedPhase);
+        const isOpen = (!isLeaf && ph.num === expandedPhase);
         const wrap = document.createElement('div');
-        wrap.className = `phase-group ${isCurrentPhase ? 'has-active' : ''}`;
+        wrap.className = `phase-group ${isLeaf ? 'is-leaf' : ''} ${isCurrentPhase ? 'has-active' : ''}`;
 
         const head = document.createElement('button');
         head.type = 'button';
         head.className = 'phase-head';
-        head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (!isLeaf) head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         head.innerHTML = `
           <span class="phase-head-l">
-            <span class="phase-num">${ph.num}</span>
+            <span class="phase-num mono">${ph.code}</span>
             <span class="phase-title">${ph.title}</span>
           </span>
-          <span class="phase-chev">${isOpen ? '&#9662;' : '&#9656;'}</span>
+          ${isLeaf ? '' : `<span class="phase-expander ${isOpen ? 'open' : ''}"><span>${ph.subs.length}</span><span class="phase-chev">&#9656;</span></span>`}
         `;
         head.addEventListener('click', () => {
-          if (!isCurrentPhase) {
+          if (isLeaf) {
+            setSubtask(SUBTASK_MAP[ph.subs[0].code].idx, true);
+          } else if (!isCurrentPhase) {
             setSubtask(SUBTASK_MAP[ph.subs[0].code].idx, true);
           } else {
             expandedPhase = isOpen ? null : ph.num;
@@ -2848,9 +2888,10 @@
     window.addEventListener('resize', syncViewportSize);
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncViewportSize).observe(document.documentElement);
 
-    // Support direct ?step=<code> deep links from the Portal Hub (default: 7a macro shutoff ferrule visual!)
+    // Support direct ?step=<code> deep links from the Portal Hub (supports 8.3 and legacy 8c!)
     try {
-      const qStep = new URLSearchParams(window.location.search).get('step');
+      const rawStep = new URLSearchParams(window.location.search).get('step');
+      const qStep = rawStep ? (STEP_ALIASES[rawStep] || rawStep) : null;
       if (qStep && SUBTASK_MAP[qStep]) activeSubIdx = SUBTASK_MAP[qStep].idx;
     } catch (_) {}
 
