@@ -661,12 +661,12 @@
         text: 'Putting two 3-1/8" tall FOAMGLAS blocks directly under the bottom shelf flanking the decoupled ABS U-slot eliminates all sheet-metal cantilever flex (>1,000 lb bearing) while letting the entire unit slide straight forward anytime.'
       },
       {
-        num: 2, id: 'botCut', tag: 'MIRRORED T-CUT', tagStyle: 'background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose);',
-        title: 'Bottom Shelf: Mirrored Decoupled T-Cut (4-1/4" D)',
+        num: 2, id: 'botCut', tag: '3-3/4" DEEP T-CUT', tagStyle: 'background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose);',
+        title: 'Bottom Shelf: Stronger T-Cut (7-1/2" to 27-1/2", 3-3/4" D)',
         cam: 'drawBot',
-        seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (zero tape/glue).',
-        cut: 'Running tape from Far-Left (0"): 0..9-1/2" KEEP (9-1/2") | 9-1/2..15-7/8" CUT (6-3/8" x 4-1/4" D) | 15-7/8..18-1/8" ABS U-SLOT (2-1/4" x 10-3/8" TOTAL D) | 18-1/8..30-3/8" CUT (12-1/4" x 4-1/4" D) | 30-3/8..33-7/8" KEEP (3-1/2").',
-        text: 'Shift the 1/2" red hot PEX drop ~4-1/2" right to 23-24" from North wall (11-12" from Left) so BOTH shelves share the EXACT SAME 4 tape marks! Rests on two 3-1/8" FOAMGLAS blocks flanking the U-slot.'
+        seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (3-3/4" steel cut = ~3-9/16" clear inside trim!).',
+        cut: 'Running tape from Far-Left (0"): 0..7-1/2" KEEP (7-1/2" L!) | 7-1/2..15-7/8" CUT (8-3/8" x 3-3/4" D) | 15-7/8..18-1/8" ABS U-SLOT (2-1/4" x 10-3/8" TOTAL D) | 18-1/8..27-1/2" CUT (9-3/8" x 3-3/4" D) | 27-1/2..33-7/8" KEEP (6-3/8" R!).',
+        text: 'Keeping 7-1/2" on the left (Red PEX moved to 26" from North wall = 8-7/8" L) and 6-3/8" on the right (electrical stops at 26-7/8" L) preserves 13-7/8" of intact rear corner lips while staying 100% slide-out decoupled!'
       },
       {
         num: 3, id: 'midCut', tag: 'EXACT MIRROR', tagStyle: 'background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);',
@@ -782,10 +782,10 @@
       // 2. Added FOAMGLAS leg pads under the TWO front legs (especially front-left SE leg!)
       sc.addBox(xL-0.6, xL+pad, -0.35, 0.0, zFront-pad-0.4, zFront+0.6, MATS.centerBlk, 'support');
       sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zFront-pad-0.4, zFront+0.6, MATS.centerBlk, 'support');
-      // 3. TWO 3-1/8" tall FOAMGLAS under-shelf blocks flanking the decoupled ABS U-slot (10..15" L & 19..24" L, Z=5..11")!
+      // 3. TWO 3-1/8" tall FOAMGLAS under-shelf blocks flanking the decoupled ABS U-slot (10..15" L & 19..24" L, Z=4.5..11")!
       // Eliminates 100% of sheet-metal flap cantilever flex while staying 100% decoupled for straight-forward cabinet slide-out!
-      sc.addBox(-24.875, -19.875, 0.0, 3.125, 5.0, 11.0, MATS.centerBlk, 'support');
-      sc.addBox(-15.875, -10.875, 0.0, 3.125, 5.0, 11.0, MATS.centerBlk, 'support');
+      sc.addBox(-24.875, -19.875, 0.0, 3.125, 4.5, 11.0, MATS.centerBlk, 'support');
+      sc.addBox(-15.875, -10.875, 0.0, 3.125, 4.5, 11.0, MATS.centerBlk, 'support');
       sc.addSnap([-22.375, 3.125, 8.0], 'Left 3-1/8" FOAMGLAS U-Slot Support Block (10..15" L)');
       sc.addSnap([-13.375, 3.125, 8.0], 'Right 3-1/8" FOAMGLAS U-Slot Support Block (19..24" L)');
       sc.addSnap([xL+1.0, 0.0, zFront-1.0], 'Front-Left (SE) Added FOAMGLAS Leg Pad');
@@ -818,56 +818,58 @@
       sc.addBox(xR-legT, xR, 0.0, legH, zFront-legW, zFront, MATS.cabFrame, 'cabinet');
       if (step >= 3) sc.addBox(xL+legW, xR-legW, 34.4, 35.2, zBack, zBack+0.8, MATS.cabFrame, 'cabinet');
 
-      // IDENTICAL MIRRORED X-CUT LINES ON BOTH BOTTOM & MIDDLE SHELVES (100% Decoupled Straight-Forward Pull-Out!):
-      //   0" -> 9-1/2" (Left Wing) | 9-1/2" -> 15-7/8" (6-3/8") | 15-7/8" -> 18-1/8" (2-1/4" ABS U-Slot)
-      //   18-1/8" -> 30-3/8" (12-1/4", clears full Opti 18+ & valves!) | 30-3/8" -> 33-7/8" (3-1/2" Right Wing)
-      const xCutL = -25.375;              // 9-1/2" from Far-Left Edge
-      const xCutR = -4.500;               // 30-3/8" from Far-Left Edge (3-1/2" Right Wing, full Opti 18+ clearance!)
+      // BOTTOM SHELF T-CUT (Maximizes Intact Metal! Keeps 7-1/2" Left Wing & 6-3/8" Right Wing @ 3-3/4" DEEP):
+      //   0" -> 7-1/2" KEEP (7-1/2" L) | 7-1/2" -> 15-7/8" CUT (8-3/8", Red @ 26" wall + Blue 3/4")
+      //   15-7/8" -> 18-1/8" ABS U-SLOT (2-1/4" W x 10-3/8" TOTAL D) | 18-1/8" -> 27-1/2" CUT (9-3/8", 3 Elec) | 27-1/2" -> 33-7/8" KEEP (6-3/8" R)
+      const xBotL = -27.375;              // 7-1/2" from Far-Left Edge (clears Red PEX @ 26" from North wall = 8-7/8" L by +1"!)
+      const xBotR = -7.375;               // 27-1/2" from Far-Left Edge (keeps full 6-3/8" Right Wing past 3 Electrical Conduits!)
+      const xCutL = -25.375;              // Middle Shelf: 9-1/2" Left Wing (Full Waterdrop Deck)
+      const xCutR = -4.500;               // Middle Shelf: 30-3/8" Right Cut (Full Opti 18+ + Valve Handle Clearance!)
       const xU0 = xStack - 1.125;         // 15-7/8" from Far-Left Edge (-19.0625")
       const xU1 = xStack + 1.125;         // 18-1/8" from Far-Left Edge (-16.8125")
       const zUFront = zStack + 1.125 + zOff; // 10-3/8" total depth from Bottom Rear / 9-3/8" from Middle Rear!
-      const zCutBot = zBack + 4.25;       // 4-1/4" deep main rear notch on Bottom Shelf (clears below-grade foam!)
+      const zCutBot = zBack + 3.75;       // 3-3/4" deep main rear notch on Bottom Shelf (~3-9/16" clear inside EPDM trim!)
       const lipMat = showSup ? MATS.lipGood : MATS.cabFrame;
 
       // Bottom Shelf (Y = 3.125" .. 4.0" AFF, FLUSH TO REAR OF L-LEGS @ Z=0.3")
       sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, zUFront, zFront-0.14, MATS.cabShelf, 'cabinet'); // 13-5/8" unbroken front pan!
       sc.addBox(xL+0.14, xU0, 3.4, 4.0, zCutBot, zUFront, MATS.cabShelf, 'cabinet');         // Left U-slot flank (on Left FOAMGLAS block!)
       sc.addBox(xU1, xR-0.14, 3.4, 4.0, zCutBot, zUFront, MATS.cabShelf, 'cabinet');         // Right U-slot flank (on Right FOAMGLAS block!)
-      sc.addBox(xL+0.14, xCutL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');         // 9-1/2" Left Wing
-      sc.addBox(xCutR, xR-0.14, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');         // 3-1/2" Right Wing
+      sc.addBox(xL+0.14, xBotL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');         // 7-1/2" Left Wing
+      sc.addBox(xBotR, xR-0.14, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');         // 6-3/8" Right Wing
 
-      sc.addBox(xL+0.14, xCutL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
-      sc.addBox(xCutR, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(xL+0.14, xBotL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(xBotR, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
       sc.addBox(xL+0.14, xR-0.14, 3.125, 4.0, zFront-0.28, zFront-0.14, MATS.cabFrame, 'cabinet');
 
       // Amber EPDM trim along all cut edges of the Bottom Shelf T-cut
-      sc.addBox(xCutL-0.11, xCutL+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
-      sc.addBox(xCutL, xU0, 3.35, 4.08, zCutBot-0.11, zCutBot+0.11, MATS.notchTrim, 'cabinet');
+      sc.addBox(xBotL-0.11, xBotL+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
+      sc.addBox(xBotL, xU0, 3.35, 4.08, zCutBot-0.11, zCutBot+0.11, MATS.notchTrim, 'cabinet');
       sc.addBox(xU0-0.11, xU0+0.11, 3.35, 4.08, zCutBot, zUFront, MATS.notchTrim, 'cabinet');
       sc.addBox(xU0, xU1, 3.35, 4.08, zUFront-0.11, zUFront+0.11, MATS.notchTrim, 'cabinet');
       sc.addBox(xU1-0.11, xU1+0.11, 3.35, 4.08, zCutBot, zUFront, MATS.notchTrim, 'cabinet');
-      sc.addBox(xU1, xCutR, 3.35, 4.08, zCutBot-0.11, zCutBot+0.11, MATS.notchTrim, 'cabinet');
-      sc.addBox(xCutR-0.11, xCutR+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
+      sc.addBox(xU1, xBotR, 3.35, 4.08, zCutBot-0.11, zCutBot+0.11, MATS.notchTrim, 'cabinet');
+      sc.addBox(xBotR-0.11, xBotR+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
 
       if (showSharpie && zOff < 0.1) {
-        sc.addBox(xCutL, xCutR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
+        sc.addBox(xBotL, xBotR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
         sc.addBox(xU0, xU1, 3.55, 4.04, zCutBot-0.10, zUFront-0.08, MATS.wasteCut, 'sharpie');
         if (activeCam === 'drawBot' || activeStep === 2) {
           const yd = 4.25;
           // Deterministic beginning-to-end running tape marks from Far-Left (0") on 3 clean non-overlapping tiers!
-          sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (KEEP 9-1/2")', '#10b981', [-1.2, 0, 0]);
-          sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981', [1.2, 0, 0]);
-          sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#ef4444', [-2.2, 0, 0]);
-          sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4")', '#ef4444', [2.2, 0, 0]);
+          sc.addDim([xL, yd, -0.9],    [xBotL, yd, -0.9], '0 -> 7-1/2" (KEEP 7-1/2")', '#10b981', [-1.4, 0, 0]);
+          sc.addDim([xBotR, yd, -0.9], [xR, yd, -0.9],    '27-1/2 -> 33-7/8" (KEEP 6-3/8")', '#10b981', [1.4, 0, 0]);
+          sc.addDim([xBotL, yd, -2.9], [xU0, yd, -2.9],   '7-1/2 -> 15-7/8" (8-3/8")', '#ef4444', [-2.2, 0, 0]);
+          sc.addDim([xU1, yd, -2.9],   [xBotR, yd, -2.9], '18-1/8 -> 27-1/2" (9-3/8")', '#ef4444', [2.2, 0, 0]);
           sc.addDim([xU0, yd, -4.9],   [xU1, yd, -4.9],   'ABS U-SLOT: 15-7/8 -> 18-1/8" (2-1/4" W)', '#38bdf8');
-          sc.addDim([xCutL, yd, zBack], [xCutL, yd, zCutBot], '4-1/4" DEEP', '#ef4444', [-3.0, 0, 0.2]);
-          sc.addDim([xU1, yd, zBack],   [xU1, yd, zUFront],   '10-3/8" TOTAL D (+6-1/8")', '#38bdf8', [6.2, 0, 1.0]);
+          sc.addDim([xBotL, yd, zBack], [xBotL, yd, zCutBot], '3-3/4" DEEP', '#ef4444', [-3.0, 0, 0.2]);
+          sc.addDim([xU1, yd, zBack],   [xU1, yd, zUFront],   '10-3/8" TOTAL D (+6-5/8")', '#38bdf8', [6.4, 0, 1.0]);
           // Show exact footprints of the 2 under-shelf 3-1/8" FOAMGLAS support blocks in dashed green!
           [[-24.875, -19.875], [-15.875, -10.875]].forEach(([bx0, bx1]) => {
-            sc.addLine([bx0, yd, 5.0], [bx1, yd, 5.0], '#10b981', 1.8, [4, 3]);
-            sc.addLine([bx1, yd, 5.0], [bx1, yd, 11.0], '#10b981', 1.8, [4, 3]);
+            sc.addLine([bx0, yd, 4.5], [bx1, yd, 4.5], '#10b981', 1.8, [4, 3]);
+            sc.addLine([bx1, yd, 4.5], [bx1, yd, 11.0], '#10b981', 1.8, [4, 3]);
             sc.addLine([bx1, yd, 11.0], [bx0, yd, 11.0], '#10b981', 1.8, [4, 3]);
-            sc.addLine([bx0, yd, 11.0], [bx0, yd, 5.0], '#10b981', 1.8, [4, 3]);
+            sc.addLine([bx0, yd, 11.0], [bx0, yd, 4.5], '#10b981', 1.8, [4, 3]);
           });
           sc.addLabel([-24.2, yd, 9.2], '10..15" L FOAMGLAS', '#059669', 'sharpie');
           sc.addLabel([-11.6, yd, 9.2], '19..24" L FOAMGLAS', '#059669', 'sharpie');
@@ -1409,14 +1411,16 @@
 
       // 2B. Hot & Cold PEX-A Supply + 20" Stops (toggleable via showPEX!)
       if (showPEX) {
-        const hotHosePts = sampleCubic([-13.2, 10.45, 2.0], [-13.2, 7.2, 1.15], [-15.8, 7.0, 1.0], [-22.4, 7.0, 1.0], 22);
+        const hotHosePts = sampleCubic([-13.2, 10.45, 2.0], [-13.2, 7.2, 1.15], [-15.8, 7.0, 1.0], [-23.2, 7.0, 1.0], 22);
         if (!drawTopMode) sc.addCorrugatedHose(hotHosePts, 0.44, 0.56, 'hotStack');
-        sc.addFrustum([-22.4, 7.0, 1.0], [-22.9, 7.0, 1.0], 0.54, 0.54, 6, MATS.brass, 'hotStack');
-        // Shifted 1/2" Red Hot PEX tee & floor drop @ X = -23.5" (23-1/2" from North Wall = 11-3/8" from Left -> straight vertical line up to Hot Stop & inside 9-1/2" mirrored cut!)
-        buildBrassPexTee(sc, [-23.5, 7.0, 1.2], [0, -1, 0], [1, 0, 0], 0.34, 0.34, 'hotStack');
-        sc.addSweptTube([[-23.5, 8.0, 1.2], [xHotStop, yStop-0.5, zHotStop]], 0.34, 10, MATS.pexRed, 'hotStack');
+        sc.addFrustum([-23.2, 7.0, 1.0], [-24.0, 7.0, 1.0], 0.54, 0.54, 6, MATS.brass, 'hotStack');
+        sc.addSweptTube([[-24.0, 7.0, 1.0], [-25.4, 7.0, 1.0]], 0.34, 10, MATS.pexRed, 'hotStack');
+        // Shifted 1/2" Red Hot PEX floor drop @ 26" from North Wall (X = -26.0" = 8-7/8" from Left -> clears 7-1/2" Bot Left Wing by +1"!)
+        // Above bottom shelf, riser curves gently right (R > 12") to Hot Stop @ 11-1/2" L so Middle Shelf keeps FULL 9-1/2" Left Wing!
+        buildBrassPexTee(sc, [-26.0, 7.0, 1.2], [0, -1, 0], [1, 0, 0], 0.34, 0.34, 'hotStack');
+        sc.addSweptTube(sampleCubic([-26.0, 8.0, 1.2], [-26.0, 12.0, 1.1], [xHotStop, 12.5, 1.0], [xHotStop, yStop-0.5, zHotStop], 14), 0.34, 10, MATS.pexRed, 'hotStack');
         buildAngleStop(sc, xHotStop, yStop, zHotStop, true);
-        sc.addSweptTube([[-23.5, 6.0, 1.2], [-23.5, 4.5, 2.2], [-23.5, -8.0, 2.4]], 0.34, 10, MATS.pexRed, 'hotStack');
+        sc.addSweptTube([[-26.0, 6.0, 1.2], [-26.0, 4.5, 2.0], [-26.0, -8.0, 2.2]], 0.34, 10, MATS.pexRed, 'hotStack');
 
         const coldHosePts = sampleCubic([-7.2, 10.45, 2.0], [-7.2, 5.4, 1.1], [-9.8, 5.2, 1.0], [-15.65, 5.2, 1.0], 22);
         if (!drawTopMode) sc.addCorrugatedHose(coldHosePts, 0.44, 0.56, 'coldStack');
@@ -1439,7 +1443,7 @@
         const showMidEffective = showMidShelf && activeCam !== 'drawBot' && !(activeCam === 'ptrapJoin' && animProgress < 0.92);
         buildGrillskarExact(sc, activeStep, showMidEffective, showDoors, showSharpie, showSupports, xStack, zStack, drawTopMode ? 0 : cabSlideZ);
         if (activeCam === 'drawBot') {
-          sc.addLabel([-17.9, 4.4, 15.8], 'BOTTOM SHELF (4" AFF, 4-1/4" D) - EXACT MIRROR OF MIDDLE SHELF + 2 FOAMGLAS BLOCKS', '#dc2626', 'sharpie');
+          sc.addLabel([-17.9, 4.4, 15.8], 'BOTTOM SHELF (4" AFF, 3-3/4" D) - KEEPS 7-1/2" LEFT + 6-3/8" RIGHT + 2 FOAMGLAS BLOCKS', '#dc2626', 'sharpie');
         } else if (activeCam === 'drawMid') {
           sc.addLabel([-17.9, 16.9, 16.2], 'MIDDLE SHELF (16.5" AFF, 1" INSET -> 3-1/2" D) - FULL OPTI 18+ CLEARANCE!', '#d97706', 'sharpie');
         }
@@ -1911,14 +1915,14 @@
         else if (x.dataset.v === 'supports' || x.dataset.v === 'ptrapJoin') x.classList.add('btn-emerald');
         if (x.dataset.v === v) x.className = 'vbtn btn-solid';
       });
-      if (v === 'iso')         { yaw = -0.30; pitch = 0.16; panX = 4; panY = -4; zoom = 0.92; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = '100% DECOUPLED MIRRORED PLAN: 9-1/2"..30-3/8" T-CUTS + 2x FOAMGLAS BLOCKS + SAND NDS BOX'; }
+      if (v === 'iso')         { yaw = -0.30; pitch = 0.16; panX = 4; panY = -4; zoom = 0.92; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = '100% DECOUPLED PLAN: BOT 7-1/2"..27-1/2" (3-3/4" D) + MID 9-1/2"..30-3/8" + SAND NDS BOX'; }
       if (v === 'faucet')      { yaw = -0.52; pitch = 0.12; panX = 0; panY = 6; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'KRAUS BOLDEN KFF-1610MB (18-3/4" OPEN-COIL SPRING, 8-5/8" REACH, 6-3/8" SPOUT)'; }
       if (v === 'gasketAnim')  { yaw = -0.26; pitch = 0.06; panX = 0; panY = 6; zoom = 2.15; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'FULL STACK GASKET ANIM: KONE -> PIECE A -> AIRGAP -> PIECE B -> P-TRAP!'; }
       if (v === 'ptrapJoin')   { yaw = -0.22; pitch = 0.05; panX = 0; panY = 12; zoom = 2.85; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'PIECE B (2-1/2") -> TOP OF DEARBORN P-TRAP (4 PRE-LOADED RINGS!)'; }
       if (v === 'drainCuts')   { yaw = -0.58; pitch = 0.14; panX = -6; panY = 12; zoom = 2.08; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ARM -> ABS & AAV: MOLDED LIP (NO WASHER) -> BLUE WASHER #4 -> SAN TEE -> 29" AAV'; }
       if (v === 'cleanoutBox') { yaw = -0.34; pitch = 0.24; panX = 12; panY = -10; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SAND NDS 107BC 6" CLEANOUT BOX (4-5/8" LEFT OF CABINET, PLUG UP IN OPEN GRAVEL!)'; }
-      if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (9-1/2" DECK!) + SHIFTED RED PEX (23-1/2" WALL) + RO TUBING'; }
-      if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 20; zoom = 1.38; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'TAPE TEMPLATE: BOTTOM SHELF (4-1/4" D, 10-3/8" ABS U-SLOT) - EXACT MIRROR + 2 FOAMGLAS BLOCKS!'; }
+      if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (9-1/2" DECK!) + RED PEX @ 26" WALL + RO TUBING'; }
+      if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 20; zoom = 1.38; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'TAPE TEMPLATE: BOTTOM SHELF (3-3/4" D, 7-1/2"..27-1/2") - KEEPS 7-1/2" L + 6-3/8" R + 2 FOAMGLAS!'; }
       if (v === 'drawMid')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 20; zoom = 1.38; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'TAPE TEMPLATE: MIDDLE SHELF (3-1/2" D, 9-3/8" ABS U-SLOT) - EXACT MIRROR + FULL OPTI CLEARANCE!'; }
       if (v === 'supports')   { yaw = -0.44; pitch = -0.14; panX = 0; panY = -10; zoom = 1.55; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'FOAMGLAS SUPPORTS: REAR BED + 2 FRONT LEG PADS + 2x 3-1/8" BLOCKS FLANKING ABS U-SLOT'; }
       if (v === 'front')      { yaw = 0.0;   pitch = 0.02; panX = 0; panY = 0; zoom = 1.02; }
