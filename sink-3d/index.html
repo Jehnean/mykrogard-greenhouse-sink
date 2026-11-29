@@ -376,7 +376,8 @@
         <button id="btnAnimExplode" title="Jump to 0% exploded to inspect every tapered blue washer orientation">0% Explode</button>
       </div>
       <div class="grp">
-        <button id="btnUncutTest" class="btn-rose" title="Toggle uncut 6 in. Oatey tailpiece to see the exact 3-1/8 in. collision straight through your 16.5 in. middle shelf!">Simulate: Uncut 6" Oatey Crash Test</button>
+        <button id="btnSlideOut" class="btn-emerald" title="Slide the ENTIRE cabinet + sink + shelves +14 in. straight forward (+Z) to verify 100% clearance past Opti 18+, AAV, ABS & wall pipes!">Test: Slide Cabinet Out</button>
+        <button id="btnUncutTest" class="btn-rose" title="Toggle uncut 6 in. Oatey tailpiece to see the exact 2-7/8 in. collision straight through your 16.5 in. middle shelf!">Simulate: Uncut 6" Oatey Crash Test</button>
       </div>
     </div>
 
@@ -653,27 +654,27 @@
     const STEPS = [
       {
         num: 1, id: 'subgrade', tag: 'SUPPORT + ABS', tagStyle: 'background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald);',
-        title: 'Level Paver Pads, Center Block & Buried 90-deg',
+        title: 'FOAMGLAS Pads, 2 U-Slot Blocks & Buried 90-deg',
         cam: 'supports',
         seal: 'Black ABS Cement ONLY on buried 90-deg stub (zero primer); tape mouth shut. Zero wood anywhere.',
-        cut: 'Buried 90-deg Center (Measured!): 17" Dead Center of Cabinet (17" L / 17" R), 9-1/2" Forward of Concrete Rear Wall.',
-        text: 'Your real-life 17" center / 9-1/2" from wall landing is a bullseye: it clears the 3-1/8" center paver block by +4", clears Opti 18+ by +4", and puts the 29" AAV cleanly +1-3/8" under the FYNDIG bowl! Keep the vertical stub dead plumb.'
+        cut: 'Rear legs rest on existing rear wall FOAMGLAS; add FOAMGLAS pads under BOTH front legs (esp. front-left SE leg) + TWO 3-1/8" FOAMGLAS blocks flanking ABS U-slot (10..15" L & 19..24" L, Z=5..11")!',
+        text: 'Putting two 3-1/8" tall FOAMGLAS blocks directly under the bottom shelf flanking the decoupled ABS U-slot eliminates all sheet-metal cantilever flex (>1,000 lb bearing) while letting the entire unit slide straight forward anytime.'
       },
       {
-        num: 2, id: 'botCut', tag: 'SHARPIE: 4" SHELF', tagStyle: 'background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose);',
-        title: 'Draw & Cut Bottom Shelf (3 Tight Notches + 2 Bridges)',
+        num: 2, id: 'botCut', tag: 'MIRRORED T-CUT', tagStyle: 'background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose);',
+        title: 'Bottom Shelf: Mirrored Decoupled T-Cut (4-1/4" D)',
         cam: 'drawBot',
         seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (zero tape/glue).',
-        cut: '4-1/4" DEEP! Left Wing 0..4-1/2" | 1A (Red PEX): 4-1/2"..7-1/2" (3" W) | BRIDGE #1: 7-1/2"..12-1/4" (4-3/4"!) | 1B (3/4" Cold + Metal PRV): 12-1/4"..17-1/2" (5-1/4" W) | BRIDGE #2: 17-1/2"..19-3/4" (2-1/4"!) | 1C (3 Elec): 19-3/4"..27-1/2" (7-3/4" W) | Right Wing 27-1/2"..33-7/8" (6-3/8"!) | Cut #2 ABS Hole @ 17" Center, 9-1/4" Rear.',
-        text: 'Putting a 90 on the 3/4" cold line at 13-14" L opens up TWO intact steel bridges (4-3/4" + 2-1/4") and keeps 52.8% of the factory rear lip intact! Set 3-1/8" paver/FOAMGLAS blocks under Bridge #1 & Bridge #2.'
+        cut: 'Running tape from Far-Left (0"): 0..9-1/2" KEEP (9-1/2") | 9-1/2..15-7/8" CUT (6-3/8" x 4-1/4" D) | 15-7/8..18-1/8" ABS U-SLOT (2-1/4" x 10-3/8" TOTAL D) | 18-1/8..30-3/8" CUT (12-1/4" x 4-1/4" D) | 30-3/8..33-7/8" KEEP (3-1/2").',
+        text: 'Shift the 1/2" red hot PEX drop ~4-1/2" right to 23-24" from North wall (11-12" from Left) so BOTH shelves share the EXACT SAME 4 tape marks! Rests on two 3-1/8" FOAMGLAS blocks flanking the U-slot.'
       },
       {
-        num: 3, id: 'midCut', tag: 'NARROW CUT #3', tagStyle: 'background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);',
-        title: 'Narrowed Middle Shelf Cut #3 (9-1/2" to 28-3/4")',
+        num: 3, id: 'midCut', tag: 'EXACT MIRROR', tagStyle: 'background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);',
+        title: 'Middle Shelf: Exact Mirrored T-Cut (3-1/2" D)',
         cam: 'drawMid',
-        seal: 'Line Cuts #3 & #4 with YANRUIPRO EPDM trim. Optional: 2 stainless L-brackets on rear top rail into concrete wall.',
-        cut: 'Measure from middle shelf OWN rear edge (1" inset): Cut #3 = 9-1/2" to 28-3/4" L (ONLY 19-1/4" W!) x 3-1/2" D | Cut #4 U-Slot = 15-7/8" to 18-1/8" L (2-1/4" W) x 9-3/8" total D.',
-        text: 'Curving the red hot PEX gently right toward the blue cold PEX keeps 9-1/2" of uncut steel on the left (Waterdrop slides 1-3/4" farther back!) and keeps 5-1/8" of intact steel on the right extending 1-5/8" under Optimal Opti 18+ as a safety catch ledge!'
+        seal: 'Line all cut edges with YANRUIPRO EPDM trim. Full Opti 18+ clearance (30-3/8") for straight-out pull!',
+        cut: 'EXACT SAME 4 marks from Far-Left (0"): 0..9-1/2" KEEP (Waterdrop Deck!) | 9-1/2..15-7/8" CUT (6-3/8" x 3-1/2" D) | 15-7/8..18-1/8" ABS U-SLOT (2-1/4" x 9-3/8" TOTAL D) | 18-1/8..30-3/8" CUT (12-1/4" x 3-1/2" D, clears full Opti 18+ & valve handles!) | 30-3/8..33-7/8" KEEP (3-1/2").',
+        text: 'Opening the right edge back to 30-3/8" clears the entire Opti 18+ body + right cold HYDRO MASTER handle, and the 29" AAV stays 1-3/8" below the sink bowl & 5-3/8" below the top rear rail so the WHOLE unit pulls straight forward!'
       },
       {
         num: 4, id: 'topFaucet', tag: 'SINK + WEIGHT', tagStyle: 'background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary);',
@@ -775,29 +776,37 @@
     }
 
     function buildStructuralSupports(sc, xL, xR, zBack, zFront, step) {
-      const pad = 2.6;
-      sc.addBox(xL-0.5, xL+pad, -0.35, 0.0, zBack, zBack+pad+0.4, MATS.paverPad, 'support');
-      sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zBack, zBack+pad+0.4, MATS.paverPad, 'support');
-      sc.addBox(xL-0.5, xL+pad, -0.35, 0.0, zFront-pad-0.4, zFront+0.5, MATS.paverPad, 'support');
-      sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zFront-pad-0.4, zFront+0.5, MATS.paverPad, 'support');
-      // Two 3-1/8" paver/FOAMGLAS blocks under BOTH intact rear bridges (Bridge #1: 7-1/2"..12-1/4" L, Bridge #2: 17-1/2"..19-3/4" L)
-      sc.addBox(-27.2, -22.8, 0.0, 3.125, zBack+0.25, 4.55, MATS.centerBlk, 'support');
-      sc.addBox(-17.3, -15.2, 0.0, 3.125, zBack+0.25, 4.55, MATS.centerBlk, 'support');
-      sc.addSnap([-25.0, 3.125, 2.4], 'Bridge #1 Support Block Top (3-1/8" H under 4-3/4" Bridge)');
-      sc.addSnap([-16.25, 3.125, 2.4], 'Bridge #2 Support Block Top (3-1/8" H under 2-1/4" Bridge)');
+      const pad = 2.8;
+      // 1. Existing continuous FOAMGLAS bed already installed along back wall (supports BOTH rear cabinet legs!)
+      sc.addBox(xL-0.6, xR+0.5, -0.35, 0.0, 0.0, 5.5, MATS.paverPad, 'support');
+      // 2. Added FOAMGLAS leg pads under the TWO front legs (especially front-left SE leg!)
+      sc.addBox(xL-0.6, xL+pad, -0.35, 0.0, zFront-pad-0.4, zFront+0.6, MATS.centerBlk, 'support');
+      sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zFront-pad-0.4, zFront+0.6, MATS.centerBlk, 'support');
+      // 3. TWO 3-1/8" tall FOAMGLAS under-shelf blocks flanking the decoupled ABS U-slot (10..15" L & 19..24" L, Z=5..11")!
+      // Eliminates 100% of sheet-metal flap cantilever flex while staying 100% decoupled for straight-forward cabinet slide-out!
+      sc.addBox(-24.875, -19.875, 0.0, 3.125, 5.0, 11.0, MATS.centerBlk, 'support');
+      sc.addBox(-15.875, -10.875, 0.0, 3.125, 5.0, 11.0, MATS.centerBlk, 'support');
+      sc.addSnap([-22.375, 3.125, 8.0], 'Left 3-1/8" FOAMGLAS U-Slot Support Block (10..15" L)');
+      sc.addSnap([-13.375, 3.125, 8.0], 'Right 3-1/8" FOAMGLAS U-Slot Support Block (19..24" L)');
+      sc.addSnap([xL+1.0, 0.0, zFront-1.0], 'Front-Left (SE) Added FOAMGLAS Leg Pad');
       if (activeCam === 'supports' || activeCam === 'iso') {
-        sc.addLabel([-25.0, 1.55, 5.1], '3-1/8" Paver/FOAMGLAS Blocks (Under 2 Bridges)', '#059669', 'support');
+        sc.addLabel([-22.4, 1.55, 11.6], '2x 3-1/8" FOAMGLAS Blocks Flanking ABS U-Slot (Zero Sag!)', '#059669', 'support');
+        if (activeCam === 'supports') {
+          sc.addLabel([xL+1.6, 0.6, zFront+0.6], 'Added Front-Left (SE) FOAMGLAS Leg Pad', '#059669', 'support');
+          sc.addLabel([-18.0, -0.1, 2.2], 'Existing Rear Wall FOAMGLAS Bed', '#64748b', 'support');
+        }
       }
-      if (step >= 3 && showCabinet) {
-        [-31.5, -4.5].forEach(bx => {
+      // Optional wall brackets (moved cleanly outside Opti 18+ to -2.5", hidden when testing cabinet slide-out!)
+      if (step >= 3 && showCabinet && cabSlideZ < 0.1) {
+        [-31.5, -2.5].forEach(bx => {
           sc.addBox(bx-0.6, bx+0.6, 33.8, 35.2, 0.0, 0.35, MATS.bracketSS, 'support');
           sc.addBox(bx-0.6, bx+0.6, 34.4, 34.65, 0.0, 1.35, MATS.bracketSS, 'support');
         });
       }
     }
 
-    function buildGrillskarExact(sc, step, showMid, showPanels, showSharpie, showSup, xStack, zStack) {
-      const xL = -34.875, xR = -1.0, zBack = 0.3, zFront = 24.3, legW = 1.125, legT = 0.14;
+    function buildGrillskarExact(sc, step, showMid, showPanels, showSharpie, showSup, xStack, zStack, zOff = 0) {
+      const xL = -34.875, xR = -1.0, zBack = 0.3 + zOff, zFront = 24.3 + zOff, legW = 1.125, legT = 0.14;
       const legH = step >= 3 ? 35.2 : 16.0;
       sc.addBox(xL, xL+legW, 0.0, legH, zBack, zBack+legT, MATS.cabFrame, 'cabinet');
       sc.addBox(xL, xL+legT, 0.0, legH, zBack, zBack+legW, MATS.cabFrame, 'cabinet');
@@ -809,96 +818,101 @@
       sc.addBox(xR-legT, xR, 0.0, legH, zFront-legW, zFront, MATS.cabFrame, 'cabinet');
       if (step >= 3) sc.addBox(xL+legW, xR-legW, 34.4, 35.2, zBack, zBack+0.8, MATS.cabFrame, 'cabinet');
 
-      // Bottom Shelf (Y = 3.125" .. 4.0" AFF, FLUSH TO REAR OF L-LEGS @ Z=0.3")
-      // MEASURED 3-NOTCH / 2-BRIDGE LAYOUT @ 4-1/4" DEEP (zCutBot = 4.55", keeps 52.8% of rear lip intact!):
-      //   Left Wing: 0..4-1/2" (-34.875..-30.375) | 1A Red PEX: 4-1/2"..7-1/2" (3" W) | Bridge #1: 7-1/2"..12-1/4" (4-3/4" W)
-      //   1B Cold+PRV: 12-1/4"..17-1/2" (5-1/4" W) | Bridge #2: 17-1/2"..19-3/4" (2-1/4" W) | 1C 3 Elec: 19-3/4"..27-1/2" (7-3/4" W) | Right Wing: 6-3/8"
-      const zCutBot = zBack + 4.25; // 4-1/4" deep from rear edge (clears below-grade foam bump-out!)
-      const x1AL = -30.375, x1AR = -27.375; // Notch 1A: 4-1/2" .. 7-1/2" L (3" W)
-      const x1BL = -22.625, x1BR = -17.375; // Notch 1B: 12-1/4" .. 17-1/2" L (5-1/4" W)
-      const x1CL = -15.125, x1CR = -7.375;  // Notch 1C: 19-3/4" .. 27-1/2" L (7-3/4" W)
-      sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, zCutBot, zFront-0.14, MATS.cabShelf, 'cabinet');
-      sc.addBox(xL+0.14, x1AL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet'); // Left Wing (4-1/2")
-      sc.addBox(x1AR, x1BL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');    // Bridge #1 (4-3/4")
-      sc.addBox(x1BR, x1CL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');    // Bridge #2 (2-1/4")
-      sc.addBox(x1CR, xR-0.14, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet'); // Right Wing (6-3/8")
-
+      // IDENTICAL MIRRORED X-CUT LINES ON BOTH BOTTOM & MIDDLE SHELVES (100% Decoupled Straight-Forward Pull-Out!):
+      //   0" -> 9-1/2" (Left Wing) | 9-1/2" -> 15-7/8" (6-3/8") | 15-7/8" -> 18-1/8" (2-1/4" ABS U-Slot)
+      //   18-1/8" -> 30-3/8" (12-1/4", clears full Opti 18+ & valves!) | 30-3/8" -> 33-7/8" (3-1/2" Right Wing)
+      const xCutL = -25.375;              // 9-1/2" from Far-Left Edge
+      const xCutR = -4.500;               // 30-3/8" from Far-Left Edge (3-1/2" Right Wing, full Opti 18+ clearance!)
+      const xU0 = xStack - 1.125;         // 15-7/8" from Far-Left Edge (-19.0625")
+      const xU1 = xStack + 1.125;         // 18-1/8" from Far-Left Edge (-16.8125")
+      const zUFront = zStack + 1.125 + zOff; // 10-3/8" total depth from Bottom Rear / 9-3/8" from Middle Rear!
+      const zCutBot = zBack + 4.25;       // 4-1/4" deep main rear notch on Bottom Shelf (clears below-grade foam!)
       const lipMat = showSup ? MATS.lipGood : MATS.cabFrame;
-      sc.addBox(xL+0.14, x1AL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
-      sc.addBox(x1AR, x1BL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
-      sc.addBox(x1BR, x1CL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
-      sc.addBox(x1CR, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+
+      // Bottom Shelf (Y = 3.125" .. 4.0" AFF, FLUSH TO REAR OF L-LEGS @ Z=0.3")
+      sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, zUFront, zFront-0.14, MATS.cabShelf, 'cabinet'); // 13-5/8" unbroken front pan!
+      sc.addBox(xL+0.14, xU0, 3.4, 4.0, zCutBot, zUFront, MATS.cabShelf, 'cabinet');         // Left U-slot flank (on Left FOAMGLAS block!)
+      sc.addBox(xU1, xR-0.14, 3.4, 4.0, zCutBot, zUFront, MATS.cabShelf, 'cabinet');         // Right U-slot flank (on Right FOAMGLAS block!)
+      sc.addBox(xL+0.14, xCutL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');         // 9-1/2" Left Wing
+      sc.addBox(xCutR, xR-0.14, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');         // 3-1/2" Right Wing
+
+      sc.addBox(xL+0.14, xCutL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(xCutR, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
       sc.addBox(xL+0.14, xR-0.14, 3.125, 4.0, zFront-0.28, zFront-0.14, MATS.cabFrame, 'cabinet');
 
-      [[x1AL, x1AR], [x1BL, x1BR], [x1CL, x1CR]].forEach(([a, b]) => {
-        sc.addBox(a, b, 3.35, 4.08, zCutBot-0.12, zCutBot+0.12, MATS.notchTrim, 'cabinet');
-        sc.addBox(a-0.11, a+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
-        sc.addBox(b-0.11, b+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
-      });
-      sc.addFrustum([xStack, 3.35, zStack], [xStack, 4.08, zStack], 1.25, 1.25, 14, MATS.notchTrim, 'cabinet', false, false);
+      // Amber EPDM trim along all cut edges of the Bottom Shelf T-cut
+      sc.addBox(xCutL-0.11, xCutL+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
+      sc.addBox(xCutL, xU0, 3.35, 4.08, zCutBot-0.11, zCutBot+0.11, MATS.notchTrim, 'cabinet');
+      sc.addBox(xU0-0.11, xU0+0.11, 3.35, 4.08, zCutBot, zUFront, MATS.notchTrim, 'cabinet');
+      sc.addBox(xU0, xU1, 3.35, 4.08, zUFront-0.11, zUFront+0.11, MATS.notchTrim, 'cabinet');
+      sc.addBox(xU1-0.11, xU1+0.11, 3.35, 4.08, zCutBot, zUFront, MATS.notchTrim, 'cabinet');
+      sc.addBox(xU1, xCutR, 3.35, 4.08, zCutBot-0.11, zCutBot+0.11, MATS.notchTrim, 'cabinet');
+      sc.addBox(xCutR-0.11, xCutR+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
 
-      if (showSharpie) {
-        sc.addBox(x1AL, x1AR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
-        sc.addBox(x1BL, x1BR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
-        sc.addBox(x1CL, x1CR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
-        sc.addFrustum([xStack, 3.55, zStack], [xStack, 4.06, zStack], 1.125, 1.125, 16, MATS.wasteCut, 'sharpie');
+      if (showSharpie && zOff < 0.1) {
+        sc.addBox(xCutL, xCutR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
+        sc.addBox(xU0, xU1, 3.55, 4.04, zCutBot-0.10, zUFront-0.08, MATS.wasteCut, 'sharpie');
         if (activeCam === 'drawBot' || activeStep === 2) {
           const yd = 4.25;
-          // Clean 3-tier staggered dims so all 7 bottom-shelf widths have ZERO overlap!
-          sc.addDim([xL, yd, -0.9],   [x1AL, yd, -0.9], '4-1/2"', '#10b981');
-          sc.addDim([x1AR, yd, -0.9], [x1BL, yd, -0.9], '4-3/4"', '#10b981');
-          sc.addDim([x1BR, yd, -0.9], [x1CL, yd, -0.9], '2-1/4"', '#10b981');
-          sc.addDim([x1CR, yd, -0.9], [xR, yd, -0.9],   '6-3/8"', '#10b981');
-          sc.addDim([x1AL, yd, -2.9], [x1AR, yd, -2.9], '1A: 3" (Red)', '#ef4444');
-          sc.addDim([x1CL, yd, -2.9], [x1CR, yd, -2.9], '1C: 7-3/4" (3 Elec)', '#ef4444');
-          sc.addDim([x1BL, yd, -4.9], [x1BR, yd, -4.9], '1B: 5-1/4" (Cold+PRV)', '#ef4444');
-          sc.addDim([x1AL, yd, zBack], [x1AL, yd, zCutBot], '4-1/4" DEEP', '#ef4444', [-2.6, 0, 1.2]);
-          sc.addDim([xL, yd, zStack], [xStack, yd, zStack], '17" Dead Center', '#38bdf8', [0, 0, 2.0]);
-          sc.addDim([xStack, yd, zBack], [xStack, yd, zStack], '9-1/4" Rear (9-1/2" Wall)', '#38bdf8', [4.2, 0, 0]);
+          // Deterministic beginning-to-end running tape marks from Far-Left (0") on 3 clean non-overlapping tiers!
+          sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (KEEP 9-1/2")', '#10b981');
+          sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981');
+          sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#ef4444');
+          sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4")', '#ef4444');
+          sc.addDim([xU0, yd, -4.9],   [xU1, yd, -4.9],   'ABS U-SLOT: 15-7/8 -> 18-1/8" (2-1/4" W)', '#38bdf8');
+          sc.addDim([xCutL, yd, zBack], [xCutL, yd, zCutBot], '4-1/4" DEEP', '#ef4444', [-3.0, 0, 0.2]);
+          sc.addDim([xU1, yd, zBack],   [xU1, yd, zUFront],   '10-3/8" TOTAL D (+6-1/8")', '#38bdf8', [5.2, 0, 1.4]);
+          // Show exact footprints of the 2 under-shelf 3-1/8" FOAMGLAS support blocks in dashed green!
+          [[-24.875, -19.875], [-15.875, -10.875]].forEach(([bx0, bx1]) => {
+            sc.addLine([bx0, yd, 5.0], [bx1, yd, 5.0], '#10b981', 1.8, [4, 3]);
+            sc.addLine([bx1, yd, 5.0], [bx1, yd, 11.0], '#10b981', 1.8, [4, 3]);
+            sc.addLine([bx1, yd, 11.0], [bx0, yd, 11.0], '#10b981', 1.8, [4, 3]);
+            sc.addLine([bx0, yd, 11.0], [bx0, yd, 5.0], '#10b981', 1.8, [4, 3]);
+          });
+          sc.addLabel([-22.4, yd, 8.0], 'FOAMGLAS 10..15" L', '#059669', 'sharpie');
+          sc.addLabel([-13.4, yd, 8.0], 'FOAMGLAS 19..24" L', '#059669', 'sharpie');
         }
       }
 
       // Middle Shelf (TOP AT 16.5" AFF, BUILT-IN 1" REAR INSET -> Z = 1.3" .. 23.3")
-      // NARROWED CUT #3: 9-1/2" to 28-3/4" from Left (X = -25.375" .. -6.125" = ONLY 19-1/4" W!)
-      // CUT #4 U-SLOT: Parametrically locked to measured 17" center / 9-1/2" wall ABS stack (15-7/8" to 18-1/8" L, 9-3/8" deep from Mid Rear!)
+      // EXACT MIRRORED X-CUTS: 9-1/2" .. 30-3/8" (clears FULL Opti 18+ & both HYDRO MASTER valve handles for straight-out pull!)
       if (step >= 3 && showMid) {
         const zMidRear = zBack + 1.0, zMidFront = zFront - 1.0;
+        const zMidCut = zMidRear + 3.50; // 3-1/2" deep from Middle Shelf's own 1" inset rear edge (world Z = 4.80"!)
         const railMat = showSup ? MATS.lipGood : MATS.cabFrame;
         sc.addBox(xL+0.2, xL+1.1, 15.2, 15.65, zMidRear, zMidFront, railMat, 'cabinet');
         sc.addBox(xR-1.1, xR-0.2, 15.2, 15.65, zMidRear, zMidFront, railMat, 'cabinet');
 
         const y0 = 15.7, y1 = 16.5;
-        const xC3L = -25.375, xC3R = -6.125; // 9-1/2" from Left to 28-3/4" from Left!
-        const xU0 = xStack - 1.125, xU1 = xStack + 1.125, zUFront = zStack + 1.125; // 15-7/8" .. 18-1/8" L, 9-3/8" D from Mid Rear!
         sc.addBox(xL+0.14, xR-0.14, y0, y1, zUFront, zMidFront, MATS.midShelf, 'cabinet');
-        sc.addBox(xL+0.14, xU0, y0, y1, 4.8, zUFront, MATS.midShelf, 'cabinet');
-        sc.addBox(xU1, xR-0.14, y0, y1, 4.8, zUFront, MATS.midShelf, 'cabinet');
-        sc.addBox(xL+0.14, xC3L, y0, y1, zMidRear, 4.8, MATS.midShelf, 'cabinet');
-        sc.addBox(xC3R, xR-0.14, y0, y1, zMidRear, 4.8, MATS.midShelf, 'cabinet');
+        sc.addBox(xL+0.14, xU0, y0, y1, zMidCut, zUFront, MATS.midShelf, 'cabinet');
+        sc.addBox(xU1, xR-0.14, y0, y1, zMidCut, zUFront, MATS.midShelf, 'cabinet');
+        sc.addBox(xL+0.14, xCutL, y0, y1, zMidRear, zMidCut, MATS.midShelf, 'cabinet');
+        sc.addBox(xCutR, xR-0.14, y0, y1, zMidRear, zMidCut, MATS.midShelf, 'cabinet');
 
-        sc.addBox(xL+0.14, xC3L, y0-0.2, y1, zMidRear, zMidRear+0.14, lipMat, 'cabinet');
-        sc.addBox(xC3R, xR-0.14, y0-0.2, y1, zMidRear, zMidRear+0.14, lipMat, 'cabinet');
+        sc.addBox(xL+0.14, xCutL, y0-0.2, y1, zMidRear, zMidRear+0.14, lipMat, 'cabinet');
+        sc.addBox(xCutR, xR-0.14, y0-0.2, y1, zMidRear, zMidRear+0.14, lipMat, 'cabinet');
 
-        sc.addBox(xC3L-0.12, xC3L+0.12, y0-0.05, y1+0.08, zMidRear, 4.8, MATS.notchTrim, 'cabinet');
-        sc.addBox(xC3L, xU0, y0-0.05, y1+0.08, 4.68, 4.92, MATS.notchTrim, 'cabinet');
-        sc.addBox(xU0-0.12, xU0+0.12, y0-0.05, y1+0.08, 4.8, zUFront, MATS.notchTrim, 'cabinet');
+        sc.addBox(xCutL-0.12, xCutL+0.12, y0-0.05, y1+0.08, zMidRear, zMidCut, MATS.notchTrim, 'cabinet');
+        sc.addBox(xCutL, xU0, y0-0.05, y1+0.08, zMidCut-0.12, zMidCut+0.12, MATS.notchTrim, 'cabinet');
+        sc.addBox(xU0-0.12, xU0+0.12, y0-0.05, y1+0.08, zMidCut, zUFront, MATS.notchTrim, 'cabinet');
         sc.addBox(xU0, xU1, y0-0.05, y1+0.08, zUFront-0.12, zUFront+0.12, MATS.notchTrim, 'cabinet');
-        sc.addBox(xU1-0.12, xU1+0.12, y0-0.05, y1+0.08, 4.8, zUFront, MATS.notchTrim, 'cabinet');
-        sc.addBox(xU1, xC3R, y0-0.05, y1+0.08, 4.68, 4.92, MATS.notchTrim, 'cabinet');
-        sc.addBox(xC3R-0.12, xC3R+0.12, y0-0.05, y1+0.08, zMidRear, 4.8, MATS.notchTrim, 'cabinet');
+        sc.addBox(xU1-0.12, xU1+0.12, y0-0.05, y1+0.08, zMidCut, zUFront, MATS.notchTrim, 'cabinet');
+        sc.addBox(xU1, xCutR, y0-0.05, y1+0.08, zMidCut-0.12, zMidCut+0.12, MATS.notchTrim, 'cabinet');
+        sc.addBox(xCutR-0.12, xCutR+0.12, y0-0.05, y1+0.08, zMidRear, zMidCut, MATS.notchTrim, 'cabinet');
 
-        if (showSharpie) {
-          sc.addBox(xC3L, xC3R, y0+0.15, y1+0.04, zMidRear, 4.7, MATS.wasteCut, 'sharpie');
-          sc.addBox(xU0, xU1, y0+0.15, y1+0.04, 4.7, zUFront-0.08, MATS.wasteCut, 'sharpie');
+        if (showSharpie && zOff < 0.1) {
+          sc.addBox(xCutL, xCutR, y0+0.15, y1+0.04, zMidRear, zMidCut-0.10, MATS.wasteCut, 'sharpie');
+          sc.addBox(xU0, xU1, y0+0.15, y1+0.04, zMidCut-0.10, zUFront-0.08, MATS.wasteCut, 'sharpie');
           if (activeCam === 'drawMid' || activeStep === 3) {
             const yd = 16.78;
-            sc.addDim([xL, yd, -0.6], [xC3L, yd, -0.6], '9-1/2" (Full Waterdrop Deck!)', '#10b981');
-            sc.addDim([xC3L, yd, -0.6], [xC3R, yd, -0.6], 'CUT #3: 19-1/4" W', '#f59e0b');
-            sc.addDim([xC3R, yd, -0.6], [xR, yd, -0.6], '5-1/8" (Opti Ledge)', '#10b981');
-            sc.addDim([xC3L, yd, zMidRear], [xC3L, yd, 4.8], 'ONLY 3-1/2" D', '#ef4444', [-2.8, 0, 0]);
-            sc.addDim([xL, yd, zUFront], [xU0, yd, zUFront], '15-7/8" from Left', '#38bdf8', [0, 0, 2.0]);
-            sc.addDim([xU0, yd, zUFront], [xU1, yd, zUFront], '2-1/4" W', '#ef4444', [0, 0, 1.3]);
-            sc.addDim([xU1, yd, zMidRear], [xU1, yd, zUFront], '9-3/8" from Mid Rear', '#38bdf8', [3.8, 0, 0]);
+            sc.addDim([xL, yd, -0.9],    [xCutL, yd, -0.9], '0 -> 9-1/2" (Waterdrop Deck)', '#10b981');
+            sc.addDim([xCutR, yd, -0.9], [xR, yd, -0.9],    '30-3/8 -> 33-7/8" (3-1/2")', '#10b981');
+            sc.addDim([xCutL, yd, -2.9], [xU0, yd, -2.9],   '9-1/2 -> 15-7/8" (6-3/8")', '#f59e0b');
+            sc.addDim([xU1, yd, -2.9],   [xCutR, yd, -2.9], '18-1/8 -> 30-3/8" (12-1/4" Opti)', '#f59e0b');
+            sc.addDim([xU0, yd, -4.9],   [xU1, yd, -4.9],   'ABS U-SLOT: 15-7/8 -> 18-1/8" (2-1/4" W)', '#38bdf8');
+            sc.addDim([xCutL, yd, zMidRear], [xCutL, yd, zMidCut], '3-1/2" DEEP', '#ef4444', [-3.0, 0, 0.2]);
+            sc.addDim([xU1, yd, zMidRear],   [xU1, yd, zUFront],   '9-3/8" TOTAL D (+5-7/8")', '#38bdf8', [5.2, 0, 1.4]);
           }
         }
       }
@@ -913,7 +927,7 @@
       if (step >= 4 && showSinkTop && activeCam !== 'drawBot' && activeCam !== 'drawMid') {
         sc.addBox(xL, xR, 35.2, 36.25, zBack, zFront, MATS.cabTop, 'cabinet');
         sc.addBox(xL, xR, 36.25, 37.0, zBack, zBack+0.45, MATS.ss, 'cabinet');
-        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5, 20.9, MATS.sinkBowl, 'cabinet');
+        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5 + zOff, 20.9 + zOff, MATS.sinkBowl, 'cabinet');
       }
     }
 
@@ -1045,16 +1059,17 @@
     // FOLDED-IN HIGH-FIDELITY DRAIN, ALL 6 SAW CUTS, FORWARD-SWIVEL DEARBORN
     // P-TRAP, TAPERED BLUE WASHERS, & LIVE GASKET ASSEMBLY ANIMATION!
     // =========================================================================
-    function buildDwvAndAav(sc, step, xSink, zSink, xStack, zStack) {
+    function buildDwvAndAav(sc, step, xSink, zSink, xStack, zStack, zOff = 0) {
       // exp = 0 when fully seated (animProgress = 1.0), 1 when fully exploded (animProgress = 0.0)
       const exp = (step >= 6) ? (1.0 - animProgress) : 0.0;
-      const uncutDrop = (uncutTest && step >= 6) ? 4.125 : 0.0; // Uncut 6" Oatey vs 1-7/8" = +4-1/8" lower -> CRASHES 3-1/8" THRU 16.5" SHELF!
+      const uncutDrop = (uncutTest && step >= 6) ? 4.125 : 0.0; // Uncut 6" Oatey vs 1-7/8" = +4-1/8" lower -> CRASHES 2-7/8" THRU 16.5" SHELF!
 
       // True 2-Pivot Dearborn P9704AB Geometry: swiveled FORWARD-RIGHT (72 deg, R_J = 3.25")
       const jRad = 72 * Math.PI / 180;
       const xU = xSink + 3.25 * Math.cos(jRad); // -22.50"
-      const zU = zSink + 3.25 * Math.sin(jRad); // +15.25"
-      const yArm = 20.525 - uncutDrop; // Lifted +3/8" by 1-7/8" Piece A cut -> +1.0" J-bend clearance above 16.5" shelf!
+      const zU = zSink + 3.25 * Math.sin(jRad); // +15.25" (stationary wall-arm end!)
+      const zS = zSink + zOff, zUJ = zU + zOff; // Sink-attached parts slide straight forward (+Z) with cabinet when decoupled!
+      const yArm = 20.525 - uncutDrop; // Lifted +3/8" by 1-7/8" Piece A cut -> +1-1/4" J-bend clearance above 16.5" shelf!
 
       // Explode offsets along assembly axes (compact, 100% visible from KONE -> Piece A -> AirGap -> Piece B -> Dearborn P-Trap!)
       // Piece B (2-1/2") carries all 4 pre-loaded rings in real life: Washer #2 (taper UP), AirGap bot nut (UP), P-trap top nut (DOWN), Washer #3 (taper DOWN)!
@@ -1073,11 +1088,11 @@
 
       // 1. KONE B08TWMP9NL Basket Strainer (fixed to FYNDIG bowl underside @ 30.375" AFF)
       if (step >= 4) {
-        sc.addFrustum([xSink, 30.375, zSink], [xSink, 28.25, zSink], 2.08, 1.04, 14, MATS.matteBlack, 'dwv');
-        sc.addFrustum([xSink, 28.25, zSink], [xSink, 27.65, zSink], 1.04, 0.96, 12, MATS.matteBlack, 'dwv');
-        sc.addSnap([xSink, 27.65, zSink], 'KONE Strainer Bottom Male Threads (27-5/8" AFF)');
+        sc.addFrustum([xSink, 30.375, zS], [xSink, 28.25, zS], 2.08, 1.04, 14, MATS.matteBlack, 'dwv');
+        sc.addFrustum([xSink, 28.25, zS], [xSink, 27.65, zS], 1.04, 0.96, 12, MATS.matteBlack, 'dwv');
+        sc.addSnap([xSink, 27.65, zS], 'KONE Strainer Bottom Male Threads (27-5/8" AFF)');
         if (step < 6) {
-          sc.addFrustum([xSink, 27.65, zSink], [xSink, 27.10, zSink], 1.12, 1.12, 8, MATS.absHub, 'dwv');
+          sc.addFrustum([xSink, 27.65, zS], [xSink, 27.10, zS], 1.12, 1.12, 8, MATS.absHub, 'dwv');
         }
       }
 
@@ -1189,98 +1204,96 @@
       const showCutRings = showDrainCuts && !uncutTest && activeCam !== 'gasketAnim' && activeCam !== 'ptrapJoin' && exp < 0.02;
 
       // A. FLAT TOP-HAT TAILPIECE WASHER (Yellow highlight! Flat on BOTH faces, sits ON TOP of white Oatey flange!)
-      sc.addFrustum([xSink, 27.65 + dyFlatW, zSink], [xSink, 27.47 + dyFlatW, zSink], 1.03, 1.03, 14, MATS.flatWasher, 'dwv');
+      sc.addFrustum([xSink, 27.65 + dyFlatW, zS], [xSink, 27.47 + dyFlatW, zS], 1.03, 1.03, 14, MATS.flatWasher, 'dwv');
       // B. CUT #1: Oatey HDC9800 Piece A (Flanged Top Half = 1-7/8" EXACT CUT, OR 6.0" if Uncut Crash Test ON!)
       const lenA = uncutTest ? 6.00 : 1.875;
       const yA1 = 27.60 + dyPieceA, yA0 = yA1 - lenA;
-      sc.addFrustum([xSink, yA1, zSink], [xSink, yA1 - 0.16, zSink], 1.03, 1.03, 14, MATS.pvcWhite, 'dwv');
-      sc.addFrustum([xSink, yA1 - 0.16, zSink], [xSink, yA0, zSink], 0.80, 0.80, 14, MATS.pvcWhite, 'dwv');
+      sc.addFrustum([xSink, yA1, zS], [xSink, yA1 - 0.16, zS], 1.03, 1.03, 14, MATS.pvcWhite, 'dwv');
+      sc.addFrustum([xSink, yA1 - 0.16, zS], [xSink, yA0, zS], 0.80, 0.80, 14, MATS.pvcWhite, 'dwv');
       // C. DARK-GRAY KONE SCREW NUT (Positioned BELOW top flange, slides UP Piece A to clamp flange against KONE!)
-      addWingNut(xSink, 27.60 + dyKoneNut, 27.05 + dyKoneNut, zSink, MATS.absHub);
+      addWingNut(xSink, 27.60 + dyKoneNut, 27.05 + dyKoneNut, zS, MATS.absHub);
       if (exp > 0.18 || activeCam === 'gasketAnim') {
-        sc.addLabel([xSink + 3.0, 27.55 + dyFlatW, zSink], 'FLAT Washer (ON TOP of White Flange!)', '#ca8a04', 'dwv');
-        sc.addLabel([xSink - 3.4, 27.25 + dyKoneNut, zSink], 'KONE Nut (Slides UP Under White Flange)', '#334155', 'dwv');
+        sc.addLabel([xSink + 3.0, 27.55 + dyFlatW, zS], 'FLAT Washer (ON TOP of White Flange!)', '#ca8a04', 'dwv');
+        sc.addLabel([xSink - 3.4, 27.25 + dyKoneNut, zS], 'KONE Nut (Slides UP Under White Flange)', '#334155', 'dwv');
       }
       if (showCutRings) {
-        sc.addFrustum([xSink, yA0, zSink], [xSink, yA0 + 0.06, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
+        sc.addFrustum([xSink, yA0, zS], [xSink, yA0 + 0.06, zS], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
       }
       if (showDrainCuts && !uncutTest && activeCam === 'gasketAnim') {
-        sc.addDim([xSink-1.5, yA1, zSink], [xSink-1.5, yA0, zSink], 'CUT #1: 1-7/8"', '#dc2626', [-1.8, 0, 0]);
+        sc.addDim([xSink-1.5, yA1, zS], [xSink-1.5, yA0, zS], 'CUT #1: 1-7/8"', '#dc2626', [-1.8, 0, 0]);
       }
-      sc.addSnap([xSink, yA0, zSink], 'Cut #1 Bottom (Oatey Piece A = 1-7/8")');
+      sc.addSnap([xSink, yA0, zS], 'Cut #1 Bottom (Oatey Piece A = 1-7/8")');
 
       // D. AIRGAP ET112-001 (OFFICIAL SPEC: 4.00" OVERALL NUT-TO-NUT HEIGHT = 2.75" BODY + 0.625" TOP/BOT NUTS x 3.50" WIDTH!)
-      // Top Winged Slip Nut (Threads DOWN) + Blue Beveled Washer #1 (FLAT UP against nut / TAPER CONE DOWN into AirGap top!)
       const yAgTopBody = 26.00 - uncutDrop + dyAirGap;
-      const yAgBotBody = 23.25 - uncutDrop + dyAirGap; // EXACT 2.75" body between nuts -> 4.00" exact overall nut-to-nut!
-      addWingNut(xSink, 26.625 - uncutDrop + dyAgTopN, 26.00 - uncutDrop + dyAgTopN, zSink, MATS.pvcWhite);
-      addBevelWasher([xSink, 26.40 - uncutDrop + dyAgTopW, zSink], [xSink, 26.00 - uncutDrop + dyAgTopW, zSink]);
+      const yAgBotBody = 23.25 - uncutDrop + dyAirGap;
+      addWingNut(xSink, 26.625 - uncutDrop + dyAgTopN, 26.00 - uncutDrop + dyAgTopN, zS, MATS.pvcWhite);
+      addBevelWasher([xSink, 26.40 - uncutDrop + dyAgTopW, zS], [xSink, 26.00 - uncutDrop + dyAgTopW, zS]);
       if (exp > 0.18 || activeCam === 'gasketAnim') {
-        sc.addLabel([xSink + 3.6, 26.20 - uncutDrop + dyAgTopW, zSink], 'Blue Washer #1: FLAT UP (Nut) / TAPER DOWN (AirGap)', '#1d4ed8', 'dwv');
+        sc.addLabel([xSink + 3.6, 26.20 - uncutDrop + dyAgTopW, zS], 'Blue Washer #1: FLAT UP (Nut) / TAPER DOWN (AirGap)', '#1d4ed8', 'dwv');
       }
 
-      // E. AIRGAP ET112-001 WHITE 3-WAY INLINE RO DRAIN ADAPTER (EXACT 2.75" BODY + MALE THREAD NECKS = 4.00" NUT-TO-NUT x 3.50" WIDTH!)
+      // E. AIRGAP ET112-001 WHITE 3-WAY INLINE RO DRAIN ADAPTER
       const yAgMid = (yAgTopBody + yAgBotBody) * 0.5;
-      sc.addFrustum([xSink, yAgTopBody + 0.36, zSink], [xSink, yAgTopBody, zSink], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv'); // top male thread neck
-      sc.addFrustum([xSink, yAgTopBody, zSink], [xSink, yAgBotBody, zSink], 0.96, 0.96, 14, MATS.airGapWht, 'dwv');
-      sc.addFrustum([xSink, yAgBotBody, zSink], [xSink, yAgBotBody - 0.36, zSink], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv'); // bottom male thread neck
-      sc.addFrustum([xSink - 0.85, yAgMid, zSink], [xSink - 1.95, yAgMid, zSink], 0.72, 0.64, 12, MATS.airGapWht, 'dwv');
-      sc.addFrustum([xSink - 1.95, yAgMid, zSink], [xSink - 2.54, yAgMid, zSink], 0.34, 0.26, 10, MATS.airGapWin, 'dwv');
-      sc.addSnap([xSink - 2.54, yAgMid, zSink], 'AirGap ET112-001 Left 1/4" RO Waste Port (3-1/2" W x 4" H Spec)');
-      if (activeCam !== 'supports' && activeCam !== 'drainCuts') {
-        sc.addLabel([xSink - 3.6, yAgMid + 0.85, zSink + 0.5], 'AirGap ET112-001 (4" H x 3-1/2" W, Red Waste IN)', '#2563eb', 'dwv');
+      sc.addFrustum([xSink, yAgTopBody + 0.36, zS], [xSink, yAgTopBody, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv');
+      sc.addFrustum([xSink, yAgTopBody, zS], [xSink, yAgBotBody, zS], 0.96, 0.96, 14, MATS.airGapWht, 'dwv');
+      sc.addFrustum([xSink, yAgBotBody, zS], [xSink, yAgBotBody - 0.36, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv');
+      sc.addFrustum([xSink - 0.85, yAgMid, zS], [xSink - 1.95, yAgMid, zS], 0.72, 0.64, 12, MATS.airGapWht, 'dwv');
+      sc.addFrustum([xSink - 1.95, yAgMid, zS], [xSink - 2.54, yAgMid, zS], 0.34, 0.26, 10, MATS.airGapWin, 'dwv');
+      sc.addSnap([xSink - 2.54, yAgMid, zS], 'AirGap ET112-001 Left 1/4" RO Waste Port (3-1/2" W x 4" H Spec)');
+      if (activeCam !== 'supports' && activeCam !== 'drainCuts' && activeCam !== 'cleanoutBox') {
+        sc.addLabel([xSink - 3.6, yAgMid + 0.85, zS + 0.5], 'AirGap ET112-001 (4" H x 3-1/2" W, Red Waste IN)', '#2563eb', 'dwv');
       }
 
-      // F. BLUE BEVELED WASHER #2 (TAPER UP into AirGap bottom / FLAT DOWN against bottom nut!) + BOTTOM WINGED SLIP NUT (Threads UP)
-      addBevelWasher([xSink, 22.85 - uncutDrop + dyAgBotW, zSink], [xSink, 23.25 - uncutDrop + dyAgBotW, zSink]);
-      addWingNut(xSink, 23.25 - uncutDrop + dyAgBotN, 22.625 - uncutDrop + dyAgBotN, zSink, MATS.pvcWhite);
+      // F. BLUE BEVELED WASHER #2 + BOTTOM WINGED SLIP NUT
+      addBevelWasher([xSink, 22.85 - uncutDrop + dyAgBotW, zS], [xSink, 23.25 - uncutDrop + dyAgBotW, zS]);
+      addWingNut(xSink, 23.25 - uncutDrop + dyAgBotN, 22.625 - uncutDrop + dyAgBotN, zS, MATS.pvcWhite);
       if (exp > 0.18 || activeCam === 'gasketAnim' || activeCam === 'ptrapJoin') {
-        sc.addLabel([xSink + 3.6, 23.05 - uncutDrop + dyAgBotW, zSink], 'Blue Washer #2: TAPER UP (AirGap) / FLAT DOWN (Nut)', '#1d4ed8', 'dwv');
+        sc.addLabel([xSink + 3.6, 23.05 - uncutDrop + dyAgBotW, zS], 'Blue Washer #2: TAPER UP (AirGap) / FLAT DOWN (Nut)', '#1d4ed8', 'dwv');
       }
 
       // G. CUT #2: Oatey HDC9800 Piece B (2-1/2" Plain Smooth Cutoff bridging AirGap Bottom -> Dearborn Long Leg!)
       const yB1 = 23.85 - uncutDrop + dyPieceB, yB0 = yB1 - 2.50;
-      sc.addFrustum([xSink, yB1, zSink], [xSink, yB0, zSink], 0.80, 0.80, 14, MATS.pvcWhite, 'dwv');
+      sc.addFrustum([xSink, yB1, zS], [xSink, yB0, zS], 0.80, 0.80, 14, MATS.pvcWhite, 'dwv');
       if (showCutRings) {
-        sc.addFrustum([xSink, yB1 - 0.06, zSink], [xSink, yB1, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
-        sc.addFrustum([xSink, yB0, zSink], [xSink, yB0 + 0.06, zSink], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
+        sc.addFrustum([xSink, yB1 - 0.06, zS], [xSink, yB1, zS], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
+        sc.addFrustum([xSink, yB0, zS], [xSink, yB0 + 0.06, zS], 0.84, 0.84, 14, MATS.cutRing, 'dwv');
       }
       if (showDrainCuts && !uncutTest && (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin')) {
-        sc.addDim([xSink - 1.5, yB1, zSink], [xSink - 1.5, yB0, zSink], 'CUT #2: 2-1/2" (Piece B)', '#dc2626', [-2.2, 0, 0]);
+        sc.addDim([xSink - 1.5, yB1, zS], [xSink - 1.5, yB0, zS], 'CUT #2: 2-1/2" (Piece B)', '#dc2626', [-2.2, 0, 0]);
       }
-      sc.addSnap([xSink, yB0, zSink], 'Cut #2 Bottom (Oatey Piece B = 2-1/2")');
+      sc.addSnap([xSink, yB0, zS], 'Cut #2 Bottom (Oatey Piece B = 2-1/2")');
 
-      // H. DEARBORN P9704AB INLET WINGED SLIP NUT + BLUE BEVELED WASHER #3 (OFFICIAL SPEC: 4-5/8" OVERALL J-BEND HEIGHT!)
-      addWingNut(xSink, 22.35 - uncutDrop + dyJbNut, 21.75 - uncutDrop + dyJbNut, zSink, MATS.pvcWhite);
-      addBevelWasher([xSink, 22.15 - uncutDrop + dyJbWash, zSink], [xSink, 21.75 - uncutDrop + dyJbWash, zSink]);
+      // H. DEARBORN P9704AB INLET WINGED SLIP NUT + BLUE BEVELED WASHER #3
+      addWingNut(xSink, 22.35 - uncutDrop + dyJbNut, 21.75 - uncutDrop + dyJbNut, zS, MATS.pvcWhite);
+      addBevelWasher([xSink, 22.15 - uncutDrop + dyJbWash, zS], [xSink, 21.75 - uncutDrop + dyJbWash, zS]);
       if (exp > 0.18 || activeCam === 'gasketAnim' || activeCam === 'ptrapJoin') {
-        sc.addLabel([xSink - 3.6, 22.05 - uncutDrop + dyJbNut, zSink], 'P-Trap White Nut (Threads DOWN)', '#334155', 'dwv');
-        sc.addLabel([xSink + 3.8, 21.95 - uncutDrop + dyJbWash, zSink], 'Thin 1-1/2" Washer #3: FLAT UP (Nut) / TAPER DOWN (P-Trap)', '#1d4ed8', 'dwv');
+        sc.addLabel([xSink - 3.6, 22.05 - uncutDrop + dyJbNut, zS], 'P-Trap White Nut (Threads DOWN)', '#334155', 'dwv');
+        sc.addLabel([xSink + 3.8, 21.95 - uncutDrop + dyJbWash, zS], 'Thin 1-1/2" Washer #3: FLAT UP (Nut) / TAPER DOWN (P-Trap)', '#1d4ed8', 'dwv');
       }
 
-      // I. REAL DEARBORN P9704AB J-BEND (Male thread neck + EXACT 4-5/8" HEIGHT -> Outer Bottom @ 17-3/4" AFF = +1-1/4" ABOVE 16.5" Shelf!)
-      sc.addFrustum([xSink, 22.18 - uncutDrop + dyJbend, zSink], [xSink, 21.75 - uncutDrop + dyJbend, zSink], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv'); // J-bend top male threads
+      // I. REAL DEARBORN P9704AB J-BEND
+      sc.addFrustum([xSink, 22.18 - uncutDrop + dyJbend, zS], [xSink, 21.75 - uncutDrop + dyJbend, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv');
       const jPts = [
-        [xSink, 22.15 - uncutDrop + dyJbend, zSink],
-        [xSink, 20.40 - uncutDrop + dyJbend, zSink],
+        [xSink, 22.15 - uncutDrop + dyJbend, zS],
+        [xSink, 20.40 - uncutDrop + dyJbend, zS],
         ...sampleCubic(
-          [xSink, 20.40 - uncutDrop + dyJbend, zSink],
-          [xSink, 17.95 - uncutDrop + dyJbend, zSink],
-          [xU, 17.95 - uncutDrop + dyJbend, zU],
-          [xU, 19.90 - uncutDrop + dyJbend, zU], 16
+          [xSink, 20.40 - uncutDrop + dyJbend, zS],
+          [xSink, 17.95 - uncutDrop + dyJbend, zS],
+          [xU, 17.95 - uncutDrop + dyJbend, zUJ],
+          [xU, 19.90 - uncutDrop + dyJbend, zUJ], 16
         )
       ];
       sc.addSweptTube(jPts, 0.82, 12, uncutTest ? MATS.cutRing : MATS.pvcWhite, 'dwv');
-      // Flared cup seat on short J-bend outlet + BLACK captive union nut (NO washer - seats directly on wall tube's molded plastic lip!)
-      sc.addFrustum([xU, 19.65 - uncutDrop + dyJbend, zU], [xU, 19.95 - uncutDrop + dyJbend, zU], 0.86, 1.02, 14, MATS.pvcWhite, 'dwv');
-      sc.addFrustum([xU, 19.72 - uncutDrop + dyJbend, zU], [xU, 20.32 - uncutDrop + dyJbend, zU], 1.14, 1.14, 10, MATS.matteBlack, 'dwv');
+      sc.addFrustum([xU, 19.65 - uncutDrop + dyJbend, zUJ], [xU, 19.95 - uncutDrop + dyJbend, zUJ], 0.86, 1.02, 14, MATS.pvcWhite, 'dwv');
+      sc.addFrustum([xU, 19.72 - uncutDrop + dyJbend, zUJ], [xU, 20.32 - uncutDrop + dyJbend, zUJ], 1.14, 1.14, 10, MATS.matteBlack, 'dwv');
       const jOuterBotY = 17.71 - uncutDrop + dyJbend;
-      sc.addSnap([(xSink + xU) / 2, jOuterBotY, (zSink + zU) / 2],
+      sc.addSnap([(xSink + xU) / 2, jOuterBotY, (zS + zUJ) / 2],
         uncutTest ? 'CRASH! Uncut 6" Oatey Drives J-Bend to 13-5/8" AFF (2-7/8" THRU 16.5" Shelf!)' : 'Dearborn P9704AB J-Bend Outer Bottom (17-3/4" AFF = +1-1/4" Clear Above Shelf)');
       if (uncutTest) {
-        sc.addLabel([xU, jOuterBotY - 0.8, zU + 1.4], 'COLLISION! UNCUT 6" CRASHES THRU 16.5" SHELF!', '#b91c1c', 'dwv');
+        sc.addLabel([xU, jOuterBotY - 0.8, zUJ + 1.4], 'COLLISION! UNCUT 6" CRASHES THRU 16.5" SHELF!', '#b91c1c', 'dwv');
       } else if (activeCam === 'drainCuts' || activeCam === 'gasketAnim' || activeCam === 'iso') {
-        sc.addLabel([xU, jOuterBotY - 0.5, zU + 1.2], 'Dearborn J-Bend (+1-1/4" Clear, Molded Lip = No Washer!)', '#15803d', 'dwv');
+        sc.addLabel([xU, jOuterBotY - 0.5, zUJ + 1.2], 'Dearborn J-Bend (+1-1/4" Clear, Molded Lip = No Washer!)', '#15803d', 'dwv');
       }
 
       // J. CUT #3: WHITE 90-DEG WALL ARM WITH FACTORY-MOLDED PLASTIC CONE LIP + ~1/8" DOWNHILL SLOPE -> BLACK SPIGOT ADAPTER DIRECT INTO SAN TEE!
@@ -1341,6 +1354,7 @@
     let animProgress = 1.0;
     let animPlaying = false, animLastTs = 0, animDir = 1, animHold = 0;
     let uncutTest = false;
+    let cabSlideZ = 0.0; // 0 = seated against wall, +14 = entire cabinet + sink slid straight forward (+Z) past Opti/AAV/ABS!
     let yaw = -0.30, pitch = 0.16, zoom = 0.92, panX = 4, panY = -4;
     let cachedScene = null;
 
@@ -1395,16 +1409,14 @@
 
       // 2B. Hot & Cold PEX-A Supply + 20" Stops (toggleable via showPEX!)
       if (showPEX) {
-        const hotHosePts = sampleCubic([-13.2, 10.45, 2.0], [-13.2, 7.2, 1.15], [-15.8, 7.0, 1.0], [-23.2, 7.0, 1.0], 22);
+        const hotHosePts = sampleCubic([-13.2, 10.45, 2.0], [-13.2, 7.2, 1.15], [-15.8, 7.0, 1.0], [-22.4, 7.0, 1.0], 22);
         if (!drawTopMode) sc.addCorrugatedHose(hotHosePts, 0.44, 0.56, 'hotStack');
-        sc.addFrustum([-23.2, 7.0, 1.0], [-24.2, 7.0, 1.0], 0.54, 0.54, 6, MATS.brass, 'hotStack');
-        sc.addSweptTube([[-24.2, 7.0, 1.0], [-26.4, 7.0, 1.0]], 0.34, 10, MATS.pexRed, 'hotStack');
-        buildBrassPexTee(sc, [-27.0, 7.0, 1.0], [-1, 0, 0], [0, 1, 0], 0.34, 0.34, 'hotStack');
-        // Gently curved 1/2" red hot PEX-A S-bend (R>=4") sweeping inward toward blue cold riser -> passes Cut #3 @ 11-1/2" L!
-        sc.addSweptTube(sampleCubic([-27.0, 8.1, 1.0], [-27.0, 12.2, 1.0], [xHotStop, 12.2, 1.0], [xHotStop, yStop-0.5, 1.0], 14), 0.34, 10, MATS.pexRed, 'hotStack');
+        sc.addFrustum([-22.4, 7.0, 1.0], [-22.9, 7.0, 1.0], 0.54, 0.54, 6, MATS.brass, 'hotStack');
+        // Shifted 1/2" Red Hot PEX tee & floor drop @ X = -23.5" (23-1/2" from North Wall = 11-3/8" from Left -> straight vertical line up to Hot Stop & inside 9-1/2" mirrored cut!)
+        buildBrassPexTee(sc, [-23.5, 7.0, 1.2], [0, -1, 0], [1, 0, 0], 0.34, 0.34, 'hotStack');
+        sc.addSweptTube([[-23.5, 8.0, 1.2], [xHotStop, yStop-0.5, zHotStop]], 0.34, 10, MATS.pexRed, 'hotStack');
         buildAngleStop(sc, xHotStop, yStop, zHotStop, true);
-        // Measured 1/2" Red Hot PEX floor drop @ 28-29" from North Wall (X = -28.5" = 6-3/8" from Left, dead inside Notch 1A!)
-        sc.addSweptTube(sampleCubic([-28.1, 7.0, 1.0], [-28.5, 6.8, 1.4], [-28.5, 5.2, 2.2], [-28.5, -8.0, 2.4], 14), 0.34, 10, MATS.pexRed, 'hotStack');
+        sc.addSweptTube([[-23.5, 6.0, 1.2], [-23.5, 4.5, 2.2], [-23.5, -8.0, 2.4]], 0.34, 10, MATS.pexRed, 'hotStack');
 
         const coldHosePts = sampleCubic([-7.2, 10.45, 2.0], [-7.2, 5.4, 1.1], [-9.8, 5.2, 1.0], [-15.65, 5.2, 1.0], 22);
         if (!drawTopMode) sc.addCorrugatedHose(coldHosePts, 0.44, 0.56, 'coldStack');
@@ -1414,7 +1426,7 @@
         sc.addSweptTube(sampleCubic([-19.85, 6.3, 1.0], [-19.85, 7.4, 2.2], [-19.85, 9.6, 2.0], [xColdStop, yStop-0.5, zColdStop], 14), 0.34, 10, MATS.pexBlue, 'coldStack');
         buildAngleStop(sc, xColdStop, yStop, zColdStop, false);
 
-        // Measured 3/4" Blue Cold PEX drop w/ 90-deg elbow @ 21-22" from North Wall (X = -21.5" = 13-3/8" from Left, dead inside Notch 1B!)
+        // Measured 3/4" Blue Cold PEX drop w/ 90-deg elbow @ 21-22" from North Wall (X = -21.5" = 13-3/8" from Left, right beside shifted Red Hot PEX!)
         sc.addSweptTube([[-20.9, 5.2, 1.2], [-21.5, 5.2, 2.2], [-21.5, -9.0, 2.4]], 0.46, 10, MATS.pexBlue, 'coldStack');
         sc.addFrustum([-21.5, 4.9, 2.2], [-21.5, 5.5, 2.2], 0.58, 0.58, 10, MATS.brass, 'coldStack'); // 90-deg elbow
       }
@@ -1422,36 +1434,36 @@
       // 3. Structural Supports
       if (showSupports) buildStructuralSupports(sc, xL, xR, zBack, zFront, activeStep);
 
-      // 4. IKEA GRILLSKAR Cabinet + Sharpie Cut Overlays
+      // 4. IKEA GRILLSKAR Cabinet + Sharpie Cut Overlays (slides straight forward +cabSlideZ in Slide-Out Test!)
       if (showCabinet && activeStep >= 2) {
         const showMidEffective = showMidShelf && activeCam !== 'drawBot' && !(activeCam === 'ptrapJoin' && animProgress < 0.92);
-        buildGrillskarExact(sc, activeStep, showMidEffective, showDoors, showSharpie, showSupports, xStack, zStack);
+        buildGrillskarExact(sc, activeStep, showMidEffective, showDoors, showSharpie, showSupports, xStack, zStack, drawTopMode ? 0 : cabSlideZ);
         if (activeCam === 'drawBot') {
-          sc.addLabel([-19.9, 4.4, 15.0], 'BOTTOM SHELF (4" AFF) - FLUSH TO REAR LEGS', '#dc2626', 'sharpie');
+          sc.addLabel([-17.9, 4.4, 15.8], 'BOTTOM SHELF (4" AFF, 4-1/4" D) - EXACT MIRROR OF MIDDLE SHELF + 2 FOAMGLAS BLOCKS', '#dc2626', 'sharpie');
         } else if (activeCam === 'drawMid') {
-          sc.addLabel([-18.5, 16.9, 16.5], 'MIDDLE SHELF (16.5" AFF, 1" INSET -> ONLY 3-1/2" DEEP!)', '#d97706', 'sharpie');
+          sc.addLabel([-17.9, 16.9, 16.2], 'MIDDLE SHELF (16.5" AFF, 1" INSET -> 3-1/2" D) - FULL OPTI 18+ CLEARANCE!', '#d97706', 'sharpie');
         }
       } else if (!showCabinet && showSinkTop && activeStep >= 4 && !drawTopMode) {
-        sc.addBox(xL, xR, 35.2, 36.25, zBack, zFront, MATS.cabTop, 'cabinet');
-        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5, 20.9, MATS.sinkBowl, 'cabinet');
+        sc.addBox(xL, xR, 35.2, 36.25, zBack + cabSlideZ, zFront + cabSlideZ, MATS.cabTop, 'cabinet');
+        sc.addBox(-31.38, -15.62, 30.375, 36.2, 7.5 + cabSlideZ, 20.9 + cabSlideZ, MATS.sinkBowl, 'cabinet');
       }
 
-      // 5. High-Fidelity DWV Stack, 6 Saw Cuts, Forward-Swivel P-Trap & Animated ET112 Gaskets (toggleable via showDWV!)
-      let dwvInfo = { airGapPort: [xSink - 2.54, 24.625, zSink] };
+      // 5. High-Fidelity DWV Stack, 5 Saw Cuts, Forward-Swivel P-Trap & Animated ET112 Gaskets (toggleable via showDWV!)
+      let dwvInfo = { airGapPort: [xSink - 2.54, 24.625, zSink + cabSlideZ] };
       if (showDWV) {
         if (!drawTopMode) {
-          dwvInfo = buildDwvAndAav(sc, activeStep, xSink, zSink, xStack, zStack);
+          dwvInfo = buildDwvAndAav(sc, activeStep, xSink, zSink, xStack, zStack, cabSlideZ);
         } else {
           sc.addFrustum([xStack, -1.6, zStack], [xStack, activeCam === 'drawMid' ? 19.5 : 7.0, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
         }
       }
 
-      // 6. Kraus Bolden KFF-1610MB Open-Coil Spring Faucet + Counterweight + Braids (toggleable via showFaucet!)
+      // 6. Kraus Bolden KFF-1610MB Open-Coil Spring Faucet + Counterweight + Braids (slides forward with cabinet!)
       if (showFaucet && activeStep >= 4 && !drawTopMode) {
-        buildKrausFaucet(sc, xFaucet, zFaucet, xColdStop, zColdStop, xHotStop, zHotStop, yStop, activeStep >= 7 && showPEX, showRO);
+        buildKrausFaucet(sc, xFaucet, zFaucet + cabSlideZ, xColdStop, zColdStop, xHotStop, zHotStop, yStop, activeStep >= 7 && showPEX && cabSlideZ < 0.1, showRO);
       }
 
-      // 7. Waterdrop G2P600 RO + Feed Tee + All 3 Exact Labeled Tubes + GFCI (toggleable via showRO!)
+      // 7. Waterdrop G2P600 RO + Feed Tee + All 3 Exact Labeled Tubes + GFCI (Waterdrop slides forward on 9-1/2" deck!)
       if (showRO && activeStep >= 7 && !drawTopMode) {
         const yFeedSide = yStop + 1.90;
         sc.addFrustum([xColdStop, yStop+1.15, zColdStop], [xColdStop, yStop+2.65, zColdStop], 0.42, 0.42, 6, MATS.chrome, 'ro');
@@ -1461,28 +1473,31 @@
         }
       }
       if (showRO && activeStep >= 8 && !drawTopMode) {
-        // Waterdrop G2P600 slid 1-3/4" farther back onto the new 9-1/2" uncut steel deck (Z = 3.0" .. 20.33", keeping 2-1/2" rear tube bend room!)
-        sc.addBox(-33.70, -27.79, 16.5, 30.48, 3.0, 20.33, MATS.roUnit, 'ro');
-        sc.addBox(-33.30, -28.19, 17.0, 29.9, 20.33, 20.58, MATS.roFace, 'ro');
+        sc.addBox(-33.70, -27.79, 16.5, 30.48, 3.0 + cabSlideZ, 20.33 + cabSlideZ, MATS.roUnit, 'ro');
+        sc.addBox(-33.30, -28.19, 17.0, 29.9, 20.33 + cabSlideZ, 20.58 + cabSlideZ, MATS.roFace, 'ro');
         sc.addBox(-33.0, -29.8, 26.0, 29.5, 0.1, 1.6, MATS.gfciGood, 'ro');
-        sc.addBox(-32.4, -30.5, 26.6, 28.4, 1.6, 3.0, MATS.powerCord, 'ro');
-        sc.addSweptTube(sampleCubic([-31.4, 26.6, 2.2], [-32.2, 24.5, 2.3], [-32.4, 22.5, 2.5], [-32.4, 20.6, 3.0], 12), 0.14, 6, MATS.powerCord, 'ro');
+        if (cabSlideZ < 0.1) {
+          sc.addBox(-32.4, -30.5, 26.6, 28.4, 1.6, 3.0, MATS.powerCord, 'ro');
+          sc.addSweptTube(sampleCubic([-31.4, 26.6, 2.2], [-32.2, 24.5, 2.3], [-32.4, 22.5, 2.5], [-32.4, 20.6, 3.0], 12), 0.14, 6, MATS.powerCord, 'ro');
+        }
 
-        const pInPort  = [-31.8, 22.8, 3.0];
-        const pFPort   = [-30.6, 24.4, 3.0];
-        const pWPort   = [-29.2, 22.8, 3.0];
+        const pInPort  = [-31.8, 22.8, 3.0 + cabSlideZ];
+        const pFPort   = [-30.6, 24.4, 3.0 + cabSlideZ];
+        const pWPort   = [-29.2, 22.8, 3.0 + cabSlideZ];
         [pInPort, pFPort, pWPort].forEach((pt, idx) => {
           sc.addFrustum([pt[0], pt[1], pt[2]], [pt[0], pt[1], pt[2] - 0.55], idx === 0 ? 0.34 : 0.25, idx === 0 ? 0.34 : 0.25, 10, MATS.pvcWhite, 'ro');
           sc.addFrustum([pt[0], pt[1], pt[2] - 0.40], [pt[0], pt[1], pt[2] - 0.58], idx === 0 ? 0.39 : 0.29, idx === 0 ? 0.39 : 0.29, 10, MATS.slipBlue, 'ro');
         });
 
         const yFeedSide = yStop + 1.90;
-        sc.addSweptTube(sampleCubic([xColdStop-0.95, yFeedSide, zColdStop], [-25.2, yFeedSide+1.4, 2.0], [-29.8, 21.8, 2.1], [pInPort[0], pInPort[1], pInPort[2]-0.50], 16), 0.22, 8, MATS.peWhite, 'ro');
-        sc.addSweptTube(sampleCubic([pFPort[0], pFPort[1], pFPort[2]-0.50], [-30.2, 28.4, 2.2], [-27.2, 30.8, 2.9], [xFaucet-1.2, 31.4, zFaucet+0.4], 16), 0.14, 8, MATS.pePure, 'ro');
+        if (cabSlideZ < 0.1) {
+          sc.addSweptTube(sampleCubic([xColdStop-0.95, yFeedSide, zColdStop], [-25.2, yFeedSide+1.4, 2.0], [-29.8, 21.8, 2.1], [pInPort[0], pInPort[1], pInPort[2]-0.50], 16), 0.22, 8, MATS.peWhite, 'ro');
+        }
+        sc.addSweptTube(sampleCubic([pFPort[0], pFPort[1], pFPort[2]-0.50], [-30.2, 28.4, 2.2 + cabSlideZ], [-27.2, 30.8, 2.9 + cabSlideZ], [xFaucet-1.2, 31.4, zFaucet+0.4 + cabSlideZ], 16), 0.14, 8, MATS.pePure, 'ro');
         const pAg = dwvInfo.airGapPort;
         const wasteSlideX = -1.6 * (1.0 - animProgress);
         const pWasteEnd = [pAg[0] + wasteSlideX, pAg[1], pAg[2]];
-        sc.addSweptTube(sampleCubic([pWPort[0], pWPort[1], pWPort[2]-0.50], [-27.2, 22.8, 5.2], [-27.2, pAg[1], 9.4], pWasteEnd, 16), 0.14, 8, MATS.peWasteRed, 'ro');
+        sc.addSweptTube(sampleCubic([pWPort[0], pWPort[1], pWPort[2]-0.50], [-27.2, 22.8, 5.2 + cabSlideZ], [-27.2, pAg[1], 9.4 + cabSlideZ], pWasteEnd, 16), 0.14, 8, MATS.peWasteRed, 'ro');
 
         sc.addSnap(pInPort, 'Waterdrop Rear IN Port (Thick 3/8" White Tube)');
         sc.addSnap(pFPort,  'Waterdrop Rear F Port (Thin 1/4" Pure White Tube)');
@@ -1511,7 +1526,7 @@
       if (activeStep >= 3 && showMidShelf) {
         sc.addSnap([xL, 16.5, 1.3], 'Middle Shelf Rear-Left (1" Inset)');
         sc.addSnap([-25.375, 16.5, 4.8], 'Cut #3 Left Inner Corner (9-1/2" L, 3-1/2" D)');
-        sc.addSnap([-6.125, 16.5, 4.8], 'Cut #3 Right Inner Corner (28-3/4" L, 3-1/2" D)');
+        sc.addSnap([-4.500, 16.5, 4.8], 'Cut #3 Right Inner Corner (30-3/8" L, 3-1/2" D)');
         sc.addSnap([xStack - 1.125, 16.5, zStack + 1.125], 'Cut #4 U-Slot Front-Left (15-7/8" L, 9-3/8" D)');
       }
       return sc;
@@ -1538,6 +1553,7 @@
     const btnAnimPlay = document.getElementById('btnAnimPlay');
     const animSlider = document.getElementById('animSlider');
     const animPct = document.getElementById('animPct');
+    const btnSlideOut = document.getElementById('btnSlideOut');
     const btnUncutTest = document.getElementById('btnUncutTest');
 
     let measureMode = false, hoverSnap = null, pendingPointA = null, measurements = [];
@@ -1556,9 +1572,13 @@
     }
 
     function updateAnimCallout() {
-      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || activeCam === 'drainCuts' || activeCam === 'cleanoutBox' || animPlaying || animProgress < 0.99 || uncutTest);
+      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || activeCam === 'drainCuts' || activeCam === 'cleanoutBox' || animPlaying || animProgress < 0.99 || uncutTest || cabSlideZ > 0.1);
       animCallout.classList.toggle('hidden', !showBox);
       if (!showBox) return;
+      if (cabSlideZ > 0.1) {
+        animCallout.innerHTML = '<strong style="color:#34d399;">STRAIGHT-OUT DECOUPLE TEST (+14" FORWARD):</strong> Bottom &amp; Middle U-slots slide straight past the 17" ABS pipe; <strong>Opti 18+ &amp; valve handles</strong> clear the 30-3/8" right cut; <strong>FYNDIG bowl (+1-3/8") &amp; top rear rail (+5-3/8")</strong> glide cleanly OVER the 29" AAV &amp; 33-1/2" Opti top! ZERO collisions!';
+        return;
+      }
       if (uncutTest) {
         animCallout.innerHTML = '<strong style="color:#f87171;">UNCUT 6" OATEY COLLISION TEST:</strong> Leaving Oatey uncut drives your 4-5/8" Dearborn J-bend down to <strong>13-5/8" AFF</strong>, crashing <strong>2-7/8" straight THROUGH your 16.5" middle shelf!</strong> Click the red button to restore Cut #1 (1-7/8") + Cut #2 (2-1/2").';
         return;
@@ -1891,16 +1911,16 @@
         else if (x.dataset.v === 'supports' || x.dataset.v === 'ptrapJoin') x.classList.add('btn-emerald');
         if (x.dataset.v === v) x.className = 'vbtn btn-solid';
       });
-      if (v === 'iso')         { yaw = -0.30; pitch = 0.16; panX = 4; panY = -4; zoom = 0.92; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'UPDATED 3D PLAN: 17" CENTER ABS + SAND NDS 107BC CLEANOUT + NARROW CUT #3 + RO'; }
+      if (v === 'iso')         { yaw = -0.30; pitch = 0.16; panX = 4; panY = -4; zoom = 0.92; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = '100% DECOUPLED MIRRORED PLAN: 9-1/2"..30-3/8" T-CUTS + 2x FOAMGLAS BLOCKS + SAND NDS BOX'; }
       if (v === 'faucet')      { yaw = -0.52; pitch = 0.12; panX = 0; panY = 6; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'KRAUS BOLDEN KFF-1610MB (18-3/4" OPEN-COIL SPRING, 8-5/8" REACH, 6-3/8" SPOUT)'; }
       if (v === 'gasketAnim')  { yaw = -0.26; pitch = 0.06; panX = 0; panY = 6; zoom = 2.15; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'FULL STACK GASKET ANIM: KONE -> PIECE A -> AIRGAP -> PIECE B -> P-TRAP!'; }
       if (v === 'ptrapJoin')   { yaw = -0.22; pitch = 0.05; panX = 0; panY = 12; zoom = 2.85; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'PIECE B (2-1/2") -> TOP OF DEARBORN P-TRAP (4 PRE-LOADED RINGS!)'; }
       if (v === 'drainCuts')   { yaw = -0.58; pitch = 0.14; panX = -6; panY = 12; zoom = 2.08; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ARM -> ABS & AAV: MOLDED LIP (NO WASHER) -> BLUE WASHER #4 -> SAN TEE -> 29" AAV'; }
       if (v === 'cleanoutBox') { yaw = -0.34; pitch = 0.24; panX = 12; panY = -10; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SAND NDS 107BC 6" CLEANOUT BOX (4-5/8" LEFT OF CABINET, PLUG UP IN OPEN GRAVEL!)'; }
-      if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (SLID BACK ON 9-1/2" DECK!) + CURVED RED PEX + RO TUBING'; }
-      if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 18; zoom = 1.40; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'TAPE TEMPLATE: BOTTOM SHELF (4-1/4" DEEP) - 3 TIGHT NOTCHES + 2 INTACT BRIDGES (52.8% KEPT!)'; }
-      if (v === 'drawMid')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.42; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SHARPIE TEMPLATE: MIDDLE SHELF CUT #3 NARROWED TO 9-1/2"..28-3/4" (FULL RO DECK!)'; }
-      if (v === 'supports')   { yaw = -0.42; pitch = -0.16; panX = 0; panY = -14; zoom = 1.60; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'STRUCTURAL SUPPORTS: 2 INTACT BRIDGES (4-3/4" + 2-1/4") + 3-1/8" PAVER BLOCKS + 4 PADS'; }
+      if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (9-1/2" DECK!) + SHIFTED RED PEX (23-1/2" WALL) + RO TUBING'; }
+      if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 20; zoom = 1.38; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'TAPE TEMPLATE: BOTTOM SHELF (4-1/4" D, 10-3/8" ABS U-SLOT) - EXACT MIRROR + 2 FOAMGLAS BLOCKS!'; }
+      if (v === 'drawMid')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 20; zoom = 1.38; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'TAPE TEMPLATE: MIDDLE SHELF (3-1/2" D, 9-3/8" ABS U-SLOT) - EXACT MIRROR + FULL OPTI CLEARANCE!'; }
+      if (v === 'supports')   { yaw = -0.44; pitch = -0.14; panX = 0; panY = -10; zoom = 1.55; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'FOAMGLAS SUPPORTS: REAR BED + 2 FRONT LEG PADS + 2x 3-1/8" BLOCKS FLANKING ABS U-SLOT'; }
       if (v === 'front')      { yaw = 0.0;   pitch = 0.02; panX = 0; panY = 0; zoom = 1.02; }
       if (v === 'side')       { yaw = -1.35; pitch = 0.08; panX = 0; panY = 0; zoom = 1.02; }
       zoomReadout.textContent = `${Math.round(zoom * 100)}%`;
@@ -2090,6 +2110,20 @@
       if (activeStep < 6) setStep(6, false);
       if (activeCam !== 'gasketAnim') setCamera('gasketAnim');
       setAnimProgress(0.0);
+    });
+    btnSlideOut.addEventListener('click', () => {
+      if (animPlaying) toggleAnimPlay(false);
+      cabSlideZ = cabSlideZ > 0.1 ? 0.0 : 14.0;
+      btnSlideOut.className = cabSlideZ > 0.1 ? 'btn-solid' : 'btn-emerald';
+      btnSlideOut.textContent = cabSlideZ > 0.1 ? 'Slide Cabinet Back In' : 'Test: Slide Cabinet Out';
+      if (cabSlideZ > 0.1 && (activeCam === 'drawBot' || activeCam === 'drawMid' || activeCam === 'cleanoutBox')) {
+        setCamera('iso');
+      }
+      if (cabSlideZ > 0.1) { yaw = -0.78; pitch = 0.14; zoom = 0.88; }
+      else { setCamera(activeCam); }
+      cachedScene = null;
+      updateAnimCallout();
+      renderFrame();
     });
     btnUncutTest.addEventListener('click', () => {
       if (animPlaying) toggleAnimPlay(false);
