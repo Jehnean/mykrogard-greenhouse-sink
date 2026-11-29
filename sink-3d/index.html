@@ -1025,14 +1025,14 @@
         ]
       },
       {
-        num: 5, code: '5.0', title: 'ABS Stack, 4-3/4" Vent & 29" AAV',
+        num: 5, code: '5.0', title: 'ABS Coupler Extension, San Tee & AAV',
         subs: [
           {
-            code: '5.0', phase: 5, title: 'Glue Single ~19-1/4" Drop, San Tee & 29" AAV',
+            code: '5.0', phase: 5, title: 'Dry-Fit Coupler Extension, San Tee & AAV Height',
             focus: 'drainCuts', sim: null,
-            action: 'Cut #5: glue one straight ~19-1/4" ABS drop from buried 90-deg up to Charlotte San Tee (20-3/8" AFF, sweep DOWN, side hub angled ~52 deg forward-left). Cut #4: glue 4-3/4" vent stub + NIBCO female adapter -> thread RAGNAR20 AAV (top at 29" AFF).',
-            seal: 'Black ABS cement on glued hubs (zero primer). 2-3 wraps Hercules Megatape on AAV threads (NEVER glue AAV!).',
-            why: 'AAV sits +8-1/2" above the trap arm and stays 1-3/8" below the sink bowl so the cabinet still slides straight forward.'
+            action: 'Measure LIVE socket-to-socket from your vertical ABS coupler up to the Charlotte San Tee bottom hub so the San Tee side hub matches your actual dry-fitted P-trap arm height minus ~1/8" downhill slope (buried 90-deg depth varies, so never guess a fixed drop length!). Cut upper vent stub so the RAGNAR20 AAV top clears ~1-1/4" below the sink bowl (min 4" above trap arm). Mark a Sharpie alignment line before gluing.',
+            seal: 'Black ABS cement ONLY on all Black-to-Black glued hubs (zero primer). If AAV cap unscrews, wrap 2-3 turns Hercules Megatape on male threads; if one-piece RM201-A, glue lower socket only.',
+            why: 'Measuring socket-to-socket from your real coupler against your dry-fitted P-trap guarantees exact downhill slope and bowl clearance.'
           }
         ]
       },
@@ -1042,7 +1042,7 @@
           {
             code: '6.1', phase: 6, title: 'Stack KONE, Flat Washer, Piece A (1-7/8") & AirGap',
             focus: 'gasketAnim', sim: 'gasket', defaultAnim: 1.0,
-            action: 'Slide KONE dark nut UP under Piece A flange, drop YELLOW flat washer ON TOP of flange, tighten to KONE. Slide AirGap top white nut + Blue Washer #1 (FLAT UP / TAPER DOWN) onto Piece A bottom and seat into AirGap ET112 top (4" H x 3-1/2" W). Click Explode below anytime to inspect washer orientation.',
+            action: 'Slide KONE dark nut UP under Piece A flange, drop YELLOW flat washer ON TOP of flange, tighten to KONE. Slide AirGap top white nut + Blue Washer #1 (FLAT UP / TAPER DOWN) onto Piece A bottom and seat into AirGap ET112 top (4" H x 3-1/2" W). Rotate AirGap 1/4" port LEFT toward Waterdrop.',
             seal: '100% DRY slip-joints (zero glue, zero tape). Hand-tight plus 1/4 turn.',
             why: 'Trimming Oatey Piece A to 1-7/8" keeps the J-bend +1-1/4" clear above the 16.5" middle shelf.'
           },
@@ -1054,11 +1054,11 @@
             why: 'Every beveled blue washer puts its flat face against the screw nut and wedges its tapered cone INTO the fitting socket.'
           },
           {
-            code: '6.3', phase: 6, title: 'Black HUB Trap Adapter + 2" ABS Stub -> San Tee',
+            code: '6.3', phase: 6, title: '2" ABS Stub + HUB Adapter & New White Arm Cut',
             focus: 'drainCuts', sim: 'gasket', defaultAnim: 1.0,
-            action: 'Your black trap adapter is a FEMALE HUB (same wide socket as the San Tee!). 1) Cut ONE short 2" bridge stub of 1-1/2" black ABS pipe and glue it into BOTH the right side of the black trap adapter AND the San Tee side hub with BLACK ABS CEMENT ONLY. 2) Seat the white wall bend molded lip into the black union nut (NO washer). 3) Slide the white arm dry into the threaded left side of the black trap adapter with black nut + 1 THIN 1-1/2" blue washer (FLAT L / TAPER R), trimming the white arm so it stops ~1" inside the adapter (never poking into the San Tee!).',
-            seal: 'Both ends of the 2" black ABS stub (HUB adapter <-> 2" ABS stub <-> San Tee): BLACK ABS CEMENT ONLY (zero primer). White arm -> black trap adapter: ZERO GLUE (1 thin 1-1/2" blue washer DRY). Middle black union nut: ZERO WASHER.',
-            why: 'Female HUB fittings cannot glue directly together - a short 2" piece of 1-1/2" black ABS pipe (1.90" OD) bridges the two hubs while the black trap adapter steps down mechanically to 1.50" OD white tubular pipe.'
+            action: '1) Cut ONE 2" bridge stub of 1-1/2" black ABS pipe (eats 4-5/8" total from San Tee center to front of black nut) and dry-fit into BOTH the black HUB trap adapter AND San Tee side hub. 2) Seat white wall bend molded lip into black union nut (NO washer). 3) Mark white arm 1-1/4" PAST the front of the black slip nut (~4" total at 72 deg forward-right = trim ~4" off, OR ~5-3/4" to 6-1/4" if J-bend swivels forward-left), cut square with fine hacksaw, then glue black-to-black joints with BLACK ABS CEMENT.',
+            seal: 'HUB adapter <-> 2" ABS stub <-> San Tee: BLACK ABS CEMENT ONLY (zero primer). White arm -> black adapter: ZERO GLUE, 1 THIN 1-1/2" blue washer (FLAT L / TAPER R, DRY). Middle black union nut: ZERO WASHER.',
+            why: 'Adding the 2" ABS stub + female HUB adapter consumes +1-3/4" more horizontal length than a spigot adapter; marking 1-1/4" past the front nut guarantees full gasket seating without blocking the San Tee.'
           }
         ]
       },
@@ -1674,20 +1674,25 @@
         return { airGapPort: [xSink - 2.54, 24.625, zSink] };
       }
 
-      // 3. CUT #5: ONE SINGLE CLEAN STRAIGHT VERTICAL BLACK ABS DROP (~19-1/4" from San Tee -> Buried 90-deg Elbow! ZERO inside cleanout clutter!)
-      const yDropTop = 19.35 - uncutDrop, yDropBot = 0.10;
-      sc.addFrustum([xStack, yDropBot, zStack], [xStack, Math.max(yDropBot + 1.0, yDropTop), zStack], 0.95, 0.95, 12, showDrainCuts ? MATS.reuseGrn : MATS.absBlack, 'dwv');
-      sc.addFrustum([xStack, -0.15, zStack], [xStack, 0.15, zStack], 1.18, 1.18, 12, MATS.cementOrg, 'dwv');
+      // 3. VERTICAL BLACK ABS STACK WITH REAL COUPLER + LIVE-MEASURED UPPER EXTENSION TO SAN TEE
+      const yDropTop = 19.35 - uncutDrop, yDropBot = -2.0, yCoup = 15.2;
+      sc.addFrustum([xStack, yDropBot, zStack], [xStack, yCoup - 0.1, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      sc.addFrustum([xStack, yCoup - 0.85, zStack], [xStack, yCoup + 0.85, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv'); // 1-1/2" ABS coupler!
+      sc.addFrustum([xStack, yCoup - 0.92, zStack], [xStack, yCoup - 0.76, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum([xStack, yCoup + 0.76, zStack], [xStack, yCoup + 0.92, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum([xStack, yCoup + 0.1, zStack], [xStack, Math.max(yCoup + 1.2, yDropTop), zStack], 0.95, 0.95, 12, showDrainCuts ? MATS.reuseGrn : MATS.absBlack, 'dwv');
       if (showDrainCuts && !uncutTest && (activeCam === 'drainCuts' || activeStep === 5)) {
-        sc.addDim([xStack+1.4, yDropTop, zStack], [xStack+1.4, yDropBot, zStack], 'CUT #5: ~19-1/4" Single ABS Drop', '#059669', [4.2, 5.0, 0]);
+        sc.addDim([xStack+1.4, yDropTop, zStack], [xStack+1.4, yCoup + 0.1, zStack], 'Upper Extension: Measure Live Coupler -> San Tee!', '#059669', [5.0, -0.5, 0]);
+        sc.addLabel([xStack+4.2, yCoup - 1.2, zStack], '1-1/2" ABS Coupler (Glue Both Ends w/ ABS Cement)', '#334155', 'dwv');
       }
-      sc.addSnap([xStack, yDropBot, zStack], 'Buried 90-deg Vertical Hub Center (17" Center, 9-1/2" Wall)');
+      sc.addSnap([xStack, yCoup, zStack], '1-1/2" ABS Coupler Center');
+      sc.addSnap([xStack, 0.10, zStack], 'ABS Riser at Floor Level (17" Center, 9-1/2" Wall)');
 
-      // 4. Charlotte Pipe ABS004000600HD 1-1/2" San Tee (SWEEP DOWN! Centered @ ySan = 20-3/8" AFF -> ~1/8" downhill slope from P-trap!)
-      const ySan = yArm - 0.125; // Gentle 1/4"/ft downhill pitch from J-bend outlet (20.525") -> San Tee (20.40")!
+      // 4. Charlotte Pipe ABS004000600HD 1-1/2" San Tee (SWEEP DOWN! Match real dry-fit P-trap height - 1/8" slope!)
+      const ySan = yArm - 0.125;
       const pOutletBase = [xU, yArm, zU];
       const pSanCenter  = [xStack, ySan, zStack];
-      const armDir = V3.norm(V3.sub(pSanCenter, pOutletBase)); // unit vector with real downhill slope!
+      const armDir = V3.norm(V3.sub(pSanCenter, pOutletBase));
       sc.addFrustum([xStack, ySan-1.85, zStack], [xStack, ySan+1.80, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
       sc.addFrustum([xStack, ySan+1.65, zStack], [xStack, ySan+1.85, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
       sc.addFrustum([xStack, ySan-1.90, zStack], [xStack, ySan-1.70, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
@@ -1698,14 +1703,14 @@
       ], 1.08, 10, MATS.absBlack, 'dwv');
       sc.addSnap([xStack, ySan, zStack], `Charlotte San Tee Center (${toFractionInches(ySan)} AFF, Sweep DOWN)`);
 
-      // 5. CUT #4: Trim Tall Black Vent Pipe to 4-3/4" + NIBCO Female Adapter + Taped RAGNAR20 1051 AAV (29" AFF = +8-1/2" Above Arm!)
+      // 5. CUT #4: Vent Stub (Measure Live So AAV Top Clears ~1-1/4" Below Sink Bowl, Min 4" Above Arm!)
       const yV0 = ySan + 1.05, yV1 = yV0 + 4.75;
       sc.addFrustum([xStack, yV0, zStack], [xStack, yV1, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
       if (showDrainCuts && !uncutTest) {
         if (activeCam === 'drainCuts' || activeStep === 5) {
-          sc.addFrustum([xStack+2.3, yV1, zStack], [xStack+2.3, yV1+8.25, zStack], 0.92, 0.92, 12, MATS.offcutRed, 'dwv');
-          sc.addLabel([xStack+4.2, yV1+4.0, zStack], 'Trim ~8-1/4" Excess Off Tall Vent', '#dc2626', 'dwv');
-          sc.addDim([xStack-1.5, yV0, zStack], [xStack-1.5, yV1, zStack], 'CUT #4: 4-3/4" VENT', '#dc2626', [-1.8, 0, 0]);
+          sc.addFrustum([xStack+2.3, yV1, zStack], [xStack+2.3, yV1+7.2, zStack], 0.92, 0.92, 12, MATS.offcutRed, 'dwv');
+          sc.addLabel([xStack+4.6, yV1+5.6, zStack], 'Trim Excess Tall Vent (Keep AAV ~1-1/4" Under Bowl)', '#dc2626', 'dwv');
+          sc.addDim([xStack-1.5, yV0, zStack], [xStack-1.5, yV1, zStack], 'CUT #4: Vent Stub (Measure Live)', '#dc2626', [-2.2, 0, 0]);
         }
       }
       sc.addFrustum([xStack, yV1-0.75, zStack], [xStack, yV1+0.55, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
@@ -1881,7 +1886,7 @@
         sc.addFrustum(V3.add(pTubeCutEnd, V3.mul(armDir, -0.04)), V3.add(pTubeCutEnd, V3.mul(armDir, 0.04)), 0.79, 0.79, 12, MATS.cutRing, 'dwv');
       }
       if (showDrainCuts && !uncutTest && activeCam === 'drainCuts') {
-        sc.addDim(pWallTurn, pAdapterNutFace, 'CUT #3: Trim White Arm (~1-3/4" Exposed, ~1" Inside Adapter)', '#dc2626', [0, 2.2, 0.6]);
+        sc.addDim(pWallTurn, pAdapterNutFace, 'CUT #3: Mark White Arm 1-1/4" Past Nut (~4" Total @ 72 deg)', '#dc2626', [-1.0, 2.2, 0.6]);
       }
       sc.addSnap(pWallTurn, 'Cut #3 Straight Start (End of Wall Bend)');
       sc.addSnap(pAdapterNutFace, 'Black HUB Trap Adapter Front Nut Face');
