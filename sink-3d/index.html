@@ -1709,27 +1709,27 @@
 
       if (activeCam === 'cleanoutBox') {
         // Vertical cabinet left-leg reference marker at X = -34.875"
-        sc.addLine([-34.875, -8.5, zStack], [-34.875, 4.0, zStack], 'rgba(217,119,6,0.72)', 1.5, [4, 3]);
+        sc.addLine([-34.875, -8.5, zStack], [-34.875, 3.6, zStack], 'rgba(217,119,6,0.82)', 1.6, [4, 3]);
         sc.addLabel([-34.875, 4.4, zStack], 'Cabinet Left Leg', '#b45309', 'dwv');
-        // Horizontal 22" placement dim from cabinet leg -> cleanout center
-        sc.addDim([-34.875, 1.4, zStack], [xCo, 1.4, zStack], '22" Left of Cabinet (Walkway Center)', '#d97706', [0, 1.4, 0]);
-        // Exact 2" paver thickness & pipe depth dims
-        sc.addDim([xCo + 6.4, -2.00, zStack], [xCo + 6.4, 0.00, zStack], '2" Removable Paver', '#475569', [3.8, 0.3, 0]);
-        sc.addDim([xCo + 6.4, yPipeTop, zStack], [xCo + 6.4, 0.00, zStack], 'Pipe Top: -6" Below Floor', '#0284c7', [5.0, -0.6, 0]);
-        // Box height & arch clearance dims on left side
-        sc.addDim([xCo - 4.2, yBoxBot, zStack], [xCo - 4.2, yBoxTop, zStack],
+        // Horizontal 22" placement dim from cabinet leg -> cleanout center (cleanly below top status pill!)
+        sc.addDim([-34.875, 1.5, zStack], [xCo, 1.5, zStack], '22" Left of Cabinet (Walkway Center)', '#d97706', [1.5, 1.0, 0]);
+        // Exact 2" paver thickness & pipe depth dims (right of paver)
+        sc.addDim([xCo + 6.4, -2.00, zStack], [xCo + 6.4, 0.00, zStack], '2" Removable Paver', '#475569', [4.5, 0.4, 0]);
+        sc.addDim([xCo + 6.4, yPipeTop, zStack], [xCo + 6.4, 0.00, zStack], 'Pipe Top: -6" Below Floor', '#0284c7', [5.6, -1.0, 0]);
+        // Box height (outer line) & arch clearance (inner line) - cleanly separated on left side!
+        sc.addDim([xCo - 5.2, yBoxBot, zStack], [xCo - 5.2, yBoxTop, zStack],
           boxCrash ? 'UNCUT 9" Box (2-7/8" Stock Arch)' : 'Trimmed 6-1/4" H (Cut 2-3/4" Off Bottom!)',
-          boxCrash ? '#dc2626' : '#059669', [-5.8, -0.4, 0]);
-        sc.addDim([xCo - 4.2, yBoxBot, zStack], [xCo - 4.2, yArchTop, zStack],
+          boxCrash ? '#dc2626' : '#059669', [-5.8, 1.2, 0]);
+        sc.addDim([xCo - 3.9, yBoxBot, zStack], [xCo - 3.9, yArchTop, zStack],
           boxCrash ? 'Stock Arch ~2-7/8" + 1/4" Strap' : 'Open U-Notch: 2-3/4" W x 2-7/8" H',
-          '#d97706', [-6.0, -1.8, 0]);
-        // Status banner label right above paver/lid
+          '#d97706', [-6.4, -2.0, 0]);
+        // Status banner label cleanly above the 22" bar (zero overlap!)
         if (boxCrash) {
-          sc.addLabel([xCo, 2.8, zStack], 'COLLISION! Uncut 9" Lid Sticks +5/16" ABOVE Floor (Hits 2" Paver!)', '#dc2626', 'dwv');
+          sc.addLabel([xCo + 1.5, 6.2, zStack], 'COLLISION! Uncut 9" Lid Sticks +5/16" ABOVE Floor (Hits 2" Paver!)', '#dc2626', 'dwv');
         } else {
-          sc.addLabel([xCo, 2.8, zStack], 'PASS: Green Lid @ -2-1/4" (1/4" Clear Under 2" Paver, Plug 2-3/8" Clear!)', '#059669', 'dwv');
+          sc.addLabel([xCo + 1.5, 6.2, zStack], 'PASS: Green Lid @ -2-1/4" (1/4" Clear Under 2" Paver, Plug 2-3/8" Clear!)', '#059669', 'dwv');
         }
-        sc.addLabel([xCo + 2.8, yCo - 2.3, zStack + 0.6], 'Splice Cut: 2-1/4" Conservative (2-3/8" Exact) -> Plug Straight UP', '#334155', 'dwv');
+        sc.addLabel([xCo + 3.2, yCo - 2.9, zStack + 0.6], 'Splice Cut: 2-1/4" Conservative (2-3/8" Exact) -> Plug Straight UP', '#334155', 'dwv');
       } else if (activeCam === 'iso' || activeCam === 'supports') {
         sc.addLabel([xCo, 1.4, zStack + 1.2], '22" Left Walkway Cleanout (B0D619BQ85 Under 2" Paver)', '#059669', 'dwv');
       }
@@ -2005,7 +2005,7 @@
       ptrapJoin:    { target: [-23.0, 21.0, 12.6], yaw: -0.24, pitch:  0.06, zoom: 2.35, panX:  0, panY:  6, manualZoom: 2.25 },
       aavOffset:    { target: [-18.2, 24.8, 10.0], yaw: -0.18, pitch:  0.07, zoom: 1.85, panX: -4, panY:  8, manualZoom: 1.80 },
       drainCuts:    { target: [-20.5, 20.6, 11.4], yaw: -0.58, pitch:  0.14, zoom: 2.05, panX: -6, panY: 10, manualZoom: 1.95 },
-      cleanoutBox:  { target: [-53.2, -4.0, 9.5],  yaw: -0.20, pitch:  0.14, zoom: 1.85, panX:  6, panY:  4, manualZoom: 1.80 },
+      cleanoutBox:  { target: [-50.5, -2.5, 9.5],  yaw: -0.18, pitch:  0.14, zoom: 1.48, panX:  4, panY:  6, manualZoom: 1.45 },
       drawBot:      { target: [-17.9,  4.0, 10.0], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
       drawMid:      { target: [-17.9, 16.5, 10.5], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
       supports:     { target: [-18.5,  6.2, 8.5],  yaw: -0.44, pitch: -0.14, zoom: 1.55, panX:  0, panY: -8, manualZoom: 1.48 }
