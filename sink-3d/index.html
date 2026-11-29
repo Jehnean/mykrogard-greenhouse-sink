@@ -318,6 +318,7 @@
         <button data-v="gasketAnim" class="vbtn btn-sky" title="Animated close-up INSIDE the cabinet showing the full KONE -> Piece A -> AirGap -> Piece B -> P-trap stack">ET112 Gasket Anim</button>
         <button data-v="ptrapJoin" class="vbtn btn-emerald" title="Zoomed close-up specifically on how the 2-1/2 in. Piece B tube + back-to-back white nuts + thin 1-1/2 in. beveled washers connect into the top of the Dearborn P-trap!">Piece B &rarr; P-Trap</button>
         <button data-v="drainCuts" class="vbtn btn-rose" title="Zoomed close-up on Dearborn molded lip, sloped white arm, black spigot adapter, Charlotte San Tee, 4-3/4 in. vent / 29 in. AAV & single straight ABS drop">Arm &rarr; ABS &amp; AAV</button>
+        <button data-v="cleanoutBox" class="vbtn btn-amber" title="Close-up of your purchased Sand NDS 107BC 6 in. round flush valve box + upward-facing NIBCO C5814HD112 cleanout outside the left cabinet leg">NDS Cleanout Box</button>
         <button data-v="roTubes" class="vbtn btn-primary" title="Focus on Waterdrop G2P600 rear ports (IN 3/8, F 1/4, W 1/4 red), Kraus counterweight, and 20 in. stops">RO Tubing + Weight</button>
         <button data-v="drawBot" class="vbtn btn-rose" title="Top-down Sharpie marking template for 4 in. Bottom Shelf">Draw Bottom</button>
         <button data-v="drawMid" class="vbtn btn-amber" title="Top-down Sharpie marking template for 16.5 in. Middle Shelf">Draw Mid</button>
@@ -333,7 +334,7 @@
         <button id="btnClearMeas" class="hidden" title="Clear measurements (Esc)">Clear</button>
         <span class="sep">|</span>
         <button id="zoomOut" title="Zoom out">&minus;</button>
-        <span id="zoomReadout" class="mono">100%</span>
+        <span id="zoomReadout" class="mono">92%</span>
         <button id="zoomIn" title="Zoom in">+</button>
         <button id="resetView" title="Reset camera">Reset</button>
         <button id="togglePanel" title="Expand 3D canvas">Wide</button>
@@ -386,7 +387,7 @@
         <div class="hud-top">
           <span class="pill pill-hot">HOT = LEFT</span>
           <span class="pill pill-cold">COLD = RIGHT</span>
-          <span id="statusBadge" class="pill pill-ok">UNIFIED FULL CABINET + KRAUS COIL FAUCET + 5 CUTS + OUTSIDE CLEANOUT + RO</span>
+          <span id="statusBadge" class="pill pill-ok">UPDATED 3D PLAN: 17" CENTER ABS + SAND NDS 107BC CLEANOUT + NARROW CUT #3 + RO</span>
         </div>
         <div id="measHud" class="hidden mono">
           Measure ON: hover any pipe cut, gasket, shelf corner, or Waterdrop port &rarr; click Point A &rarr; Point B
@@ -499,6 +500,8 @@
       airGapWin:  { rgb: [37, 99, 235],   spec: 0.30, alpha: 1.0,  stroke: 'rgba(30,58,138,0.65)' },
       qcAdapter:  { rgb: [14, 165, 233],  spec: 0.35, alpha: 1.0,  stroke: 'rgba(3,105,161,0.7)' },
       gfciGood:   { rgb: [16, 185, 129],  spec: 0.25, alpha: 0.94, stroke: 'rgba(6,95,70,0.75)' },
+      sandBox:    { rgb: [210, 192, 158], spec: 0.20, alpha: 0.42, stroke: 'rgba(120,96,64,0.75)' },
+      sandLid:    { rgb: [198, 178, 140], spec: 0.24, alpha: 0.95, stroke: 'rgba(110,86,54,0.88)' },
       hazardBox:  { rgb: [220, 38, 38],   spec: 0.25, alpha: 0.85, stroke: 'rgba(127,29,29,0.85)' },
       powerCord:  { rgb: [28, 32, 38],    spec: 0.20, alpha: 1.0,  stroke: null }
     };
@@ -685,8 +688,8 @@
         title: 'Single ABS Drop, 4-3/4" Vent & Outside Cleanout',
         cam: 'drainCuts',
         seal: 'Black ABS cement ONLY on hubs (ZERO primer). 2-3 wraps Hercules Megatape on RAGNAR20 AAV & 4-5 wraps on outside Cleanout plug (NEVER glue AAV!).',
-        cut: 'CUT #4: 4-3/4" vent pipe (AAV top @ 29" AFF = +8-1/2" above arm, 1-3/8" under bowl!) | CUT #5: ONE clean ~19-1/4" straight vertical ABS drop | Cleanout OUTSIDE left of cabinet in flush 6" gravel box (plug UP!).',
-        text: 'Moving NIBCO C5814HD112 outside the left edge of the cabinet (horizontal on the buried run, plug UP inside a flush 6" valve box) keeps zero cleanout clutter inside the cabinet and guarantees any clog spills cleanly into open gravel outside!'
+        cut: 'CUT #4: 4-3/4" vent pipe (AAV top @ 29" AFF = +8-1/2" above arm, 1-3/8" under bowl!) | CUT #5: ONE clean ~19-1/4" straight vertical ABS drop | Cleanout OUTSIDE left of cabinet in Sand NDS 107BC 6" flush box (plug UP!).',
+        text: 'Putting NIBCO C5814HD112 horizontally 4-5/8" outside the left cabinet leg inside your Sand NDS 107BC 6" round valve box (6-3/16" top OD x 8-11/16" H, snip 2 U-notches over the pipe) keeps zero cleanout mess inside the cabinet!'
       },
       {
         num: 6, id: 'ptrap', tag: 'ARM -> SAN TEE', tagStyle: 'background:var(--sky-soft);color:var(--sky);border:1px solid var(--sky);',
@@ -1067,8 +1070,8 @@
       sc.addSweptTube(elbPts, 1.10, 12, MATS.absHub, 'dwv');
       sc.addFrustum([xStack-3.6, -2.65, zStack], [-37.9, -3.10, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
 
-      // OUTSIDE-CABINET HORIZONTAL CLEANOUT (NIBCO C5814HD112 @ X=-39.5", Z=8.5" - 4-5/8" LEFT of Cabinet Leg in Open Gravel!)
-      // Plug faces STRAIGHT UP inside a flush 6" round sprinkler access box (zero dirt on threads, zero spill inside cabinet!)
+      // OUTSIDE-CABINET HORIZONTAL CLEANOUT (NIBCO C5814HD112 @ X=-39.5", Z=9.5" - 4-5/8" LEFT of Cabinet Leg in Open Gravel!)
+      // Housed inside purchased Sand NDS 107BC SAND RTL 6" Round Valve Box (6-3/16" Top OD x 7-5/8" Bottom OD x 8-11/16" Tall!)
       const xCo = -39.5, yCo = -3.14;
       sc.addFrustum([xCo + 1.65, yCo, zStack], [xCo - 1.65, yCo, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
       sc.addFrustum([xCo + 1.50, yCo, zStack], [xCo + 1.70, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
@@ -1076,13 +1079,23 @@
       sc.addFrustum([xCo, yCo, zStack], [xCo, yCo + 1.55, zStack], 1.12, 1.12, 10, MATS.absHub, 'dwv');
       sc.addFrustum([xCo, yCo + 1.55, zStack], [xCo, yCo + 1.85, zStack], 0.96, 0.96, 10, MATS.tapeBlue, 'dwv'); // PTFE tape on plug!
       sc.addBox(xCo - 0.46, xCo + 0.46, yCo + 1.85, yCo + 2.38, zStack - 0.46, zStack + 0.46, MATS.absHub, 'dwv');
-      sc.addFrustum([xCo - 1.60, yCo, zStack], [-44.0, yCo - 0.12, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv'); // continues to 2" wye!
-      // Translucent flush 6" round access valve box around outside cleanout (Y = -4.2" .. 0.0" flush with gravel/pavers!)
-      sc.addFrustum([xCo, -4.2, zStack], [xCo, 0.0, zStack], 3.3, 3.0, 14, MATS.gfciGood, 'dwv', false, false);
-      sc.addFrustum([xCo, -0.18, zStack], [xCo, 0.04, zStack], 3.15, 3.15, 14, MATS.lipGood, 'dwv');
-      sc.addSnap([xCo, yCo + 2.38, zStack], 'Outside Cleanout Plug (4-5/8" Left of Cabinet in Flush 6" Box)');
-      if (activeCam === 'iso' || activeCam === 'supports' || activeCam === 'drainCuts') {
-        sc.addLabel([xCo, 1.4, zStack + 1.6], 'Cleanout OUTSIDE Cabinet (Plug UP in Flush 6" Gravel Box!)', '#059669', 'dwv');
+      sc.addFrustum([xCo - 1.60, yCo, zStack], [-45.5, yCo - 0.14, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv'); // continues to 2" wye!
+      // Exact NDS 107BC SAND RTL 6" Round Valve Box (6-3/16" Top OD = r 3.09", 7-5/8" Base OD = r 3.81", 8-11/16" H = Y -8.69"..0.0")
+      sc.addFrustum([xCo, -8.69, zStack], [xCo, 0.0, zStack], 3.81, 3.09, 16, MATS.sandBox, 'dwv', false, false);
+      sc.addFrustum([xCo, -0.32, zStack], [xCo, 0.02, zStack], 3.16, 3.16, 16, MATS.sandLid, 'dwv', false, false); // flush outer lip
+      // Lift overlapping 6-1/16" Sand ICV lid up +2.4" in cleanoutBox view so upward square cleanout plug is 100% visible inside!
+      const lidLift = (activeCam === 'cleanoutBox') ? 2.4 : 0.0;
+      sc.addFrustum([xCo, -0.10 + lidLift, zStack], [xCo, 0.18 + lidLift, zStack], 3.03, 2.98, 16, MATS.sandLid, 'dwv');
+      sc.addBox(xCo - 0.55, xCo + 0.55, 0.18 + lidLift, 0.25 + lidLift, zStack - 0.22, zStack + 0.22, MATS.sandBox, 'dwv'); // lid finger slot
+      sc.addSnap([xCo, yCo + 2.38, zStack], 'Outside Cleanout Plug (3/4" Below Flush Sand NDS 107BC Lid)');
+      sc.addSnap([xCo, 0.0, zStack], 'NDS 107BC SAND RTL Center (4-5/8" Left of Cabinet Leg)');
+      if (activeCam === 'cleanoutBox') {
+        sc.addDim([-34.875, 0.6, zStack], [xCo, 0.6, zStack], '4-5/8" Left of Cabinet Leg', '#d97706', [0, 1.8, 0]);
+        sc.addDim([xCo - 3.81, -8.69, zStack], [xCo - 3.81, 0.0, zStack], 'NDS 107BC: 8-11/16" H', '#b45309', [-3.6, 0, 0]);
+        sc.addLabel([xCo, 3.6, zStack], 'Sand NDS 107BC Lid (Flush w/ Gravel - Snip 2 Pipe Notches in Skirt!)', '#b45309', 'dwv');
+        sc.addLabel([xCo + 3.2, yCo + 2.6, zStack + 1.4], 'NIBCO Cleanout Plug UP (3/4" Below Lid - Socket + Extension!)', '#059669', 'dwv');
+      } else if (activeCam === 'iso' || activeCam === 'supports') {
+        sc.addLabel([xCo, 1.5, zStack + 1.2], 'Sand NDS 107BC Cleanout Box (4-5/8" Outside Left!)', '#b45309', 'dwv');
       }
 
       if (step < 5) {
@@ -1312,7 +1325,7 @@
     let animProgress = 1.0;
     let animPlaying = false, animLastTs = 0, animDir = 1, animHold = 0;
     let uncutTest = false;
-    let yaw = -0.34, pitch = 0.15, zoom = 1.0, panX = 0, panY = 0;
+    let yaw = -0.30, pitch = 0.16, zoom = 0.92, panX = 4, panY = -4;
     let cachedScene = null;
 
     function buildFullScene() {
@@ -1323,12 +1336,12 @@
       const xL = -34.875, xR = -1.0, zBack = 0.3, zFront = 24.3;
       const drawTopMode = (activeCam === 'drawBot' || activeCam === 'drawMid');
 
-      // 1. Concrete Walls, Footing Ledge, Blue Foam & Dirt/Paver Floor (extended left to X=-44" for outside cleanout box!)
-      sc.addBox(-44, 0, -10, 42, -0.8, 0, MATS.concrete, 'env');
+      // 1. Concrete Walls, Footing Ledge, Blue Foam & Dirt/Paver Floor (extended left to X=-46" for Sand NDS 107BC outside cleanout box!)
+      sc.addBox(-46, 0, -10, 42, -0.8, 0, MATS.concrete, 'env');
       sc.addBox(0, 0.8, -10, 42, 0, 26, MATS.concreteSd, 'env');
-      sc.addBox(-44, -13.5, -10, 0.0, 0.0, 5.5, MATS.footing, 'env');
-      sc.addBox(-44, 0, -1.5, 0.5, 0.01, 0.35, MATS.foamBlue, 'env');
-      sc.addBox(-44, 0, -0.3, 0.0, 5.5, 26, MATS.dirt, 'env');
+      sc.addBox(-46, -13.5, -10, 0.0, 0.0, 5.5, MATS.footing, 'env');
+      sc.addBox(-46, 0, -1.5, 0.5, 0.01, 0.35, MATS.foamBlue, 'env');
+      sc.addBox(-46, 0, -0.3, 0.0, 5.5, 26, MATS.dirt, 'env');
 
       // Vertical AFF Elevation Scale Lines
       if (showRuler && !drawTopMode) {
@@ -1527,11 +1540,15 @@
     }
 
     function updateAnimCallout() {
-      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || activeCam === 'drainCuts' || animPlaying || animProgress < 0.99 || uncutTest);
+      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || activeCam === 'drainCuts' || activeCam === 'cleanoutBox' || animPlaying || animProgress < 0.99 || uncutTest);
       animCallout.classList.toggle('hidden', !showBox);
       if (!showBox) return;
       if (uncutTest) {
         animCallout.innerHTML = '<strong style="color:#f87171;">UNCUT 6" OATEY COLLISION TEST:</strong> Leaving Oatey uncut drives your 4-5/8" Dearborn J-bend down to <strong>13-5/8" AFF</strong>, crashing <strong>2-7/8" straight THROUGH your 16.5" middle shelf!</strong> Click the red button to restore Cut #1 (1-7/8") + Cut #2 (2-1/2").';
+        return;
+      }
+      if (activeCam === 'cleanoutBox') {
+        animCallout.innerHTML = '<strong style="color:#fbbf24;">PURCHASED SAND NDS 107BC CLEANOUT BOX:</strong> Set horizontally on the buried 1-1/2" ABS line <strong>4-5/8" outside the left cabinet leg</strong> (NIBCO plug pointing <strong>STRAIGHT UP</strong>, 3/4" below the flush sand lid). Snip two shallow U-notches into the bottom skirt to straddle the pipe and backfill gravel around the outside!';
         return;
       }
       if (activeCam === 'drainCuts' && animProgress >= 0.99 && !animPlaying) {
@@ -1621,9 +1638,10 @@
       if (activeCam === 'supports')   return [-18.5, 6.2, 8.5];
       if (activeCam === 'gasketAnim') return [-23.0, 20.6, 12.2];
       if (activeCam === 'ptrapJoin')  return [-23.0, 17.6, 12.6];
-      if (activeCam === 'drainCuts')  return [-20.5, 20.6, 11.4];
-      if (activeCam === 'roTubes')    return [-26.5, 24.5, 8.0];
-      return [-18.2, 23.0, 8.0];
+      if (activeCam === 'drainCuts')   return [-20.5, 20.6, 11.4];
+      if (activeCam === 'cleanoutBox') return [-37.0, -2.0, 9.5];
+      if (activeCam === 'roTubes')     return [-26.5, 24.5, 8.0];
+      return [-20.8, 21.8, 8.5];
     }
     const LIGHT_DIR = V3.norm([0.35, 0.68, 0.70]);
 
@@ -1853,15 +1871,16 @@
         if (x.dataset.v === 'gasketAnim') x.classList.add('btn-sky');
         else if (x.dataset.v === 'drainCuts' || x.dataset.v === 'drawBot') x.classList.add('btn-rose');
         else if (x.dataset.v === 'roTubes') x.classList.add('btn-primary');
-        else if (x.dataset.v === 'drawMid' || x.dataset.v === 'faucet') x.classList.add('btn-amber');
+        else if (x.dataset.v === 'drawMid' || x.dataset.v === 'faucet' || x.dataset.v === 'cleanoutBox') x.classList.add('btn-amber');
         else if (x.dataset.v === 'supports' || x.dataset.v === 'ptrapJoin') x.classList.add('btn-emerald');
         if (x.dataset.v === v) x.className = 'vbtn btn-solid';
       });
-      if (v === 'iso')        { yaw = -0.34; pitch = 0.14; panX = 0; panY = 0; zoom = 1.00; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'UNIFIED FULL CABINET + KRAUS COIL FAUCET + 5 CUTS + OUTSIDE CLEANOUT + RO'; }
-      if (v === 'faucet')     { yaw = -0.52; pitch = 0.12; panX = 0; panY = 6; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'KRAUS BOLDEN KFF-1610MB (18-3/4" OPEN-COIL SPRING, 8-5/8" REACH, 6-3/8" SPOUT)'; }
-      if (v === 'gasketAnim') { yaw = -0.26; pitch = 0.06; panX = 0; panY = 6; zoom = 2.15; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'FULL STACK GASKET ANIM: KONE -> PIECE A -> AIRGAP -> PIECE B -> P-TRAP!'; }
-      if (v === 'ptrapJoin')  { yaw = -0.22; pitch = 0.05; panX = 0; panY = 12; zoom = 2.85; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'PIECE B (2-1/2") -> TOP OF DEARBORN P-TRAP (4 PRE-LOADED RINGS!)'; }
-      if (v === 'drainCuts')  { yaw = -0.58; pitch = 0.14; panX = -6; panY = 12; zoom = 2.08; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ARM -> ABS & AAV: MOLDED LIP (NO WASHER) -> BLUE WASHER #4 -> SAN TEE -> 29" AAV'; }
+      if (v === 'iso')         { yaw = -0.30; pitch = 0.16; panX = 4; panY = -4; zoom = 0.92; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'UPDATED 3D PLAN: 17" CENTER ABS + SAND NDS 107BC CLEANOUT + NARROW CUT #3 + RO'; }
+      if (v === 'faucet')      { yaw = -0.52; pitch = 0.12; panX = 0; panY = 6; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'KRAUS BOLDEN KFF-1610MB (18-3/4" OPEN-COIL SPRING, 8-5/8" REACH, 6-3/8" SPOUT)'; }
+      if (v === 'gasketAnim')  { yaw = -0.26; pitch = 0.06; panX = 0; panY = 6; zoom = 2.15; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'FULL STACK GASKET ANIM: KONE -> PIECE A -> AIRGAP -> PIECE B -> P-TRAP!'; }
+      if (v === 'ptrapJoin')   { yaw = -0.22; pitch = 0.05; panX = 0; panY = 12; zoom = 2.85; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'PIECE B (2-1/2") -> TOP OF DEARBORN P-TRAP (4 PRE-LOADED RINGS!)'; }
+      if (v === 'drainCuts')   { yaw = -0.58; pitch = 0.14; panX = -6; panY = 12; zoom = 2.08; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ARM -> ABS & AAV: MOLDED LIP (NO WASHER) -> BLUE WASHER #4 -> SAN TEE -> 29" AAV'; }
+      if (v === 'cleanoutBox') { yaw = -0.34; pitch = 0.24; panX = 12; panY = -10; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SAND NDS 107BC 6" CLEANOUT BOX (4-5/8" LEFT OF CABINET, PLUG UP IN OPEN GRAVEL!)'; }
       if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (SLID BACK ON 9-1/2" DECK!) + CURVED RED PEX + RO TUBING'; }
       if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.42; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'SHARPIE TEMPLATE: BOTTOM SHELF (4" AFF) - 2 NOTCHES + 5" BRIDGE'; }
       if (v === 'drawMid')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.42; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SHARPIE TEMPLATE: MIDDLE SHELF CUT #3 NARROWED TO 9-1/2"..28-3/4" (FULL RO DECK!)'; }
