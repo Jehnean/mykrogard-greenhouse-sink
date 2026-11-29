@@ -624,7 +624,7 @@
             <option value="ptrapJoin">Piece B &rarr; P-Trap Top</option>
             <option value="aavOffset">Straight Vertical AAV (3-3/4&quot; Cut)</option>
             <option value="drainCuts">Arm &rarr; 2&quot; Stub &amp; San Tee</option>
-            <option value="cleanoutBox">Outside Sand NDS Cleanout</option>
+            <option value="cleanoutBox">22&quot; Left Cleanout Box &amp; 2&quot; Paver</option>
             <option value="drawBot">Bottom Shelf Blueprint</option>
             <option value="drawMid">Middle Shelf Blueprint</option>
             <option value="supports">FOAMGLAS &amp; Supports</option>
@@ -808,6 +808,9 @@
       gfciGood:   { rgb: [16, 185, 129],  spec: 0.25, alpha: 0.94, stroke: 'rgba(6,95,70,0.75)' },
       sandBox:       { rgb: [210, 192, 158], spec: 0.20, alpha: 0.42, stroke: 'rgba(120,96,64,0.75)' },
       sandLid:       { rgb: [198, 178, 140], spec: 0.24, alpha: 0.95, stroke: 'rgba(110,86,54,0.88)' },
+      valveBoxBlk:   { rgb: [34, 38, 46],    spec: 0.26, alpha: 0.72, stroke: 'rgba(15,23,42,0.82)' },
+      valveLidGrn:   { rgb: [72, 150, 92],   spec: 0.24, alpha: 0.94, stroke: 'rgba(22,101,52,0.88)' },
+      paverStone:    { rgb: [172, 166, 156], spec: 0.12, alpha: 0.34, stroke: 'rgba(100,116,139,0.72)' },
       hazardBox:     { rgb: [220, 38, 38],   spec: 0.25, alpha: 0.85, stroke: 'rgba(127,29,29,0.85)' },
       powerCord:     { rgb: [28, 32, 38],    spec: 0.20, alpha: 1.0,  stroke: null },
       discardNut:    { rgb: [220, 38, 38],   spec: 0.35, alpha: 0.56, stroke: 'rgba(153,27,27,0.92)' },
@@ -974,11 +977,11 @@
             why: 'Eliminates bottom-shelf cantilever flex (>1,000 lb bearing) while staying 100% decoupled so the entire cabinet slides straight forward.'
           },
           {
-            code: '1.2', phase: 1, title: 'Glue Buried 90-deg ABS & Outside Sand NDS Box',
-            focus: 'cleanoutBox', sim: null,
-            action: 'Glue buried 90-deg long-sweep ABS stub at 17" dead center, 9-1/2" from West wall (+2" AFF, tape mouth shut). Glue NIBCO C5814HD112 cleanout horizontally 4-5/8" left of cabinet leg with plug straight UP inside Sand NDS 107BC 6" box (snip 2 shallow U-notches in skirt).',
-            seal: 'Black ABS cement ONLY on hubs (zero primer). 4-5 wraps Hercules Megatape on cleanout plug.',
-            why: 'Keeps cleanout snaking 100% outside the cabinet in open gravel while leaving one clean vertical pipe inside.'
+            code: '1.2', phase: 1, title: 'Splice 22" Left Cleanout Tee & Trim 9" Box Under 2" Paver',
+            focus: 'cleanoutBox', sim: 'cleanout', defaultAnim: 1.0,
+            action: '1) Splice NIBCO C5814HD112 cleanout tee 22" LEFT of cabinet leg (dead center in walkway, under one removable 2" paver) with plug straight UP: cut out 2-1/4" conservative first (1-1/8" L & R of 22" mark; trim to 2-3/8" exact zero-shift on dry fit). 2) Your pipe top sits 6" below finished floor, so an UNCUT 9" Rocky Mountain Goods B0D619BQ85 box (2-7/8" stock arch + 1/4" bottom strap) sticks +5/16" ABOVE the floor and hits the 2" paver! Trim 2-3/4" off the BOTTOM rim (never the top lid seat!) -> 6-1/4" tall box, and cut two 2-3/4" W x 2-7/8" H open U-notches so it drops straight over the glued pipe with green lid at -2-1/4" (1/4" clear under the 2" paver!).',
+            seal: 'Both 11/16" horizontal hubs: Black ABS cement ONLY (zero primer). Cleanout plug: 4-5 clockwise wraps Hercules Megatape ONLY (zero glue, zero liquid pipe dope).',
+            why: 'Cutting open U-notches lets you glue the cleanout NOW without waiting for Amazon or losing sink/shower access, while trimming 2-3/4" off the box bottom hides the lid 1/4" under the 2" paver so foot traffic never rocks it.'
           }
         ]
       },
@@ -1635,37 +1638,100 @@
         }
       }
 
-      // 2. Buried 90-deg Long-Sweep ABS Elbow @ 18-1/2" N, 8-1/2" W + Horizontal Run Left to OUTSIDE-CABINET Cleanout Box!
-      const elbPts = sampleCubic([xStack, 0.10, zStack], [xStack, -2.10, zStack], [xStack-1.4, -2.60, zStack], [xStack-3.8, -2.65, zStack], 12);
+      // 2. Buried 90-deg Long-Sweep ABS Elbow @ 17" Center, 9-1/2" Wall -> Horizontal Run (Top @ -6.0" Below Floor!) to 22" Left Walkway Cleanout!
+      const xCo = -56.875; // Exact 22" LEFT of cabinet left leg (-34.875" - 22.0") = dead center in walkway under one 2" paver!
+      const yPipeTop = -6.00; // Measured real depth: top of 1-1/2" ABS pipe = 6" below finished 2" paver floor (0.00")!
+      const yCo = yPipeTop - 0.95; // -6.95" centerline (1.90" OD -> bottom @ -7.90")
+      const yRunStart = yCo + 0.72; // ~1/4" per ft upward slope back to buried 90-deg elbow under sink
+      const elbPts = sampleCubic([xStack, 0.10, zStack], [xStack, yRunStart + 0.55, zStack], [xStack - 1.4, yRunStart + 0.05, zStack], [xStack - 3.8, yRunStart, zStack], 12);
       sc.addSweptTube(elbPts, 1.10, 12, MATS.absHub, 'cleanout');
-      sc.addFrustum([xStack-3.6, -2.65, zStack], [-37.9, -3.10, zStack], 0.95, 0.95, 12, MATS.absBlack, 'cleanout');
+      sc.addFrustum([xStack - 3.6, yRunStart, zStack], [xCo + 1.80, yCo, zStack], 0.95, 0.95, 12, MATS.absBlack, 'cleanout');
 
-      // OUTSIDE-CABINET HORIZONTAL CLEANOUT (NIBCO C5814HD112 @ X=-39.5", Z=9.5" - 4-5/8" LEFT of Cabinet Leg in Open Gravel!)
-      // Housed inside purchased Sand NDS 107BC SAND RTL 6" Round Valve Box (6-3/16" Top OD x 7-5/8" Bottom OD x 8-11/16" Tall!)
-      const xCo = -39.5, yCo = -3.14;
-      sc.addFrustum([xCo + 1.65, yCo, zStack], [xCo - 1.65, yCo, zStack], 1.14, 1.14, 12, MATS.absHub, 'cleanout');
-      sc.addFrustum([xCo + 1.50, yCo, zStack], [xCo + 1.70, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
-      sc.addFrustum([xCo - 1.70, yCo, zStack], [xCo - 1.50, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
+      // 22" LEFT WALKWAY CLEANOUT TEE (NIBCO C5814HD112: 3-3/4" L, 11/16" Hubs -> 2-3/8" Exact Zero-Shift Cutout, 2-1/4" Conservative!)
+      sc.addFrustum([xCo + 1.875, yCo, zStack], [xCo - 1.875, yCo, zStack], 1.14, 1.14, 12, MATS.absHub, 'cleanout');
+      sc.addFrustum([xCo + 1.78, yCo, zStack], [xCo + 1.96, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
+      sc.addFrustum([xCo - 1.96, yCo, zStack], [xCo - 1.78, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
       sc.addFrustum([xCo, yCo, zStack], [xCo, yCo + 1.55, zStack], 1.12, 1.12, 10, MATS.absHub, 'cleanout');
-      sc.addFrustum([xCo, yCo + 1.55, zStack], [xCo, yCo + 1.85, zStack], 0.96, 0.96, 10, MATS.tapeBlue, 'cleanout'); // PTFE tape on plug!
-      sc.addBox(xCo - 0.46, xCo + 0.46, yCo + 1.85, yCo + 2.38, zStack - 0.46, zStack + 0.46, MATS.absHub, 'cleanout');
-      sc.addFrustum([xCo - 1.60, yCo, zStack], [-45.5, yCo - 0.14, zStack], 0.95, 0.95, 12, MATS.absBlack, 'cleanout'); // continues to 2" wye!
-      // Exact NDS 107BC SAND RTL 6" Round Valve Box (6-3/16" Top OD = r 3.09", 7-5/8" Base OD = r 3.81", 8-11/16" H = Y -8.69"..0.0")
-      sc.addFrustum([xCo, -8.69, zStack], [xCo, 0.0, zStack], 3.81, 3.09, 16, MATS.sandBox, 'cleanout', false, false);
-      sc.addFrustum([xCo, -0.32, zStack], [xCo, 0.02, zStack], 3.16, 3.16, 16, MATS.sandLid, 'cleanout', false, false); // flush outer lip
-      // Lift overlapping 6-1/16" Sand ICV lid up +2.4" in cleanoutBox view so upward square cleanout plug is 100% visible inside!
-      const lidLift = (activeCam === 'cleanoutBox') ? 2.4 : 0.0;
-      sc.addFrustum([xCo, -0.10 + lidLift, zStack], [xCo, 0.18 + lidLift, zStack], 3.03, 2.98, 16, MATS.sandLid, 'cleanout');
-      sc.addBox(xCo - 0.55, xCo + 0.55, 0.18 + lidLift, 0.25 + lidLift, zStack - 0.22, zStack + 0.22, MATS.sandBox, 'cleanout'); // lid finger slot
-      sc.addSnap([xCo, yCo + 2.38, zStack], 'Outside Cleanout Plug (3/4" Below Flush Sand NDS 107BC Lid)');
-      sc.addSnap([xCo, 0.0, zStack], 'NDS 107BC SAND RTL Center (4-5/8" Left of Cabinet Leg)');
+      sc.addFrustum([xCo, yCo + 1.55, zStack], [xCo, yCo + 1.85, zStack], 0.96, 0.96, 10, MATS.tapeBlue, 'cleanout'); // 4-5 wraps Hercules Megatape!
+      sc.addBox(xCo - 0.46, xCo + 0.46, yCo + 1.85, yCo + 2.38, zStack - 0.46, zStack + 0.46, MATS.absHub, 'cleanout'); // Plug top @ -4.57"
+      sc.addFrustum([xCo - 1.80, yCo, zStack], [-68.0, yCo - 0.22, zStack], 0.95, 0.95, 12, MATS.absBlack, 'cleanout');
+
+      // ROCKY MOUNTAIN GOODS 6" x 9" ROUND VALVE BOX (B0D619BQ85: 6-1/4" Top OD, 7-1/2" Bot OD, 9" Stock H, ~2-7/8" Arch + 1/4" Bot Strap)
+      // Interactive Trim Comparison on Step 1.2:
+      //   trimFrac = 1.0 (DEFAULT): Trimmed 2-3/4" off bottom -> 6-1/4" H, green lid @ -2-1/4" (1/4" clear UNDER 2" paver!), open 2-3/4"W x 2-7/8"H U-notches!
+      //   trimFrac = 0.0 (UNCUT 9"): Stock 9" box resting on -6" pipe -> green lid CRASHES THROUGH 2" paver & sticks +5/16" ABOVE finished floor!
+      const trimFrac = (activeCam === 'cleanoutBox') ? animProgress : 1.0;
+      const boxH = 9.00 - 2.75 * trimFrac;               // 9.00" uncut -> 6.25" trimmed!
+      const yBoxTop = 0.31 * (1.0 - trimFrac) + (-2.25) * trimFrac; // +0.31" ABOVE floor uncut -> -2.25" (1/4" under 2" paver) trimmed!
+      const yBoxBot = yBoxTop - boxH;                    // -8.69" uncut -> -8.50" trimmed (5/8" below pipe bottom!)
+      const yArchTop = yPipeTop + 0.375 * trimFrac + 0.25 * (1.0 - trimFrac); // -5.75" stock arch -> -5.625" trimmed U-notch (+3/8" above -6" pipe!)
+      const rAtY = (yVal) => {
+        const dFromTop = Math.max(0, Math.min(9.0, yBoxTop - yVal));
+        return 3.125 + (3.75 - 3.125) * (dFromTop / 9.0); // Exact 6-1/4" top OD tapering to 7-1/2" at 9" bottom!
+      };
+      const addSlottedCylinder = (y0, y1, skipPipeNotches, mat) => {
+        const segs = 24;
+        const r0 = rAtY(y0), r1 = rAtY(y1);
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+          const am = (a0 + a1) * 0.5;
+          // Omit quads inside the two opposite 2-3/4" wide pipe arch openings along the X pipe axis (|sin(a)| < 0.40)!
+          if (skipPipeNotches && Math.abs(Math.sin(am)) < 0.40) continue;
+          const p00 = [xCo + Math.cos(a0) * r0, y0, zStack + Math.sin(a0) * r0];
+          const p01 = [xCo + Math.cos(a1) * r0, y0, zStack + Math.sin(a1) * r0];
+          const p11 = [xCo + Math.cos(a1) * r1, y1, zStack + Math.sin(a1) * r1];
+          const p10 = [xCo + Math.cos(a0) * r1, y1, zStack + Math.sin(a0) * r1];
+          sc.addQuad(p00, p01, p11, p10, mat, 'cleanout', true);
+        }
+      };
+      const boxCrash = (trimFrac < 0.35);
+      // Upper solid black cylinder collar (above arch apex -> up to green lid rim)
+      addSlottedCylinder(yArchTop, yBoxTop, false, boxCrash ? MATS.cutRing : MATS.valveBoxBlk);
+      // Lower slotted cylinder wall with TRUE open pipe arches on Left & Right sides!
+      const yStrapTop = yBoxBot + 0.25 * (1.0 - trimFrac);
+      addSlottedCylinder(yStrapTop, yArchTop, true, MATS.valveBoxBlk);
+      // Stock thin 1/4" closed bottom flange strap (present when uncut 9", snipped away when trimmed for drop-over!)
+      if (trimFrac < 0.5) {
+        addSlottedCylinder(yBoxBot, yStrapTop, false, MATS.wasteCut);
+      }
+      // Top rim lip + Rocky Mountain Goods GREEN drop-in lid (with center finger hole!)
+      sc.addFrustum([xCo, yBoxTop - 0.28, zStack], [xCo, yBoxTop, zStack], 3.18, 3.18, 20, MATS.valveBoxBlk, 'cleanout', false, false);
+      sc.addFrustum([xCo, yBoxTop - 0.24, zStack], [xCo, yBoxTop + 0.04, zStack], 2.98, 2.98, 20, boxCrash ? MATS.cutRing : MATS.valveLidGrn, 'cleanout');
+      sc.addFrustum([xCo, yBoxTop + 0.04, zStack], [xCo, yBoxTop + 0.07, zStack], 0.42, 0.42, 10, MATS.valveBoxBlk, 'cleanout'); // center pry hole
+
+      // Translucent 12" x 12" x 2" REMOVABLE WALKWAY PAVER (Y = -2.00" .. 0.00" finished floor!)
+      sc.addBox(xCo - 6.0, xCo + 6.0, -2.00, 0.00, zStack - 6.0, zStack + 6.0, MATS.paverStone, 'cleanout');
+
+      sc.addSnap([xCo, yCo + 2.38, zStack], 'Cleanout Plug Top (-4-5/8" Below Floor = 2-3/8" Under Trimmed Lid)');
+      sc.addSnap([xCo, yPipeTop, zStack], '1-1/2" ABS Pipe Top (-6" Below Finished Paver Floor)');
+      sc.addSnap([xCo, yBoxTop, zStack], `B0D619BQ85 Green Lid (${yBoxTop >= 0 ? '+' : ''}${yBoxTop.toFixed(2)}" vs 0" Floor)`);
+      sc.addSnap([xCo, yArchTop, zStack], `Box Arch Apex (${yArchTop.toFixed(2)}" Below Floor)`);
+
       if (activeCam === 'cleanoutBox') {
-        sc.addDim([-34.875, 0.6, zStack], [xCo, 0.6, zStack], '4-5/8" Left of Cabinet Leg', '#d97706', [0, 1.8, 0]);
-        sc.addDim([xCo - 3.81, -8.69, zStack], [xCo - 3.81, 0.0, zStack], 'NDS 107BC: 8-11/16" H', '#b45309', [-3.6, 0, 0]);
-        sc.addLabel([xCo, 3.6, zStack], 'Sand NDS 107BC Lid (Flush w/ Gravel - Snip 2 Pipe Notches in Skirt!)', '#b45309', 'dwv');
-        sc.addLabel([xCo + 3.2, yCo + 2.6, zStack + 1.4], 'NIBCO Cleanout Plug UP (3/4" Below Lid - Socket + Extension!)', '#059669', 'dwv');
+        // Vertical cabinet left-leg reference marker at X = -34.875"
+        sc.addLine([-34.875, -8.5, zStack], [-34.875, 4.0, zStack], 'rgba(217,119,6,0.72)', 1.5, [4, 3]);
+        sc.addLabel([-34.875, 4.4, zStack], 'Cabinet Left Leg', '#b45309', 'dwv');
+        // Horizontal 22" placement dim from cabinet leg -> cleanout center
+        sc.addDim([-34.875, 1.4, zStack], [xCo, 1.4, zStack], '22" Left of Cabinet (Walkway Center)', '#d97706', [0, 1.4, 0]);
+        // Exact 2" paver thickness & pipe depth dims
+        sc.addDim([xCo + 6.4, -2.00, zStack], [xCo + 6.4, 0.00, zStack], '2" Removable Paver', '#475569', [3.8, 0.3, 0]);
+        sc.addDim([xCo + 6.4, yPipeTop, zStack], [xCo + 6.4, 0.00, zStack], 'Pipe Top: -6" Below Floor', '#0284c7', [5.0, -0.6, 0]);
+        // Box height & arch clearance dims on left side
+        sc.addDim([xCo - 4.2, yBoxBot, zStack], [xCo - 4.2, yBoxTop, zStack],
+          boxCrash ? 'UNCUT 9" Box (2-7/8" Stock Arch)' : 'Trimmed 6-1/4" H (Cut 2-3/4" Off Bottom!)',
+          boxCrash ? '#dc2626' : '#059669', [-5.8, -0.4, 0]);
+        sc.addDim([xCo - 4.2, yBoxBot, zStack], [xCo - 4.2, yArchTop, zStack],
+          boxCrash ? 'Stock Arch ~2-7/8" + 1/4" Strap' : 'Open U-Notch: 2-3/4" W x 2-7/8" H',
+          '#d97706', [-6.0, -1.8, 0]);
+        // Status banner label right above paver/lid
+        if (boxCrash) {
+          sc.addLabel([xCo, 2.8, zStack], 'COLLISION! Uncut 9" Lid Sticks +5/16" ABOVE Floor (Hits 2" Paver!)', '#dc2626', 'dwv');
+        } else {
+          sc.addLabel([xCo, 2.8, zStack], 'PASS: Green Lid @ -2-1/4" (1/4" Clear Under 2" Paver, Plug 2-3/8" Clear!)', '#059669', 'dwv');
+        }
+        sc.addLabel([xCo + 2.8, yCo - 2.3, zStack + 0.6], 'Splice Cut: 2-1/4" Conservative (2-3/8" Exact) -> Plug Straight UP', '#334155', 'dwv');
       } else if (activeCam === 'iso' || activeCam === 'supports') {
-        sc.addLabel([xCo, 1.5, zStack + 1.2], 'Sand NDS 107BC Cleanout Box (4-5/8" Outside Left!)', '#b45309', 'dwv');
+        sc.addLabel([xCo, 1.4, zStack + 1.2], '22" Left Walkway Cleanout (B0D619BQ85 Under 2" Paver)', '#059669', 'dwv');
       }
 
       if (step < 5) {
@@ -1939,7 +2005,7 @@
       ptrapJoin:    { target: [-23.0, 21.0, 12.6], yaw: -0.24, pitch:  0.06, zoom: 2.35, panX:  0, panY:  6, manualZoom: 2.25 },
       aavOffset:    { target: [-18.2, 24.8, 10.0], yaw: -0.18, pitch:  0.07, zoom: 1.85, panX: -4, panY:  8, manualZoom: 1.80 },
       drainCuts:    { target: [-20.5, 20.6, 11.4], yaw: -0.58, pitch:  0.14, zoom: 2.05, panX: -6, panY: 10, manualZoom: 1.95 },
-      cleanoutBox:  { target: [-37.0, -2.0, 9.5],  yaw: -0.34, pitch:  0.24, zoom: 2.35, panX: 12, panY: -8, manualZoom: 2.20 },
+      cleanoutBox:  { target: [-53.2, -4.0, 9.5],  yaw: -0.20, pitch:  0.14, zoom: 1.85, panX:  6, panY:  4, manualZoom: 1.80 },
       drawBot:      { target: [-17.9,  4.0, 10.0], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
       drawMid:      { target: [-17.9, 16.5, 10.5], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
       supports:     { target: [-18.5,  6.2, 8.5],  yaw: -0.44, pitch: -0.14, zoom: 1.55, panX:  0, panY: -8, manualZoom: 1.48 }
@@ -1966,7 +2032,7 @@
       roTubes:      new Set(['cold_stop', 'feed_tee', 'ro_in', 'ro_f', 'ro_w', 'ro_partJ', 'airgap', 'ro_gfci', 'ro_body'])
     };
 
-    let activeSubIdx = SUBTASK_MAP['5.0'] ? SUBTASK_MAP['5.0'].idx : 0;
+    let activeSubIdx = SUBTASK_MAP['1.2'] ? SUBTASK_MAP['1.2'].idx : 0;
     let activeStep = SUBTASKS[activeSubIdx].phase;
     let cameraMode = 'auto'; // 'auto' | 'iso' | 'front' | 'left' | 'top' | 'under' (persisted in localStorage)
     let focusMode = 'auto';  // 'auto' | 'whole' | any FOCUS_PRESETS key
@@ -2007,17 +2073,17 @@
       const valveMacro = (activeCam === 'valveFerrule');
       const roMode = (activeCam === 'roTubes' || activeCam === 'roIn' || activeCam === 'roF' || activeCam === 'roW');
 
-      // 1. Concrete Walls, Footing Ledge, Blue Foam & Dirt/Paver Floor
-      sc.addBox(-46, 0, -10, 42, -0.8, 0, MATS.concrete, 'env');
+      // 1. Concrete Walls, Footing Ledge, Blue Foam & Dirt/Paver Floor (extended left to -70" for 22" walkway cleanout!)
+      sc.addBox(-70, 0, -10, 42, -0.8, 0, MATS.concrete, 'env');
       if (!valveMacro) {
         sc.addBox(0, 0.8, -10, 42, 0, 26, MATS.concreteSd, 'env');
-        sc.addBox(-46, -13.5, -10, 0.0, 0.0, 5.5, MATS.footing, 'env');
-        sc.addBox(-46, 0, -1.5, 0.5, 0.01, 0.35, MATS.foamBlue, 'env');
-        sc.addBox(-46, 0, -0.3, 0.0, 5.5, 26, MATS.dirt, 'env');
+        sc.addBox(-70, -13.5, -10, 0.0, 0.0, 5.5, MATS.footing, 'env');
+        sc.addBox(-70, 0, -1.5, 0.5, 0.01, 0.35, MATS.foamBlue, 'env');
+        sc.addBox(-70, 0, -0.3, 0.0, 5.5, 26, MATS.dirt, 'env');
       }
 
       // Vertical AFF Elevation Scale Lines (hidden on close-up spotlighted component views to reduce noise!)
-      const hideRulerForFocus = (drawTopMode || valveMacro || roMode || activeCam === 'kone' || activeCam === 'ptrapJoin');
+      const hideRulerForFocus = (drawTopMode || valveMacro || roMode || activeCam === 'kone' || activeCam === 'ptrapJoin' || activeCam === 'cleanoutBox');
       if (showRuler && !hideRulerForFocus) {
         [0, 4.0, 16.5, 17.71, 20.525, 29.65, 30.375, 36.25, 55.0].forEach(yIn => {
           const isShelf = yIn === 4.0 || yIn === 16.5, isArm = yIn === 20.525, isAav = yIn === 29.65, isBowl = yIn === 30.375;
@@ -2032,7 +2098,7 @@
         [-8.5, -11.2, -14.0].forEach(ex => {
           sc.addFrustum([ex, -10, 2.4], [ex, 8.5, 2.4], 0.42, 0.42, 8, MATS.conduit, 'env');
         });
-        if (activeStep < 3) {
+        if (activeStep < 3 && activeCam !== 'cleanoutBox') {
           sc.addBox(-9.5, -6.2, 4.2, 8.6, 2.2, 4.5, MATS.hazardBox, 'env');
           sc.addLabel([-7.8, 6.4, 5.0], '120V Box (Relocate Wed!)', '#dc2626', 'env');
         }
@@ -2243,20 +2309,26 @@
     function updateContextualDock() {
       const sub = getCurrentSubtask();
       const showValveSim = (activeCam === 'valveFerrule');
+      const showCleanoutSim = (activeCam === 'cleanoutBox');
       const showGasketSim = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || (activeCam === 'drainCuts' && sub.phase === 6));
       const showSlideSim = (sub.sim === 'slide' || cabSlideZ > 0.1 || activeCam === 'iso');
 
-      const hasAnim = showValveSim || showGasketSim;
+      const hasAnim = showValveSim || showGasketSim || showCleanoutSim;
       dockAnimWrap.classList.toggle('hidden', !hasAnim);
       btnSlideOut.classList.toggle('hidden', !showSlideSim);
       ctxDock.classList.toggle('hidden', !hasAnim && !showSlideSim);
 
       if (hasAnim) {
-        dockAnimLabel.textContent = showValveSim ? 'Valve Hookup' : 'Gasket Stack';
+        dockAnimLabel.textContent = showValveSim ? 'Valve Hookup' : (showCleanoutSim ? 'B0D619BQ85 Box' : 'Gasket Stack');
         const pct = Math.round(animProgress * 100);
         animSlider.value = pct;
-        animPct.textContent = pct === 0 ? '0% Exploded' : (pct === 100 ? '100% Seated' : `${pct}%`);
-        btnAnimToggleEnd.textContent = pct < 50 ? 'Seat' : 'Explode';
+        if (showCleanoutSim) {
+          animPct.textContent = pct < 35 ? 'Uncut 9" (+5/16" Crash!)' : (pct === 100 ? 'Trimmed 6-1/4" (Under Paver)' : `${pct}% Trimmed`);
+          btnAnimToggleEnd.textContent = pct < 50 ? 'Show Trimmed 6-1/4"' : 'Show Uncut 9" Crash';
+        } else {
+          animPct.textContent = pct === 0 ? '0% Exploded' : (pct === 100 ? '100% Seated' : `${pct}%`);
+          btnAnimToggleEnd.textContent = pct < 50 ? 'Seat' : 'Explode';
+        }
         btnAnimPlay.innerHTML = animPlaying ? '&#10074;&#10074; Pause' : '&#9654; Play';
         btnAnimPlay.classList.toggle('is-active', animPlaying);
       }
@@ -2476,7 +2548,7 @@
       });
 
       const roView = (activeCam === 'roTubes' || activeCam === 'roIn' || activeCam === 'roF' || activeCam === 'roW');
-      if (showRuler && activeCam !== 'drawBot' && activeCam !== 'drawMid' && activeCam !== 'valveFerrule' && activeCam !== 'kone' && activeCam !== 'ptrapJoin' && !roView) {
+      if (showRuler && activeCam !== 'drawBot' && activeCam !== 'drawMid' && activeCam !== 'valveFerrule' && activeCam !== 'kone' && activeCam !== 'ptrapJoin' && activeCam !== 'cleanoutBox' && !roView) {
         const elevMarks = [
           [0, '0" Floor', '#3b82f6'],
           [4.0, '4" Bot Shelf', '#f59e0b'],
@@ -2595,7 +2667,7 @@
       expandedPhase = sub.phase;
       if (resetFocusToAuto) focusMode = 'auto';
       if (typeof sub.defaultAnim === 'number') animProgress = sub.defaultAnim;
-      else if (sub.sim !== 'gasket' && sub.sim !== 'valve') animProgress = 1.0;
+      else if (sub.sim !== 'gasket' && sub.sim !== 'valve' && sub.sim !== 'cleanout') animProgress = 1.0;
       if (sub.sim !== 'slide' && cabSlideZ > 0.1) cabSlideZ = 0.0;
       if (sub.phase !== 6 && uncutTest) uncutTest = false;
       renderAccordion();
