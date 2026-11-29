@@ -545,47 +545,46 @@
     }
     .sub-btn.active .sub-code { color: var(--primary); }
 
-    /* Single Calm Detail Card (Zero Duplication) */
-    #stepDetail {
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    /* Inline Active-Step Instructions (Zero Duplication - Single Source of Truth) */
+    .inline-detail {
+      margin: 2px 0 4px 0;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      border-left: 2.5px solid var(--primary);
       background: var(--surface);
-      padding: 10px 11px;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.45;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      flex-shrink: 0;
-      max-height: 218px;
-      overflow-y: auto;
+      gap: 6px;
     }
-    .det-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
+    .phase-group.is-leaf .inline-detail {
+      margin: 0;
+      border: 0;
+      border-top: 1px solid var(--border-soft);
+      border-left: 0;
+      border-radius: 0;
+      background: var(--surface);
     }
-    .det-title { font-weight: 700; color: var(--fg); font-size: 12.5px; }
     .det-row { font-size: 11.5px; color: var(--fg); }
     .det-key {
       display: inline-block;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
       margin-right: 5px;
     }
     .det-seal {
-      padding: 6px 8px;
-      border-radius: 6px;
+      padding: 5px 8px;
+      border-radius: 5px;
       background: var(--surface-alt);
-      border-left: 2.5px solid var(--primary);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--fg);
     }
-    .det-why { font-size: 11.5px; color: var(--muted); }
+    .det-why { font-size: 11px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -620,6 +619,7 @@
             <option value="roW">RO Hose 3: 1/4&quot; Red (W)</option>
             <option value="roTubes">All RO Hoses &amp; GFCI</option>
             <option value="faucet">Kraus Bolden Faucet</option>
+            <option value="kone">KONE Basket Strainer</option>
             <option value="gasketAnim">AirGap &amp; P-Trap Stack</option>
             <option value="ptrapJoin">Piece B &rarr; P-Trap Top</option>
             <option value="drainCuts">Arm &rarr; ABS &amp; 29&quot; AAV</option>
@@ -633,10 +633,12 @@
         <div class="menu-anchor">
           <button id="btnLayers" type="button" aria-haspopup="true" aria-expanded="false" title="Show or hide 3D model layers">
             <span>Layers</span>
-            <span id="layersCount" class="layers-count mono">12/13</span>
+            <span id="layersCount" class="layers-count mono">14/15</span>
             <span style="font-size:9px;color:var(--muted);">&#9662;</span>
           </button>
           <div id="layersPopover" class="hidden" role="menu" aria-label="Model layers">
+            <div class="menu-sec">Focus Mode</div>
+            <label class="menu-item checked" title="Dim unrelated parts to low opacity so the active step stands out clearly"><span class="menu-item-left"><input id="chkSpotlight" type="checkbox" checked />Dim Unrelated Parts</span></label>
             <div class="menu-sec">Fixtures &amp; Plumbing</div>
             <label class="menu-item checked"><span class="menu-item-left"><input id="chkFaucet" type="checkbox" checked />Kraus Faucet</span></label>
             <label class="menu-item checked"><span class="menu-item-left"><input id="chkRO" type="checkbox" checked />Waterdrop &amp; RO Hoses</span></label>
@@ -681,17 +683,17 @@
       </div>
     </div>
 
-    <!-- Main Split Viewport + Linear 1-to-8 Accordion -->
+    <!-- Main Split Viewport + Linear 1-to-8 Accordion (Inline Single Source of Truth) -->
     <div id="mainGrid">
       <div id="canvasPane">
         <canvas id="cad"></canvas>
 
         <div class="hud-crumb">
-          <div id="crumbPill" class="crumb-pill">
-            <span id="crumbCode" class="crumb-code mono">7a</span>
-            <span id="crumbTitle" class="crumb-title">Remove Loose Nut &amp; Brass Ferrule (Shutoffs)</span>
+          <div id="crashPill" class="crumb-pill crash-warn hidden">
+            <span class="crumb-code mono">CRASH</span>
+            <span class="crumb-title">Uncut 6&quot; Oatey drives J-bend 2-7/8&quot; thru 16.5&quot; shelf</span>
           </div>
-          <span class="crumb-side mono">Hot L &middot; Cold R</span>
+          <span class="crumb-side mono" style="margin-left:auto;">Hot L &middot; Cold R</span>
         </div>
 
         <div id="measHud" class="hidden mono">
@@ -718,15 +720,14 @@
         <div class="rail-head">
           <div class="rail-head-title">
             <span>Install Steps</span>
-            <span id="stepCounter" class="mono" style="color:var(--muted); font-size:11px; font-weight:500;">11 / 16</span>
+            <span id="stepCounter" class="mono" style="color:var(--muted); font-size:11px; font-weight:500;">13 / 16</span>
           </div>
           <div class="rail-nav">
-            <button id="btnStepPrev" type="button" title="Previous subtask (&larr;)">&larr; Prev</button>
-            <button id="btnStepNext" type="button" title="Next subtask (&rarr;)">Next &rarr;</button>
+            <button id="btnStepPrev" type="button" title="Previous step (&larr;)">&larr; Prev</button>
+            <button id="btnStepNext" type="button" title="Next step (&rarr;)">Next &rarr;</button>
           </div>
         </div>
         <div id="stepList"></div>
-        <div id="stepDetail"></div>
       </div>
     </div>
   </div>
@@ -816,7 +817,8 @@
       discardNut:    { rgb: [220, 38, 38],   spec: 0.35, alpha: 0.56, stroke: 'rgba(153,27,27,0.92)' },
       discardFerrule:{ rgb: [245, 158, 11],  spec: 0.55, alpha: 0.78, stroke: 'rgba(185,28,28,0.95)' },
       rubberBlk:     { rgb: [20, 24, 30],    spec: 0.14, alpha: 1.0,  stroke: 'rgba(248,250,252,0.45)' },
-      peDim:         { rgb: [148, 163, 184], spec: 0.12, alpha: 0.22, stroke: null }
+      peDim:         { rgb: [148, 163, 184], spec: 0.12, alpha: 0.16, stroke: null },
+      peInBright:    { rgb: [248, 252, 255], spec: 0.45, alpha: 1.0,  stroke: 'rgba(2,132,199,0.75)' }
     };
 
     class MeshScene {
@@ -1020,7 +1022,7 @@
           },
           {
             code: '4.2', phase: 4, title: 'Seat KONE Basket Strainer Under Sink Bowl',
-            focus: 'gasketAnim', sim: 'gasket', defaultAnim: 0.0,
+            focus: 'kone', sim: null,
             action: 'Install KONE black basket strainer into left-offset FYNDIG bowl (bottom threads land at 27-5/8" AFF). Tighten large underside locknut snugly with included rubber gasket.',
             seal: 'Included KONE rubber gasket under bowl (zero plumber putty needed on stainless).',
             why: 'Sets the exact 27-5/8" AFF top datum for Cut #1 (1-7/8" Oatey Piece A).'
@@ -1175,7 +1177,7 @@
     }
 
     function buildAngleStop(sc, x, y, z, isHot) {
-      const grp = isHot ? 'hotStack' : 'coldStack';
+      const grp = isHot ? 'hot_stop' : 'cold_stop';
       sc.addFrustum([x, y-0.9, z], [x, y-0.2, z], 0.42, 0.42, 10, MATS.pexRing, grp);
       sc.addFrustum([x, y-0.2, z], [x, y+0.65, z], 0.44, 0.44, 8, MATS.chrome, grp);
       // Exposed bare 3/8" male brass compression threads (4 crisp thread ridges!)
@@ -1555,8 +1557,8 @@
 
       // 7. Under-Deck: 3rd drinking-water line (3/8") + Kraus Part J (3/8"-to-1/4" QC Filter Adapter!)
       if (showRoPart) {
-        sc.addSweptTube([[xFaucet, 35.1, zFaucet+0.3], [xFaucet-1.2, 32.6, zFaucet+0.4]], 0.19, 8, MATS.peWhite, 'ro');
-        sc.addFrustum([xFaucet-1.2, 32.8, zFaucet+0.4], [xFaucet-1.2, 31.4, zFaucet+0.4], 0.36, 0.28, 10, MATS.qcAdapter, 'ro');
+        sc.addSweptTube([[xFaucet, 35.1, zFaucet+0.3], [xFaucet-1.2, 32.6, zFaucet+0.4]], 0.19, 8, MATS.peWhite, 'ro_partJ');
+        sc.addFrustum([xFaucet-1.2, 32.8, zFaucet+0.4], [xFaucet-1.2, 31.4, zFaucet+0.4], 0.36, 0.28, 10, MATS.qcAdapter, 'ro_partJ');
         sc.addSnap([xFaucet-1.2, 31.4, zFaucet+0.4], 'Kraus Part J (3/8"-to-1/4" RO Filter Adapter)');
         if (activeCam === 'iso') {
           sc.addLabel([xFaucet-1.2, 32.4, zFaucet+1.1], 'Kraus Part J (3/8"->1/4" RO QC)', '#0284c7', 'ro');
@@ -1627,36 +1629,39 @@
 
       // 1. KONE B08TWMP9NL Basket Strainer (fixed to FYNDIG bowl underside @ 30.375" AFF)
       if (step >= 4) {
-        sc.addFrustum([xSink, 30.375, zS], [xSink, 28.25, zS], 2.08, 1.04, 14, MATS.matteBlack, 'dwv');
-        sc.addFrustum([xSink, 28.25, zS], [xSink, 27.65, zS], 1.04, 0.96, 12, MATS.matteBlack, 'dwv');
+        sc.addFrustum([xSink, 30.375, zS], [xSink, 28.25, zS], 2.08, 1.04, 14, MATS.matteBlack, 'kone');
+        sc.addFrustum([xSink, 28.25, zS], [xSink, 27.65, zS], 1.04, 0.96, 12, MATS.matteBlack, 'kone');
         sc.addSnap([xSink, 27.65, zS], 'KONE Strainer Bottom Male Threads (27-5/8" AFF)');
         if (step < 6) {
-          sc.addFrustum([xSink, 27.65, zS], [xSink, 27.10, zS], 1.12, 1.12, 8, MATS.absHub, 'dwv');
+          sc.addFrustum([xSink, 27.65, zS], [xSink, 27.10, zS], 1.12, 1.12, 8, MATS.absHub, 'kone');
+        }
+        if (activeCam === 'kone') {
+          sc.addLabel([xSink + 2.6, 28.6, zS + 0.8], 'KONE Basket Strainer (Bottom @ 27-5/8" AFF)', '#1e293b', 'kone');
         }
       }
 
       // 2. Buried 90-deg Long-Sweep ABS Elbow @ 18-1/2" N, 8-1/2" W + Horizontal Run Left to OUTSIDE-CABINET Cleanout Box!
       const elbPts = sampleCubic([xStack, 0.10, zStack], [xStack, -2.10, zStack], [xStack-1.4, -2.60, zStack], [xStack-3.8, -2.65, zStack], 12);
-      sc.addSweptTube(elbPts, 1.10, 12, MATS.absHub, 'dwv');
-      sc.addFrustum([xStack-3.6, -2.65, zStack], [-37.9, -3.10, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv');
+      sc.addSweptTube(elbPts, 1.10, 12, MATS.absHub, 'cleanout');
+      sc.addFrustum([xStack-3.6, -2.65, zStack], [-37.9, -3.10, zStack], 0.95, 0.95, 12, MATS.absBlack, 'cleanout');
 
       // OUTSIDE-CABINET HORIZONTAL CLEANOUT (NIBCO C5814HD112 @ X=-39.5", Z=9.5" - 4-5/8" LEFT of Cabinet Leg in Open Gravel!)
       // Housed inside purchased Sand NDS 107BC SAND RTL 6" Round Valve Box (6-3/16" Top OD x 7-5/8" Bottom OD x 8-11/16" Tall!)
       const xCo = -39.5, yCo = -3.14;
-      sc.addFrustum([xCo + 1.65, yCo, zStack], [xCo - 1.65, yCo, zStack], 1.14, 1.14, 12, MATS.absHub, 'dwv');
-      sc.addFrustum([xCo + 1.50, yCo, zStack], [xCo + 1.70, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
-      sc.addFrustum([xCo - 1.70, yCo, zStack], [xCo - 1.50, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
-      sc.addFrustum([xCo, yCo, zStack], [xCo, yCo + 1.55, zStack], 1.12, 1.12, 10, MATS.absHub, 'dwv');
-      sc.addFrustum([xCo, yCo + 1.55, zStack], [xCo, yCo + 1.85, zStack], 0.96, 0.96, 10, MATS.tapeBlue, 'dwv'); // PTFE tape on plug!
-      sc.addBox(xCo - 0.46, xCo + 0.46, yCo + 1.85, yCo + 2.38, zStack - 0.46, zStack + 0.46, MATS.absHub, 'dwv');
-      sc.addFrustum([xCo - 1.60, yCo, zStack], [-45.5, yCo - 0.14, zStack], 0.95, 0.95, 12, MATS.absBlack, 'dwv'); // continues to 2" wye!
+      sc.addFrustum([xCo + 1.65, yCo, zStack], [xCo - 1.65, yCo, zStack], 1.14, 1.14, 12, MATS.absHub, 'cleanout');
+      sc.addFrustum([xCo + 1.50, yCo, zStack], [xCo + 1.70, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
+      sc.addFrustum([xCo - 1.70, yCo, zStack], [xCo - 1.50, yCo, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'cleanout');
+      sc.addFrustum([xCo, yCo, zStack], [xCo, yCo + 1.55, zStack], 1.12, 1.12, 10, MATS.absHub, 'cleanout');
+      sc.addFrustum([xCo, yCo + 1.55, zStack], [xCo, yCo + 1.85, zStack], 0.96, 0.96, 10, MATS.tapeBlue, 'cleanout'); // PTFE tape on plug!
+      sc.addBox(xCo - 0.46, xCo + 0.46, yCo + 1.85, yCo + 2.38, zStack - 0.46, zStack + 0.46, MATS.absHub, 'cleanout');
+      sc.addFrustum([xCo - 1.60, yCo, zStack], [-45.5, yCo - 0.14, zStack], 0.95, 0.95, 12, MATS.absBlack, 'cleanout'); // continues to 2" wye!
       // Exact NDS 107BC SAND RTL 6" Round Valve Box (6-3/16" Top OD = r 3.09", 7-5/8" Base OD = r 3.81", 8-11/16" H = Y -8.69"..0.0")
-      sc.addFrustum([xCo, -8.69, zStack], [xCo, 0.0, zStack], 3.81, 3.09, 16, MATS.sandBox, 'dwv', false, false);
-      sc.addFrustum([xCo, -0.32, zStack], [xCo, 0.02, zStack], 3.16, 3.16, 16, MATS.sandLid, 'dwv', false, false); // flush outer lip
+      sc.addFrustum([xCo, -8.69, zStack], [xCo, 0.0, zStack], 3.81, 3.09, 16, MATS.sandBox, 'cleanout', false, false);
+      sc.addFrustum([xCo, -0.32, zStack], [xCo, 0.02, zStack], 3.16, 3.16, 16, MATS.sandLid, 'cleanout', false, false); // flush outer lip
       // Lift overlapping 6-1/16" Sand ICV lid up +2.4" in cleanoutBox view so upward square cleanout plug is 100% visible inside!
       const lidLift = (activeCam === 'cleanoutBox') ? 2.4 : 0.0;
-      sc.addFrustum([xCo, -0.10 + lidLift, zStack], [xCo, 0.18 + lidLift, zStack], 3.03, 2.98, 16, MATS.sandLid, 'dwv');
-      sc.addBox(xCo - 0.55, xCo + 0.55, 0.18 + lidLift, 0.25 + lidLift, zStack - 0.22, zStack + 0.22, MATS.sandBox, 'dwv'); // lid finger slot
+      sc.addFrustum([xCo, -0.10 + lidLift, zStack], [xCo, 0.18 + lidLift, zStack], 3.03, 2.98, 16, MATS.sandLid, 'cleanout');
+      sc.addBox(xCo - 0.55, xCo + 0.55, 0.18 + lidLift, 0.25 + lidLift, zStack - 0.22, zStack + 0.22, MATS.sandBox, 'cleanout'); // lid finger slot
       sc.addSnap([xCo, yCo + 2.38, zStack], 'Outside Cleanout Plug (3/4" Below Flush Sand NDS 107BC Lid)');
       sc.addSnap([xCo, 0.0, zStack], 'NDS 107BC SAND RTL Center (4-5/8" Left of Cabinet Leg)');
       if (activeCam === 'cleanoutBox') {
@@ -1774,13 +1779,13 @@
 
       // E. AIRGAP ET112-001 WHITE 3-WAY INLINE RO DRAIN ADAPTER
       const yAgMid = (yAgTopBody + yAgBotBody) * 0.5;
-      sc.addFrustum([xSink, yAgTopBody + 0.36, zS], [xSink, yAgTopBody, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv');
-      sc.addFrustum([xSink, yAgTopBody, zS], [xSink, yAgBotBody, zS], 0.96, 0.96, 14, MATS.airGapWht, 'dwv');
-      sc.addFrustum([xSink, yAgBotBody, zS], [xSink, yAgBotBody - 0.36, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'dwv');
-      sc.addFrustum([xSink - 0.85, yAgMid, zS], [xSink - 1.95, yAgMid, zS], 0.72, 0.64, 12, MATS.airGapWht, 'dwv');
-      sc.addFrustum([xSink - 1.95, yAgMid, zS], [xSink - 2.54, yAgMid, zS], 0.34, 0.26, 10, MATS.airGapWin, 'dwv');
+      sc.addFrustum([xSink, yAgTopBody + 0.36, zS], [xSink, yAgTopBody, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'airgap');
+      sc.addFrustum([xSink, yAgTopBody, zS], [xSink, yAgBotBody, zS], 0.96, 0.96, 14, MATS.airGapWht, 'airgap');
+      sc.addFrustum([xSink, yAgBotBody, zS], [xSink, yAgBotBody - 0.36, zS], 0.99, 0.99, 14, MATS.pvcWhite, 'airgap');
+      sc.addFrustum([xSink - 0.85, yAgMid, zS], [xSink - 1.95, yAgMid, zS], 0.72, 0.64, 12, MATS.airGapWht, 'airgap');
+      sc.addFrustum([xSink - 1.95, yAgMid, zS], [xSink - 2.54, yAgMid, zS], 0.34, 0.26, 10, MATS.airGapWin, 'airgap');
       sc.addSnap([xSink - 2.54, yAgMid, zS], 'AirGap ET112-001 Left 1/4" RO Waste Port (3-1/2" W x 4" H Spec)');
-      if (activeCam !== 'supports' && activeCam !== 'drainCuts' && activeCam !== 'cleanoutBox' && activeCam !== 'roTubes' && activeCam !== 'roIn' && activeCam !== 'roF' && activeCam !== 'roW' && activeCam !== 'valveFerrule') {
+      if (activeCam !== 'supports' && activeCam !== 'drainCuts' && activeCam !== 'cleanoutBox' && activeCam !== 'roTubes' && activeCam !== 'roIn' && activeCam !== 'roF' && activeCam !== 'roW' && activeCam !== 'valveFerrule' && activeCam !== 'kone') {
         sc.addLabel([xSink - 3.6, yAgMid + 0.85, zS + 0.5], 'AirGap ET112-001 (4" H x 3-1/2" W, Red Waste IN)', '#2563eb', 'dwv');
       }
 
@@ -1895,11 +1900,12 @@
     const FOCUS_PRESETS = {
       iso:          { target: [-20.8, 21.8, 8.5],  yaw: -0.30, pitch:  0.16, zoom: 0.94, panX:  4, panY: -4, manualZoom: 0.96 },
       valveFerrule: { target: [-21.6, 22.3, 1.3],  yaw: -0.16, pitch:  0.12, zoom: 3.10, panX:  0, panY:  6, manualZoom: 3.05 },
-      roIn:         { target: [-26.2, 22.2, 2.2],  yaw: -0.42, pitch:  0.14, zoom: 2.15, panX:  4, panY:  6, manualZoom: 2.05 },
-      roF:          { target: [-27.2, 27.6, 2.8],  yaw: -0.46, pitch:  0.12, zoom: 2.15, panX:  4, panY:  6, manualZoom: 2.05 },
-      roW:          { target: [-27.4, 24.0, 7.6],  yaw: -0.62, pitch:  0.18, zoom: 2.05, panX:  6, panY:  6, manualZoom: 1.95 },
-      roTubes:      { target: [-26.2, 24.8, 5.8],  yaw: -0.56, pitch:  0.14, zoom: 1.84, panX:  4, panY: 10, manualZoom: 1.80 },
+      roIn:         { target: [-26.2, 22.2, 2.2],  yaw: -0.42, pitch:  0.14, zoom: 2.25, panX:  4, panY:  6, manualZoom: 2.15 },
+      roF:          { target: [-27.2, 27.6, 2.8],  yaw: -0.46, pitch:  0.12, zoom: 2.20, panX:  4, panY:  6, manualZoom: 2.10 },
+      roW:          { target: [-27.4, 24.0, 7.6],  yaw: -0.62, pitch:  0.18, zoom: 2.10, panX:  6, panY:  6, manualZoom: 2.00 },
+      roTubes:      { target: [-26.2, 24.8, 5.8],  yaw: -0.56, pitch:  0.14, zoom: 1.88, panX:  4, panY: 10, manualZoom: 1.82 },
       faucet:       { target: [-23.5, 44.5, 6.8],  yaw: -0.52, pitch:  0.12, zoom: 2.35, panX:  0, panY:  6, manualZoom: 2.20 },
+      kone:         { target: [-23.5, 29.2, 12.2], yaw: -0.34, pitch:  0.08, zoom: 2.55, panX:  0, panY:  8, manualZoom: 2.40 },
       gasketAnim:   { target: [-23.0, 20.6, 12.2], yaw: -0.26, pitch:  0.06, zoom: 2.15, panX:  0, panY:  6, manualZoom: 2.05 },
       ptrapJoin:    { target: [-23.0, 17.6, 12.6], yaw: -0.22, pitch:  0.05, zoom: 2.85, panX:  0, panY: 12, manualZoom: 2.65 },
       drainCuts:    { target: [-20.5, 20.6, 11.4], yaw: -0.58, pitch:  0.14, zoom: 2.08, panX: -6, panY: 12, manualZoom: 1.98 },
@@ -1909,12 +1915,33 @@
       supports:     { target: [-18.5,  6.2, 8.5],  yaw: -0.44, pitch: -0.14, zoom: 1.55, panX:  0, panY: -8, manualZoom: 1.48 }
     };
 
-    let activeSubIdx = SUBTASK_MAP['8.3'] ? SUBTASK_MAP['8.3'].idx : 0;
+    // Active-Step Spatial Spotlight: keeps ONLY the active step's parts at 100% color/opacity
+    // and ghosts unrelated items down to ~11% neutral silhouettes so there is zero visual noise!
+    const SPOTLIGHT_GROUPS = {
+      iso:          null,
+      drawBot:      null,
+      drawMid:      null,
+      valveFerrule: null,
+      supports:     new Set(['support', 'cabinet']),
+      cleanoutBox:  new Set(['cleanout']),
+      faucet:       new Set(['sink', 'ro_partJ']),
+      kone:         new Set(['kone']),
+      gasketAnim:   new Set(['kone', 'airgap', 'dwv']),
+      ptrapJoin:    new Set(['airgap', 'dwv']),
+      drainCuts:    new Set(['dwv', 'cleanout']),
+      roIn:         new Set(['cold_stop', 'feed_tee', 'ro_in', 'ro_body']),
+      roF:          new Set(['ro_f', 'ro_partJ', 'ro_body']),
+      roW:          new Set(['ro_w', 'airgap', 'ro_body']),
+      roTubes:      new Set(['cold_stop', 'feed_tee', 'ro_in', 'ro_f', 'ro_w', 'ro_partJ', 'airgap', 'ro_gfci', 'ro_body'])
+    };
+
+    let activeSubIdx = SUBTASK_MAP['8.1'] ? SUBTASK_MAP['8.1'].idx : 0;
     let activeStep = SUBTASKS[activeSubIdx].phase;
     let cameraMode = 'auto'; // 'auto' | 'iso' | 'front' | 'left' | 'top' | 'under' (persisted in localStorage)
     let focusMode = 'auto';  // 'auto' | 'whole' | any FOCUS_PRESETS key
-    let activeCam = SUBTASKS[activeSubIdx].focus; // resolved effective focus key consumed by 3D scene builders
+    let activeCam = SUBTASKS[activeSubIdx].focus;
     let expandedPhase = SUBTASKS[activeSubIdx].phase;
+    let spotlightMode = true;
 
     try {
       const savedCam = localStorage.getItem(CAM_STORAGE_KEY);
@@ -1958,8 +1985,9 @@
         sc.addBox(-46, 0, -0.3, 0.0, 5.5, 26, MATS.dirt, 'env');
       }
 
-      // Vertical AFF Elevation Scale Lines
-      if (showRuler && !drawTopMode && !valveMacro) {
+      // Vertical AFF Elevation Scale Lines (hidden on close-up spotlighted component views to reduce noise!)
+      const hideRulerForFocus = (drawTopMode || valveMacro || roMode || activeCam === 'kone' || activeCam === 'ptrapJoin');
+      if (showRuler && !hideRulerForFocus) {
         [0, 4.0, 16.5, 17.71, 20.525, 29.0, 30.375, 36.25, 55.0].forEach(yIn => {
           const isShelf = yIn === 4.0 || yIn === 16.5, isArm = yIn === 20.525, isAav = yIn === 29.0, isBowl = yIn === 30.375;
           sc.addLine([-38.8, yIn, 0.15], [-0.2, yIn, 0.15],
@@ -2049,30 +2077,32 @@
         buildKrausFaucet(sc, xFaucet, zFaucet + cabSlideZ, xColdStop, zColdStop, xHotStop, zHotStop, yStop, activeStep >= 7 && showPEX && cabSlideZ < 0.1, showRO);
       }
 
-      // 7. Waterdrop G2P600 RO + Feed Tee + Selective Subtask Hose Highlighting (8a / 8b / 8c / 8d)
+      // 7. Waterdrop G2P600 RO + Feed Tee + Selective Subtask Hose Highlighting (8.1 / 8.2 / 8.3 / 8.4)
       if (showRO && activeStep >= 7 && !drawTopMode) {
         const yFeedSide = yStop + 1.90;
-        sc.addFrustum([xColdStop, yStop+1.15, zColdStop], [xColdStop, yStop+2.65, zColdStop], 0.42, 0.42, 6, MATS.chrome, 'ro');
-        sc.addFrustum([xColdStop-0.95, yFeedSide, zColdStop], [xColdStop, yFeedSide, zColdStop], 0.30, 0.30, 8, MATS.chrome, 'ro');
+        sc.addFrustum([xColdStop, yStop+1.15, zColdStop], [xColdStop, yStop+2.65, zColdStop], 0.42, 0.42, 6, MATS.chrome, 'feed_tee');
+        sc.addFrustum([xColdStop-0.95, yFeedSide, zColdStop], [xColdStop, yFeedSide, zColdStop], 0.30, 0.30, 8, MATS.chrome, 'feed_tee');
+        sc.addFrustum([xColdStop-1.10, yFeedSide, zColdStop], [xColdStop-0.92, yFeedSide, zColdStop], 0.34, 0.34, 8, MATS.slipBlue, 'feed_tee');
         if (activeCam === 'iso') {
           sc.addLabel([xColdStop, yStop+3.2, zColdStop+1.0], 'Waterdrop 3/8" Feed Tee (Cold Stop)', '#0284c7', 'ro');
         }
       }
       if (showRO && activeStep >= 8 && !drawTopMode) {
-        sc.addBox(-33.70, -27.79, 16.5, 30.48, 3.0 + cabSlideZ, 20.33 + cabSlideZ, roMode ? MATS.roGhost : MATS.roUnit, 'ro');
-        sc.addBox(-33.30, -28.19, 17.0, 29.9, 20.33 + cabSlideZ, 20.58 + cabSlideZ, roMode ? MATS.roGhost : MATS.roFace, 'ro');
-        sc.addBox(-33.0, -29.8, 26.0, 29.5, 0.1, 1.6, MATS.gfciGood, 'ro');
+        sc.addBox(-33.70, -27.79, 16.5, 30.48, 3.0 + cabSlideZ, 20.33 + cabSlideZ, roMode ? MATS.roGhost : MATS.roUnit, 'ro_body');
+        sc.addBox(-33.30, -28.19, 17.0, 29.9, 20.33 + cabSlideZ, 20.58 + cabSlideZ, roMode ? MATS.roGhost : MATS.roFace, 'ro_body');
+        sc.addBox(-33.0, -29.8, 26.0, 29.5, 0.1, 1.6, MATS.gfciGood, 'ro_gfci');
         if (cabSlideZ < 0.1) {
-          sc.addBox(-32.4, -30.5, 26.6, 28.4, 1.6, 3.0, MATS.powerCord, 'ro');
-          sc.addSweptTube(sampleCubic([-31.4, 26.6, 2.2], [-32.2, 24.5, 2.3], [-32.4, 22.5, 2.5], [-32.4, 20.6, 3.0], 12), 0.14, 6, MATS.powerCord, 'ro');
+          sc.addBox(-32.4, -30.5, 26.6, 28.4, 1.6, 3.0, MATS.powerCord, 'ro_gfci');
+          sc.addSweptTube(sampleCubic([-31.4, 26.6, 2.2], [-32.2, 24.5, 2.3], [-32.4, 22.5, 2.5], [-32.4, 20.6, 3.0], 12), 0.14, 6, MATS.powerCord, 'ro_gfci');
         }
 
         const pInPort  = [-31.8, 22.8, 3.0 + cabSlideZ];
         const pFPort   = [-30.6, 24.4, 3.0 + cabSlideZ];
         const pWPort   = [-29.2, 22.8, 3.0 + cabSlideZ];
+        const portGrps = ['ro_in', 'ro_f', 'ro_w'];
         [pInPort, pFPort, pWPort].forEach((pt, idx) => {
-          sc.addFrustum([pt[0], pt[1], pt[2]], [pt[0], pt[1], pt[2] - 0.55], idx === 0 ? 0.34 : 0.25, idx === 0 ? 0.34 : 0.25, 10, MATS.pvcWhite, 'ro');
-          sc.addFrustum([pt[0], pt[1], pt[2] - 0.40], [pt[0], pt[1], pt[2] - 0.58], idx === 0 ? 0.39 : 0.29, idx === 0 ? 0.39 : 0.29, 10, MATS.slipBlue, 'ro');
+          sc.addFrustum([pt[0], pt[1], pt[2]], [pt[0], pt[1], pt[2] - 0.55], idx === 0 ? 0.34 : 0.25, idx === 0 ? 0.34 : 0.25, 10, MATS.pvcWhite, portGrps[idx]);
+          sc.addFrustum([pt[0], pt[1], pt[2] - 0.40], [pt[0], pt[1], pt[2] - 0.58], idx === 0 ? 0.39 : 0.29, idx === 0 ? 0.39 : 0.29, 10, MATS.slipBlue, portGrps[idx]);
         });
 
         const hiIn = (!roMode || activeCam === 'roTubes' || activeCam === 'roIn');
@@ -2081,13 +2111,13 @@
 
         const yFeedSide = yStop + 1.90;
         if (cabSlideZ < 0.1) {
-          sc.addSweptTube(sampleCubic([xColdStop-0.95, yFeedSide, zColdStop], [-25.2, yFeedSide+1.4, 2.0], [-29.8, 21.8, 2.1], [pInPort[0], pInPort[1], pInPort[2]-0.50], 16), activeCam === 'roIn' ? 0.26 : 0.22, 8, hiIn ? MATS.peWhite : MATS.peDim, 'ro');
+          sc.addSweptTube(sampleCubic([xColdStop-1.08, yFeedSide, zColdStop], [-25.2, yFeedSide+1.4, 2.0], [-29.8, 21.8, 2.1], [pInPort[0], pInPort[1], pInPort[2]-0.50], 16), activeCam === 'roIn' ? 0.28 : 0.22, 8, hiIn ? (activeCam === 'roIn' ? MATS.peInBright : MATS.peWhite) : MATS.peDim, 'ro_in');
         }
-        sc.addSweptTube(sampleCubic([pFPort[0], pFPort[1], pFPort[2]-0.50], [-30.2, 28.4, 2.2 + cabSlideZ], [-27.2, 30.8, 2.9 + cabSlideZ], [xFaucet-1.2, 31.4, zFaucet+0.4 + cabSlideZ], 16), activeCam === 'roF' ? 0.18 : 0.14, 8, hiF ? MATS.pePure : MATS.peDim, 'ro');
+        sc.addSweptTube(sampleCubic([pFPort[0], pFPort[1], pFPort[2]-0.50], [-30.2, 28.4, 2.2 + cabSlideZ], [-27.2, 30.8, 2.9 + cabSlideZ], [xFaucet-1.2, 31.4, zFaucet+0.4 + cabSlideZ], 16), activeCam === 'roF' ? 0.20 : 0.14, 8, hiF ? MATS.pePure : MATS.peDim, 'ro_f');
         const pAg = dwvInfo.airGapPort;
         const wasteSlideX = -1.6 * (1.0 - animProgress);
         const pWasteEnd = [pAg[0] + wasteSlideX, pAg[1], pAg[2]];
-        sc.addSweptTube(sampleCubic([pWPort[0], pWPort[1], pWPort[2]-0.50], [-27.2, 22.8, 5.2 + cabSlideZ], [-27.2, pAg[1], 9.4 + cabSlideZ], pWasteEnd, 16), activeCam === 'roW' ? 0.18 : 0.14, 8, hiW ? MATS.peWasteRed : MATS.peDim, 'ro');
+        sc.addSweptTube(sampleCubic([pWPort[0], pWPort[1], pWPort[2]-0.50], [-27.2, 22.8, 5.2 + cabSlideZ], [-27.2, pAg[1], 9.4 + cabSlideZ], pWasteEnd, 16), activeCam === 'roW' ? 0.20 : 0.14, 8, hiW ? MATS.peWasteRed : MATS.peDim, 'ro_w');
 
         sc.addSnap(pInPort, 'Waterdrop Rear IN Port (Thick 3/8" White Tube)');
         sc.addSnap(pFPort,  'Waterdrop Rear F Port (Thin 1/4" Pure White Tube)');
@@ -2148,9 +2178,7 @@
     const btnLayers = document.getElementById('btnLayers');
     const layersPopover = document.getElementById('layersPopover');
     const layersCount = document.getElementById('layersCount');
-    const crumbPill = document.getElementById('crumbPill');
-    const crumbCode = document.getElementById('crumbCode');
-    const crumbTitle = document.getElementById('crumbTitle');
+    const crashPill = document.getElementById('crashPill');
     const btnModeOrbit = document.getElementById('btnModeOrbit');
     const btnModePan = document.getElementById('btnModePan');
     const btnMeasure = document.getElementById('btnMeasure');
@@ -2210,16 +2238,7 @@
       btnSlideOut.textContent = cabSlideZ > 0.1 ? 'Slide Back In' : 'Slide Out +14"';
       btnUncutTest.classList.toggle('is-danger', uncutTest);
       btnUncutTest.textContent = uncutTest ? 'Restore Trimmed Cuts' : '6" Crash Test';
-
-      if (uncutTest) {
-        crumbPill.classList.add('crash-warn');
-        crumbCode.textContent = 'CRASH';
-        crumbTitle.textContent = 'Uncut 6" Oatey drives J-bend 2-7/8" thru 16.5" shelf';
-      } else {
-        crumbPill.classList.remove('crash-warn');
-        crumbCode.textContent = sub.code;
-        crumbTitle.textContent = sub.title;
-      }
+      crashPill.classList.toggle('hidden', !uncutTest);
     }
 
     function setAnimProgress(p) {
@@ -2355,25 +2374,38 @@
 
       const cx = W * 0.50, cy = H * 0.54;
       const sc = Math.min(W / 50, H / 62) * zoom;
+      const spotSet = (spotlightMode && cabSlideZ < 0.1 && !uncutTest) ? (SPOTLIGHT_GROUPS[activeCam] || null) : null;
 
       const drawList = [];
       for (let i = 0; i < cachedScene.faces.length; i++) {
         const f = cachedScene.faces[i];
+        const isDimmed = !!(spotSet && !spotSet.has(f.group));
         const cv = f.verts.map(worldToCam);
         const n = V3.norm(V3.cross(V3.sub(cv[1], cv[0]), V3.sub(cv[2], cv[0])));
-        if (!f.doubleSided && f.mat.alpha >= 0.99 && n[2] < -0.18) continue;
+        if (!isDimmed && !f.doubleSided && f.mat.alpha >= 0.99 && n[2] < -0.18) continue;
+        if (isDimmed && n[2] < -0.25) continue;
         const avgZ = (cv[0][2] + cv[1][2] + cv[2][2] + cv[3][2]) * 0.25;
         const nUse = n[2] < 0 ? V3.mul(n, -1) : n;
         const diff = Math.max(0, V3.dot(nUse, LIGHT_DIR));
         const halfV = V3.norm(V3.add(LIGHT_DIR, [0, 0, 1]));
-        const spec = Math.pow(Math.max(0, V3.dot(nUse, halfV)), 22) * f.mat.spec;
+        const spec = Math.pow(Math.max(0, V3.dot(nUse, halfV)), 22) * (isDimmed ? 0.04 : f.mat.spec);
         const shade = 0.44 + 0.56 * diff;
-        const r = Math.min(255, Math.round(f.mat.rgb[0] * shade + 255 * spec));
-        const g = Math.min(255, Math.round(f.mat.rgb[1] * shade + 255 * spec));
-        const b = Math.min(255, Math.round(f.mat.rgb[2] * shade + 255 * spec));
-        drawList.push({ z: avgZ, sp: cv.map(c => camToScreen(c, cx, cy, sc)), fill: `rgba(${r},${g},${b},${f.mat.alpha})`, stroke: f.mat.stroke });
+        let baseR = f.mat.rgb[0], baseG = f.mat.rgb[1], baseB = f.mat.rgb[2];
+        let alpha = f.mat.alpha, stroke = f.mat.stroke;
+        if (isDimmed) {
+          // Desaturate unrelated parts toward calm slate & reduce opacity so the active step pops unmistakably
+          baseR = baseR * 0.28 + 136 * 0.72;
+          baseG = baseG * 0.28 + 142 * 0.72;
+          baseB = baseB * 0.28 + 150 * 0.72;
+          alpha = Math.min(0.11, alpha * 0.13);
+          stroke = null;
+        }
+        const r = Math.min(255, Math.round(baseR * shade + 255 * spec));
+        const g = Math.min(255, Math.round(baseG * shade + 255 * spec));
+        const b = Math.min(255, Math.round(baseB * shade + 255 * spec));
+        drawList.push({ z: avgZ, sp: cv.map(c => camToScreen(c, cx, cy, sc)), fill: `rgba(${r},${g},${b},${alpha.toFixed(3)})`, stroke, dim: isDimmed });
       }
-      drawList.sort((a, b) => a.z - b.z);
+      drawList.sort((a, b) => (a.dim === b.dim) ? (a.z - b.z) : (a.dim ? -1 : 1));
 
       for (let i = 0; i < drawList.length; i++) {
         const d = drawList[i];
@@ -2419,7 +2451,8 @@
         ctx.restore();
       });
 
-      if (showRuler && activeCam !== 'drawBot' && activeCam !== 'drawMid' && activeCam !== 'valveFerrule') {
+      const roView = (activeCam === 'roTubes' || activeCam === 'roIn' || activeCam === 'roF' || activeCam === 'roW');
+      if (showRuler && activeCam !== 'drawBot' && activeCam !== 'drawMid' && activeCam !== 'valveFerrule' && activeCam !== 'kone' && activeCam !== 'ptrapJoin' && !roView) {
         const elevMarks = [
           [0, '0" Floor', '#3b82f6'],
           [4.0, '4" Bot Shelf', '#f59e0b'],
@@ -2547,11 +2580,22 @@
 
     function renderAccordion() {
       const list = document.getElementById('stepList');
-      const det = document.getElementById('stepDetail');
       const cur = getCurrentSubtask();
       stepCounter.textContent = `${activeSubIdx + 1} / ${SUBTASKS.length}`;
       list.innerHTML = '';
 
+      const makeInlineDetail = (s) => {
+        const box = document.createElement('div');
+        box.className = 'inline-detail';
+        box.innerHTML = `
+          <div class="det-row"><span class="det-key">Do</span>${s.action}</div>
+          <div class="det-seal"><span class="det-key">Seal</span>${s.seal}</div>
+          <div class="det-why"><span class="det-key">Why</span>${s.why}</div>
+        `;
+        return box;
+      };
+
+      let activeNode = null;
       PHASES.forEach(ph => {
         const isLeaf = (ph.subs.length === 1);
         const isCurrentPhase = (ph.num === cur.phase);
@@ -2582,30 +2626,34 @@
         });
         wrap.appendChild(head);
 
-        if (isOpen) {
+        if (isLeaf && isCurrentPhase) {
+          wrap.appendChild(makeInlineDetail(ph.subs[0]));
+          activeNode = wrap;
+        } else if (isOpen) {
           const sl = document.createElement('div');
           sl.className = 'sub-list';
           ph.subs.forEach(s => {
+            const isActiveSub = (s.code === cur.code);
             const sb = document.createElement('button');
             sb.type = 'button';
-            sb.className = `sub-btn ${s.code === cur.code ? 'active' : ''}`;
+            sb.className = `sub-btn ${isActiveSub ? 'active' : ''}`;
             sb.innerHTML = `<span class="sub-code mono">${s.code}</span><span>${s.title}</span>`;
             sb.addEventListener('click', () => setSubtask(SUBTASK_MAP[s.code].idx, true));
             sl.appendChild(sb);
+            if (isActiveSub) {
+              const detBox = makeInlineDetail(s);
+              sl.appendChild(detBox);
+              activeNode = sb;
+            }
           });
           wrap.appendChild(sl);
         }
         list.appendChild(wrap);
       });
 
-      det.innerHTML = `
-        <div class="det-head">
-          <span class="det-title">${cur.code} &middot; ${cur.title}</span>
-        </div>
-        <div class="det-row"><span class="det-key">Do</span>${cur.action}</div>
-        <div class="det-seal"><span class="det-key">Seal</span>${cur.seal}</div>
-        <div class="det-why"><span class="det-key">Why</span>${cur.why}</div>
-      `;
+      if (activeNode && typeof activeNode.scrollIntoView === 'function') {
+        try { activeNode.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      }
     }
 
     // Decoupled Camera & Focus Dropdowns
@@ -2620,12 +2668,14 @@
       if (focusMode === 'valveFerrule' && activeStep < 7) activeStep = 7;
       if ((focusMode === 'roIn' || focusMode === 'roF' || focusMode === 'roW' || focusMode === 'roTubes') && activeStep < 8) activeStep = 8;
       if ((focusMode === 'gasketAnim' || focusMode === 'ptrapJoin' || focusMode === 'drainCuts') && activeStep < 6) activeStep = 6;
+      if ((focusMode === 'kone' || focusMode === 'faucet') && activeStep < 4) activeStep = 4;
       if ((focusMode === 'valveFerrule' || focusMode === 'gasketAnim' || focusMode === 'ptrapJoin') && animProgress >= 0.99) animProgress = 0.0;
       applyFraming();
     });
 
     // Canonical GM3 Multi-Select Layers Popover
     const LAYER_BINDS = [
+      ['chkSpotlight', v => { spotlightMode = v; }],
       ['chkFaucet',    v => { showFaucet = v; }],
       ['chkRO',        v => { showRO = v; }],
       ['chkHeater',    v => { showHeater = v; }],
@@ -2685,7 +2735,7 @@
       renderFrame();
     });
     document.getElementById('btnElemsMinimal').addEventListener('click', () => {
-      const keep = new Set(['chkFaucet','chkRO','chkHeater','chkPEX','chkDWV','chkSinkTop','chkCabinet','chkMidShelf','chkSupports']);
+      const keep = new Set(['chkSpotlight','chkFaucet','chkRO','chkHeater','chkPEX','chkDWV','chkSinkTop','chkCabinet','chkMidShelf','chkSupports']);
       LAYER_BINDS.forEach(([id, setter]) => {
         const val = keep.has(id);
         setter(val);
