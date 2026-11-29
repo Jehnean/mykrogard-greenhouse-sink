@@ -689,10 +689,6 @@
         <canvas id="cad"></canvas>
 
         <div class="hud-crumb">
-          <div id="crashPill" class="crumb-pill crash-warn hidden">
-            <span class="crumb-code mono">CRASH</span>
-            <span class="crumb-title">Uncut 6&quot; Oatey drives J-bend 2-7/8&quot; thru 16.5&quot; shelf</span>
-          </div>
           <span class="crumb-side mono" style="margin-left:auto;">Hot L &middot; Cold R</span>
         </div>
 
@@ -705,12 +701,11 @@
           <div id="dockAnimWrap" class="bar-grp hidden">
             <span id="dockAnimLabel" class="dock-lbl">Assembly</span>
             <button id="btnAnimPlay" type="button">&#9654; Play</button>
-            <input id="animSlider" type="range" min="0" max="100" value="0" aria-label="Assembly progress" />
-            <span id="animPct" class="dock-pct mono">0% Exploded</span>
-            <button id="btnAnimToggleEnd" type="button">Seat</button>
+            <input id="animSlider" type="range" min="0" max="100" value="100" aria-label="Assembly progress" />
+            <span id="animPct" class="dock-pct mono">100% Seated</span>
+            <button id="btnAnimToggleEnd" type="button">Explode</button>
           </div>
           <button id="btnSlideOut" type="button" class="hidden" title="Slide cabinet +14 in. forward to verify clearances">Slide Out +14&quot;</button>
-          <button id="btnUncutTest" type="button" class="hidden" title="Simulate leaving Oatey tailpiece uncut at 6 in.">6&quot; Crash Test</button>
         </div>
 
         <div class="hud-nav" id="navHud">R Orbit &middot; P Pan &middot; M Measure</div>
@@ -1046,24 +1041,24 @@
         subs: [
           {
             code: '6.1', phase: 6, title: 'Stack KONE, Flat Washer, Piece A (1-7/8") & AirGap',
-            focus: 'gasketAnim', sim: 'gasket', defaultAnim: 0.0,
-            action: 'Slide KONE dark nut UP under Piece A flange, drop YELLOW flat washer ON TOP of flange, tighten to KONE. Slide AirGap top white nut + Blue Washer #1 (FLAT UP / TAPER DOWN) onto Piece A bottom and seat into AirGap ET112 top (4" H x 3-1/2" W).',
-            seal: '100% DRY slip-joints (zero tape, zero goo). Hand-tight plus 1/4 turn.',
-            why: 'Trimming Oatey Piece A to 1-7/8" lifts the J-bend +1-1/4" clear above the 16.5" middle shelf (uncut 6" crashes 2-7/8" through!).'
+            focus: 'gasketAnim', sim: 'gasket', defaultAnim: 1.0,
+            action: 'Slide KONE dark nut UP under Piece A flange, drop YELLOW flat washer ON TOP of flange, tighten to KONE. Slide AirGap top white nut + Blue Washer #1 (FLAT UP / TAPER DOWN) onto Piece A bottom and seat into AirGap ET112 top (4" H x 3-1/2" W). Click Explode below anytime to inspect washer orientation.',
+            seal: '100% DRY slip-joints (zero glue, zero tape). Hand-tight plus 1/4 turn.',
+            why: 'Trimming Oatey Piece A to 1-7/8" keeps the J-bend +1-1/4" clear above the 16.5" middle shelf.'
           },
           {
             code: '6.2', phase: 6, title: 'Pre-Load 4 Rings on Piece B (2-1/2") -> P-Trap Top',
-            focus: 'ptrapJoin', sim: 'gasket', defaultAnim: 0.0,
-            action: 'Pre-load 4 rings onto 2-1/2" Piece B from top to bottom: (1) Blue Washer #2 taper UP, (2) AirGap bottom white nut threads UP, (3) P-trap white nut threads DOWN, (4) thin 1-1/2" Blue Washer #3 flat UP / taper DOWN into Dearborn J-bend.',
-            seal: '100% DRY slip-joints. Discard any thick stepped 1-1/4" reducing washer.',
-            why: 'Every beveled blue washer keeps its flat shoulder against the screw nut and wedges its tapered cone INTO the fitting socket.'
+            focus: 'ptrapJoin', sim: 'gasket', defaultAnim: 1.0,
+            action: 'Pre-load 4 rings onto 2-1/2" Piece B from top to bottom: (1) Blue Washer #2 taper UP, (2) AirGap bottom white nut threads UP, (3) P-trap white nut threads DOWN, (4) ONE standard THIN 1-1/2" Blue Washer #3 flat UP / taper DOWN into Dearborn J-bend. Click Explode below to separate the 4 rings.',
+            seal: '100% DRY slip-joints (zero glue, zero tape). Discard any thick stepped 1-1/4" reducing washer.',
+            why: 'Every beveled blue washer puts its flat face against the screw nut and wedges its tapered cone INTO the fitting socket.'
           },
           {
-            code: '6.3', phase: 6, title: 'Seat Molded Lip, Sloped Arm & Washer #4 -> San Tee',
+            code: '6.3', phase: 6, title: 'Black Union Nut (No Washer), White Arm & ABS Adapter',
             focus: 'drainCuts', sim: 'gasket', defaultAnim: 1.0,
-            action: 'Glue black spigot trap adapter straight into San Tee side hub. Swivel J-bend forward-right (~72 deg). Trim 8" white arm to 3" exposed straight (~5-5/8" total, trim ~2-3/8" off). Seat molded lip into black union nut (NO washer) and Blue Washer #4 (FLAT LEFT / TAPER RIGHT) into spigot adapter.',
-            seal: 'Black union nut = molded plastic lip ONLY (zero washer). Spigot adapter = 1 thin 1-1/2" blue washer DRY.',
-            why: 'Direct spigot adapter eliminates an extra black stub and gives ~1/8" natural downhill drain pitch into the San Tee.'
+            action: '1) Seat white wall bend molded plastic lip directly into the black union nut (NO washer!). 2) Dry-fit black ABS spigot trap adapter onto the straight white arm with black nut + ONE standard THIN 1-1/2" blue washer (FLAT LEFT / TAPER RIGHT), trim arm with fine hacksaw (~3" exposed straight, ~1/8" downhill slope). 3) Glue black ABS spigot adapter into black ABS San Tee side hub using BLACK ABS CEMENT ONLY.',
+            seal: 'Black-to-Black (ABS adapter -> San Tee): BLACK ABS CEMENT ONLY (zero primer!). White-to-Black (white arm -> black adapter): ZERO GLUE (1 thin 1-1/2" blue washer DRY). Middle black union nut: ZERO WASHER, ZERO GLUE.',
+            why: 'White Dearborn pipe is polypropylene (no glue sticks to it), so the black ABS trap adapter creates a mechanical dry slip-joint transition while gluing pure ABS-to-ABS into the San Tee.'
           }
         ]
       },
@@ -1612,20 +1607,19 @@
       const zS = zSink + zOff, zUJ = zU + zOff; // Sink-attached parts slide straight forward (+Z) with cabinet when decoupled!
       const yArm = 20.525 - uncutDrop; // Lifted +3/8" by 1-7/8" Piece A cut -> +1-1/4" J-bend clearance above 16.5" shelf!
 
-      // Explode offsets along assembly axes (compact, 100% visible from KONE -> Piece A -> AirGap -> Piece B -> Dearborn P-Trap!)
-      // Piece B (2-1/2") carries all 4 pre-loaded rings in real life: Washer #2 (taper UP), AirGap bot nut (UP), P-trap top nut (DOWN), Washer #3 (taper DOWN)!
-      const dyFlatW   = -0.35 * exp;
-      const dyPieceA  = -0.80 * exp;
-      const dyKoneNut = -1.35 * exp;
-      const dyAgTopN  = -1.75 * exp;
-      const dyAgTopW  = -2.25 * exp;
-      const dyAirGap  = -2.90 * exp;
-      const dyAgBotW  = -3.45 * exp;
-      const dyAgBotN  = -4.05 * exp;
-      const dyPieceB  = -4.15 * exp; // Centered inside all 4 pre-loaded rings (Y=19.70 -> 17.20 at exp=1!)
-      const dyJbNut   = -3.95 * exp; // Sits back-to-back right below AirGap Bottom Nut ON Piece B (18.40 -> 17.80 at exp=1)!
-      const dyJbWash  = -4.55 * exp; // Sits at lower end of Piece B (17.60 -> 17.20 at exp=1), taper DOWN into P-trap!
-      const dyJbend   = -5.35 * exp; // P-trap male neck sits right below Washer #3 (16.83 at exp=1), full U-bend 100% in frame!
+      // Compact, strictly monotonic explode offsets (keeps full P-trap & wall arm cleanly aligned inside viewport!)
+      const dyFlatW   = -0.20 * exp;
+      const dyPieceA  = -0.45 * exp;
+      const dyKoneNut = -0.75 * exp;
+      const dyAgTopN  = -1.00 * exp;
+      const dyAgTopW  = -1.25 * exp;
+      const dyAirGap  = -1.55 * exp;
+      const dyAgBotW  = -1.85 * exp;
+      const dyAgBotN  = -2.15 * exp;
+      const dyPieceB  = -2.25 * exp;
+      const dyJbNut   = -2.45 * exp;
+      const dyJbWash  = -2.75 * exp;
+      const dyJbend   = -3.15 * exp;
 
       // 1. KONE B08TWMP9NL Basket Strainer (fixed to FYNDIG bowl underside @ 30.375" AFF)
       if (step >= 4) {
@@ -1841,35 +1835,38 @@
       }
 
       // J. CUT #3: WHITE 90-DEG WALL ARM WITH FACTORY-MOLDED PLASTIC CONE LIP + ~1/8" DOWNHILL SLOPE -> BLACK SPIGOT ADAPTER DIRECT INTO SAN TEE!
-      const armSlide = -1.6 * exp;
-      const pWallStart = [xU + armDir[0]*armSlide, 20.02 - uncutDrop + dyJbend*0.45, zU + armDir[2]*armSlide];
+      const armSlide = -1.1 * exp;
+      const pWallStart = [xU + armDir[0]*armSlide, 20.02 - uncutDrop + dyJbend*0.75, zU + armDir[2]*armSlide];
       // Molded integrated white beveled plastic lip/cone right on the curved inlet end of the Dearborn wall tube!
       sc.addFrustum([pWallStart[0], pWallStart[1] + 0.16, pWallStart[2]], [pWallStart[0], pWallStart[1] - 0.16, pWallStart[2]], 1.00, 0.84, 14, MATS.pvcWhite, 'dwv');
-      const pWallTurn  = V3.add([pWallStart[0], yArm + dyJbend*0.45, pWallStart[2]], V3.mul(armDir, 1.45));
+      const pWallTurn  = V3.add([pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]], V3.mul(armDir, 1.45));
       const pAdapterNutFace  = V3.add(pSanCenter, V3.mul(armDir, -2.90));
       const pAdapterHubFace  = V3.add(pSanCenter, V3.mul(armDir, -1.75));
       const pAdapterSpigotIn = V3.add(pSanCenter, V3.mul(armDir, -1.00));
       const pTubeCutEnd      = V3.add(pAdapterNutFace, V3.mul(armDir, 1.15 + armSlide));
       const wallCurve = sampleCubic(
         pWallStart,
-        [pWallStart[0], yArm + dyJbend*0.45, pWallStart[2]],
-        V3.add([pWallStart[0], yArm + dyJbend*0.45, pWallStart[2]], V3.mul(armDir, 0.55)),
+        [pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]],
+        V3.add([pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]], V3.mul(armDir, 0.55)),
         pWallTurn, 8
       );
       sc.addSweptTube([...wallCurve, pTubeCutEnd], 0.80, 12, MATS.pvcWhite, 'dwv');
       if (activeCam === 'drainCuts') {
-        sc.addLabel([pWallStart[0] - 2.6, pWallStart[1] + 0.3, pWallStart[2] + 1.0], 'Molded Lip + Black Union Nut (NO Washer!)', '#334155', 'dwv');
+        sc.addLabel([pWallStart[0] - 2.6, pWallStart[1] + 0.4, pWallStart[2] + 1.0], 'Black Union Nut: Molded Lip ONLY (NO Washer, NO Glue!)', '#334155', 'dwv');
       }
 
       // Black Spigot Trap Adapter + Visible Blue Beveled Washer #4 (FLAT LEFT against black nut / TAPER RIGHT into adapter mouth!)
-      sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, -0.05 - 1.50 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.50 - 1.50 * exp)), 1.10, 1.10, 10, MATS.matteBlack, 'dwv');
-      addBevelWasher(V3.add(pAdapterNutFace, V3.mul(armDir, -0.14 - 0.54 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.26 - 0.54 * exp)));
+      sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, -0.05 - 1.10 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.50 - 1.10 * exp)), 1.10, 1.10, 10, MATS.matteBlack, 'dwv');
+      addBevelWasher(V3.add(pAdapterNutFace, V3.mul(armDir, -0.14 - 0.45 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.26 - 0.45 * exp)));
       sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, 0.15)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.55)), 0.99, 0.99, 12, MATS.absHub, 'dwv');
       sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, 0.55)), pAdapterSpigotIn, 0.96, 0.96, 12, MATS.absHub, 'dwv');
       sc.addFrustum(pAdapterHubFace, pAdapterSpigotIn, 1.02, 1.02, 12, MATS.cementOrg, 'dwv');
       if ((exp > 0.20 && activeCam === 'gasketAnim') || activeCam === 'drainCuts') {
         const pW4 = V3.add(pAdapterNutFace, V3.mul(armDir, -0.35 - 0.35 * exp));
-        sc.addLabel([pW4[0] + 3.0, pW4[1] - 1.55, pW4[2] + 0.4], '1 THIN 1-1/2" Blue Washer #4: FLAT LEFT / TAPER RIGHT', '#1d4ed8', 'dwv');
+        sc.addLabel([pW4[0] + 2.2, pW4[1] - 1.65, pW4[2] + 0.4], '1 THIN 1-1/2" Blue Washer (FLAT L / TAPER R, DRY - ZERO Glue)', '#1d4ed8', 'dwv');
+        if (activeCam === 'drainCuts') {
+          sc.addLabel([pAdapterHubFace[0] + 3.4, pAdapterHubFace[1] + 0.85, pAdapterHubFace[2] + 0.4], 'Black ABS -> Black ABS: BLACK ABS Cement ONLY (No Primer!)', '#ea580c', 'dwv');
+        }
       }
 
       if (showCutRings) {
@@ -1906,9 +1903,9 @@
       roTubes:      { target: [-26.2, 24.8, 5.8],  yaw: -0.56, pitch:  0.14, zoom: 1.88, panX:  4, panY: 10, manualZoom: 1.82 },
       faucet:       { target: [-23.5, 44.5, 6.8],  yaw: -0.52, pitch:  0.12, zoom: 2.35, panX:  0, panY:  6, manualZoom: 2.20 },
       kone:         { target: [-23.5, 29.2, 12.2], yaw: -0.34, pitch:  0.08, zoom: 2.55, panX:  0, panY:  8, manualZoom: 2.40 },
-      gasketAnim:   { target: [-23.0, 20.6, 12.2], yaw: -0.26, pitch:  0.06, zoom: 2.15, panX:  0, panY:  6, manualZoom: 2.05 },
-      ptrapJoin:    { target: [-23.0, 17.6, 12.6], yaw: -0.22, pitch:  0.05, zoom: 2.85, panX:  0, panY: 12, manualZoom: 2.65 },
-      drainCuts:    { target: [-20.5, 20.6, 11.4], yaw: -0.58, pitch:  0.14, zoom: 2.08, panX: -6, panY: 12, manualZoom: 1.98 },
+      gasketAnim:   { target: [-23.0, 22.8, 12.2], yaw: -0.26, pitch:  0.06, zoom: 2.05, panX:  0, panY:  4, manualZoom: 1.95 },
+      ptrapJoin:    { target: [-23.0, 21.0, 12.6], yaw: -0.24, pitch:  0.06, zoom: 2.35, panX:  0, panY:  6, manualZoom: 2.25 },
+      drainCuts:    { target: [-20.5, 20.6, 11.4], yaw: -0.58, pitch:  0.14, zoom: 2.05, panX: -6, panY: 10, manualZoom: 1.95 },
       cleanoutBox:  { target: [-37.0, -2.0, 9.5],  yaw: -0.34, pitch:  0.24, zoom: 2.35, panX: 12, panY: -8, manualZoom: 2.20 },
       drawBot:      { target: [-17.9,  4.0, 10.0], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
       drawMid:      { target: [-17.9, 16.5, 10.5], yaw:  0.00, pitch:  1.52, zoom: 1.54, panX: -6, panY: 10, manualZoom: 1.48 },
@@ -1935,7 +1932,7 @@
       roTubes:      new Set(['cold_stop', 'feed_tee', 'ro_in', 'ro_f', 'ro_w', 'ro_partJ', 'airgap', 'ro_gfci', 'ro_body'])
     };
 
-    let activeSubIdx = SUBTASK_MAP['8.1'] ? SUBTASK_MAP['8.1'].idx : 0;
+    let activeSubIdx = SUBTASK_MAP['6.3'] ? SUBTASK_MAP['6.3'].idx : 0;
     let activeStep = SUBTASKS[activeSubIdx].phase;
     let cameraMode = 'auto'; // 'auto' | 'iso' | 'front' | 'left' | 'top' | 'under' (persisted in localStorage)
     let focusMode = 'auto';  // 'auto' | 'whole' | any FOCUS_PRESETS key
@@ -2178,7 +2175,6 @@
     const btnLayers = document.getElementById('btnLayers');
     const layersPopover = document.getElementById('layersPopover');
     const layersCount = document.getElementById('layersCount');
-    const crashPill = document.getElementById('crashPill');
     const btnModeOrbit = document.getElementById('btnModeOrbit');
     const btnModePan = document.getElementById('btnModePan');
     const btnMeasure = document.getElementById('btnMeasure');
@@ -2194,7 +2190,6 @@
     const animPct = document.getElementById('animPct');
     const btnAnimToggleEnd = document.getElementById('btnAnimToggleEnd');
     const btnSlideOut = document.getElementById('btnSlideOut');
-    const btnUncutTest = document.getElementById('btnUncutTest');
 
     let measureMode = false, hoverSnap = null, pendingPointA = null, measurements = [];
 
@@ -2216,13 +2211,11 @@
       const showValveSim = (activeCam === 'valveFerrule');
       const showGasketSim = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || (activeCam === 'drainCuts' && sub.phase === 6));
       const showSlideSim = (sub.sim === 'slide' || cabSlideZ > 0.1 || activeCam === 'iso');
-      const showUncutSim = (showGasketSim || uncutTest);
 
       const hasAnim = showValveSim || showGasketSim;
       dockAnimWrap.classList.toggle('hidden', !hasAnim);
       btnSlideOut.classList.toggle('hidden', !showSlideSim);
-      btnUncutTest.classList.toggle('hidden', !showUncutSim);
-      ctxDock.classList.toggle('hidden', !hasAnim && !showSlideSim && !showUncutSim);
+      ctxDock.classList.toggle('hidden', !hasAnim && !showSlideSim);
 
       if (hasAnim) {
         dockAnimLabel.textContent = showValveSim ? 'Valve Hookup' : 'Gasket Stack';
@@ -2236,9 +2229,6 @@
 
       btnSlideOut.classList.toggle('is-active', cabSlideZ > 0.1);
       btnSlideOut.textContent = cabSlideZ > 0.1 ? 'Slide Back In' : 'Slide Out +14"';
-      btnUncutTest.classList.toggle('is-danger', uncutTest);
-      btnUncutTest.textContent = uncutTest ? 'Restore Trimmed Cuts' : '6" Crash Test';
-      crashPill.classList.toggle('hidden', !uncutTest);
     }
 
     function setAnimProgress(p) {
@@ -2908,16 +2898,6 @@
       } else {
         applyFraming();
       }
-    });
-    btnUncutTest.addEventListener('click', () => {
-      if (animPlaying) toggleAnimPlay(false);
-      uncutTest = !uncutTest;
-      if (uncutTest) {
-        if (activeStep < 6) activeStep = 6;
-        animProgress = 1.0;
-        if (activeCam === 'drawBot' || activeCam === 'drawMid') focusMode = 'drainCuts';
-      }
-      applyFraming();
     });
 
     // Linear Subtask & Viewport Controls
