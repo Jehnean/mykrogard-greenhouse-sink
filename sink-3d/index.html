@@ -1054,11 +1054,11 @@
             why: 'Every beveled blue washer puts its flat face against the screw nut and wedges its tapered cone INTO the fitting socket.'
           },
           {
-            code: '6.3', phase: 6, title: 'Black Union Nut (No Washer), White Arm & ABS Adapter',
+            code: '6.3', phase: 6, title: 'Black HUB Trap Adapter + 2" ABS Stub -> San Tee',
             focus: 'drainCuts', sim: 'gasket', defaultAnim: 1.0,
-            action: '1) Seat white wall bend molded plastic lip directly into the black union nut (NO washer!). 2) Dry-fit black ABS spigot trap adapter onto the straight white arm with black nut + ONE standard THIN 1-1/2" blue washer (FLAT LEFT / TAPER RIGHT), trim arm with fine hacksaw (~3" exposed straight, ~1/8" downhill slope). 3) Glue black ABS spigot adapter into black ABS San Tee side hub using BLACK ABS CEMENT ONLY.',
-            seal: 'Black-to-Black (ABS adapter -> San Tee): BLACK ABS CEMENT ONLY (zero primer!). White-to-Black (white arm -> black adapter): ZERO GLUE (1 thin 1-1/2" blue washer DRY). Middle black union nut: ZERO WASHER, ZERO GLUE.',
-            why: 'White Dearborn pipe is polypropylene (no glue sticks to it), so the black ABS trap adapter creates a mechanical dry slip-joint transition while gluing pure ABS-to-ABS into the San Tee.'
+            action: 'Your black trap adapter is a FEMALE HUB (same wide socket as the San Tee!). 1) Cut ONE short 2" bridge stub of 1-1/2" black ABS pipe and glue it into BOTH the right side of the black trap adapter AND the San Tee side hub with BLACK ABS CEMENT ONLY. 2) Seat the white wall bend molded lip into the black union nut (NO washer). 3) Slide the white arm dry into the threaded left side of the black trap adapter with black nut + 1 THIN 1-1/2" blue washer (FLAT L / TAPER R), trimming the white arm so it stops ~1" inside the adapter (never poking into the San Tee!).',
+            seal: 'Both ends of the 2" black ABS stub (HUB adapter <-> 2" ABS stub <-> San Tee): BLACK ABS CEMENT ONLY (zero primer). White arm -> black trap adapter: ZERO GLUE (1 thin 1-1/2" blue washer DRY). Middle black union nut: ZERO WASHER.',
+            why: 'Female HUB fittings cannot glue directly together - a short 2" piece of 1-1/2" black ABS pipe (1.90" OD) bridges the two hubs while the black trap adapter steps down mechanically to 1.50" OD white tubular pipe.'
           }
         ]
       },
@@ -1834,51 +1834,58 @@
         sc.addLabel([xU, jOuterBotY - 0.5, zUJ + 1.2], 'Dearborn J-Bend (+1-1/4" Clear, Molded Lip = No Washer!)', '#15803d', 'dwv');
       }
 
-      // J. CUT #3: WHITE 90-DEG WALL ARM WITH FACTORY-MOLDED PLASTIC CONE LIP + ~1/8" DOWNHILL SLOPE -> BLACK SPIGOT ADAPTER DIRECT INTO SAN TEE!
+      // J. CUT #3: WHITE 1-1/2" TUBULAR ARM (1.50" OD) -> BLACK FEMALE HUB TRAP ADAPTER -> 2" BLACK ABS BRIDGE STUB (1.90" OD) -> SAN TEE!
       const armSlide = -1.1 * exp;
       const pWallStart = [xU + armDir[0]*armSlide, 20.02 - uncutDrop + dyJbend*0.75, zU + armDir[2]*armSlide];
-      // Molded integrated white beveled plastic lip/cone right on the curved inlet end of the Dearborn wall tube!
-      sc.addFrustum([pWallStart[0], pWallStart[1] + 0.16, pWallStart[2]], [pWallStart[0], pWallStart[1] - 0.16, pWallStart[2]], 1.00, 0.84, 14, MATS.pvcWhite, 'dwv');
-      const pWallTurn  = V3.add([pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]], V3.mul(armDir, 1.45));
-      const pAdapterNutFace  = V3.add(pSanCenter, V3.mul(armDir, -2.90));
-      const pAdapterHubFace  = V3.add(pSanCenter, V3.mul(armDir, -1.75));
-      const pAdapterSpigotIn = V3.add(pSanCenter, V3.mul(armDir, -1.00));
-      const pTubeCutEnd      = V3.add(pAdapterNutFace, V3.mul(armDir, 1.15 + armSlide));
+      sc.addFrustum([pWallStart[0], pWallStart[1] + 0.16, pWallStart[2]], [pWallStart[0], pWallStart[1] - 0.16, pWallStart[2]], 0.96, 0.78, 14, MATS.pvcWhite, 'dwv');
+      const pWallTurn        = V3.add([pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]], V3.mul(armDir, 1.45));
+      const pSanHubFace      = V3.add(pSanCenter, V3.mul(armDir, -1.75));
+      const pStubInSan       = V3.add(pSanCenter, V3.mul(armDir, -1.06));
+      const pAdapterHubFace  = V3.add(pSanCenter, V3.mul(armDir, -2.38)); // 5/8" exposed black ABS bridge stub between the two female hubs!
+      const pStubInAdapter   = V3.add(pSanCenter, V3.mul(armDir, -3.06)); // exact 2.00" total cut length of 1-1/2" black ABS pipe!
+      const pAdapterThreads  = V3.add(pSanCenter, V3.mul(armDir, -3.15));
+      const pAdapterNutFace  = V3.add(pSanCenter, V3.mul(armDir, -3.95));
+      const pTubeCutEnd      = V3.add(pAdapterNutFace, V3.mul(armDir, 1.00 + armSlide)); // White arm stops cleanly INSIDE black adapter (never enters San Tee!)
       const wallCurve = sampleCubic(
         pWallStart,
         [pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]],
         V3.add([pWallStart[0], yArm + dyJbend*0.75, pWallStart[2]], V3.mul(armDir, 0.55)),
         pWallTurn, 8
       );
-      sc.addSweptTube([...wallCurve, pTubeCutEnd], 0.80, 12, MATS.pvcWhite, 'dwv');
+      sc.addSweptTube([...wallCurve, pTubeCutEnd], 0.75, 12, MATS.pvcWhite, 'dwv'); // true 1.50" OD tubular white pipe
       if (activeCam === 'drainCuts') {
-        sc.addLabel([pWallStart[0] - 2.6, pWallStart[1] + 0.4, pWallStart[2] + 1.0], 'Black Union Nut: Molded Lip ONLY (NO Washer, NO Glue!)', '#334155', 'dwv');
+        sc.addLabel([pWallStart[0] - 2.6, pWallStart[1] + 0.4, pWallStart[2] + 1.0], 'Black Union Nut: Molded Lip ONLY (NO Washer!)', '#334155', 'dwv');
       }
 
-      // Black Spigot Trap Adapter + Visible Blue Beveled Washer #4 (FLAT LEFT against black nut / TAPER RIGHT into adapter mouth!)
-      sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, -0.05 - 1.10 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.50 - 1.10 * exp)), 1.10, 1.10, 10, MATS.matteBlack, 'dwv');
-      addBevelWasher(V3.add(pAdapterNutFace, V3.mul(armDir, -0.14 - 0.45 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.26 - 0.45 * exp)));
-      sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, 0.15)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.55)), 0.99, 0.99, 12, MATS.absHub, 'dwv');
-      sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, 0.55)), pAdapterSpigotIn, 0.96, 0.96, 12, MATS.absHub, 'dwv');
-      sc.addFrustum(pAdapterHubFace, pAdapterSpigotIn, 1.02, 1.02, 12, MATS.cementOrg, 'dwv');
+      // 1) Black Slip Nut + Thin 1-1/2" Blue Beveled Washer + Threaded Front of Black HUB Trap Adapter (DRY!)
+      sc.addFrustum(V3.add(pAdapterNutFace, V3.mul(armDir, -0.45 - 1.00 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.08 - 1.00 * exp)), 1.12, 1.12, 10, MATS.matteBlack, 'dwv');
+      addBevelWasher(V3.add(pAdapterNutFace, V3.mul(armDir, -0.20 - 0.40 * exp)), V3.add(pAdapterNutFace, V3.mul(armDir, 0.16 - 0.40 * exp)));
+      sc.addFrustum(pAdapterNutFace, pAdapterThreads, 0.99, 0.99, 12, MATS.absHub, 'dwv'); // threaded front barrel
+      // 2) Wide Female HUB Back End of Black Trap Adapter (matches Charlotte San Tee hub OD!)
+      sc.addFrustum(pAdapterThreads, pAdapterHubFace, 1.14, 1.14, 12, MATS.absHub, 'dwv');
+      // 3) 2" Cut of 1-1/2" Black ABS Pipe Stub (1.90" OD) bridging BOTH female hubs with Black ABS Cement (2 orange rings!)
+      sc.addFrustum(pStubInAdapter, pStubInSan, 0.95, 0.95, 12, MATS.reuseGrn, 'dwv');
+      sc.addFrustum(V3.add(pAdapterHubFace, V3.mul(armDir, -0.10)), V3.add(pAdapterHubFace, V3.mul(armDir, 0.10)), 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
+      sc.addFrustum(V3.add(pSanHubFace, V3.mul(armDir, -0.10)), V3.add(pSanHubFace, V3.mul(armDir, 0.10)), 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
+
       if ((exp > 0.20 && activeCam === 'gasketAnim') || activeCam === 'drainCuts') {
-        const pW4 = V3.add(pAdapterNutFace, V3.mul(armDir, -0.35 - 0.35 * exp));
-        sc.addLabel([pW4[0] + 2.2, pW4[1] - 1.65, pW4[2] + 0.4], '1 THIN 1-1/2" Blue Washer (FLAT L / TAPER R, DRY - ZERO Glue)', '#1d4ed8', 'dwv');
+        const pW4 = V3.add(pAdapterNutFace, V3.mul(armDir, -0.25 - 0.35 * exp));
+        sc.addLabel([pW4[0] + 1.4, pW4[1] - 1.70, pW4[2] + 0.4], '1 THIN 1-1/2" Blue Washer (FLAT L / TAPER R, DRY - ZERO Glue)', '#1d4ed8', 'dwv');
         if (activeCam === 'drainCuts') {
-          sc.addLabel([pAdapterHubFace[0] + 3.4, pAdapterHubFace[1] + 0.85, pAdapterHubFace[2] + 0.4], 'Black ABS -> Black ABS: BLACK ABS Cement ONLY (No Primer!)', '#ea580c', 'dwv');
+          const pMidStub = V3.mul(V3.add(pAdapterHubFace, pSanHubFace), 0.5);
+          sc.addLabel([pMidStub[0] + 3.4, pMidStub[1] + 0.95, pMidStub[2] + 0.4], '2" Black ABS Pipe Stub -> Glue BOTH Hubs w/ BLACK ABS Cement!', '#ea580c', 'dwv');
         }
       }
 
       if (showCutRings) {
-        sc.addFrustum(V3.add(pTubeCutEnd, V3.mul(armDir, -0.04)), V3.add(pTubeCutEnd, V3.mul(armDir, 0.04)), 0.84, 0.84, 12, MATS.cutRing, 'dwv');
+        sc.addFrustum(V3.add(pTubeCutEnd, V3.mul(armDir, -0.04)), V3.add(pTubeCutEnd, V3.mul(armDir, 0.04)), 0.79, 0.79, 12, MATS.cutRing, 'dwv');
       }
       if (showDrainCuts && !uncutTest && activeCam === 'drainCuts') {
-        const gOff = [0, 1.85, 0];
-        sc.addFrustum(V3.add(pAdapterNutFace, gOff), V3.add(V3.add(pAdapterNutFace, gOff), V3.mul(armDir, 2.38)), 0.78, 0.78, 10, MATS.offcutRed, 'dwv');
-        sc.addDim(pWallTurn, pAdapterNutFace, 'CUT #3: 3" Exposed Straight (Trim ~2-3/8" off 8" Arm)', '#dc2626', [0, 2.2, 0.6]);
+        sc.addDim(pWallTurn, pAdapterNutFace, 'CUT #3: Trim White Arm (~1-3/4" Exposed, ~1" Inside Adapter)', '#dc2626', [0, 2.2, 0.6]);
       }
       sc.addSnap(pWallTurn, 'Cut #3 Straight Start (End of Wall Bend)');
-      sc.addSnap(pAdapterNutFace, 'Black Spigot Trap Adapter Nut Face');
+      sc.addSnap(pAdapterNutFace, 'Black HUB Trap Adapter Front Nut Face');
+      sc.addSnap(pAdapterHubFace, 'Black HUB Trap Adapter Rear Socket (Glues to 2" ABS Stub)');
 
       return { airGapPort: [xSink - 2.54, yAgMid, zSink] };
     }
