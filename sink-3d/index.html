@@ -319,7 +319,7 @@
         <button data-v="ptrapJoin" class="vbtn btn-emerald" title="Zoomed close-up specifically on how the 2-1/2 in. Piece B tube + back-to-back white nuts + thin 1-1/2 in. beveled washers connect into the top of the Dearborn P-trap!">Piece B &rarr; P-Trap</button>
         <button data-v="drainCuts" class="vbtn btn-rose" title="Zoomed close-up on Dearborn molded lip, sloped white arm, black spigot adapter, Charlotte San Tee, 4-3/4 in. vent / 29 in. AAV & single straight ABS drop">Arm &rarr; ABS &amp; AAV</button>
         <button data-v="cleanoutBox" class="vbtn btn-amber" title="Close-up of your purchased Sand NDS 107BC 6 in. round flush valve box + upward-facing NIBCO C5814HD112 cleanout outside the left cabinet leg">NDS Cleanout Box</button>
-        <button data-v="roTubes" class="vbtn btn-primary" title="Focus on Waterdrop G2P600 rear ports (IN 3/8, F 1/4, W 1/4 red), Kraus counterweight, and 20 in. stops">RO Tubing + Weight</button>
+        <button data-v="roTubes" class="vbtn btn-primary" title="X-ray step-by-step hookup from Hot/Cold 20 in. shutoffs -> Waterdrop G2P600 (IN, F, W) -> Kraus KFF-1610MB & AirGap ET112 (100% bare & dry!)">Shutoffs &rarr; RO &amp; Sink</button>
         <button data-v="drawBot" class="vbtn btn-rose" title="Top-down Sharpie marking template for 4 in. Bottom Shelf">Draw Bottom</button>
         <button data-v="drawMid" class="vbtn btn-amber" title="Top-down Sharpie marking template for 16.5 in. Middle Shelf">Draw Mid</button>
         <button data-v="supports" class="vbtn btn-emerald" title="Underside view of 5 in. intact bridge, 3-1/8 in. paver block & wall brackets">Supports</button>
@@ -483,6 +483,7 @@
       sinkBowl:   { rgb: [176, 186, 198], spec: 0.52, alpha: 0.40, stroke: 'rgba(71,85,105,0.52)' },
       notchTrim:  { rgb: [245, 158, 11],  spec: 0.25, alpha: 1.0,  stroke: 'rgba(146,64,14,0.75)' },
       roUnit:     { rgb: [244, 247, 251], spec: 0.30, alpha: 0.86, stroke: 'rgba(100,116,139,0.55)' },
+      roGhost:    { rgb: [226, 232, 240], spec: 0.22, alpha: 0.28, stroke: 'rgba(148,163,184,0.55)' },
       roFace:     { rgb: [34, 44, 60],    spec: 0.35, alpha: 0.94, stroke: 'rgba(15,23,42,0.5)' },
       peWhite:    { rgb: [244, 248, 252], spec: 0.28, alpha: 1.0,  stroke: 'rgba(71,85,105,0.55)' },
       pePure:     { rgb: [56, 189, 248],  spec: 0.35, alpha: 1.0,  stroke: 'rgba(3,105,161,0.60)' },
@@ -1060,7 +1061,7 @@
         sc.addSweptTube([[xFaucet, 35.1, zFaucet+0.3], [xFaucet-1.2, 32.6, zFaucet+0.4]], 0.19, 8, MATS.peWhite, 'ro');
         sc.addFrustum([xFaucet-1.2, 32.8, zFaucet+0.4], [xFaucet-1.2, 31.4, zFaucet+0.4], 0.36, 0.28, 10, MATS.qcAdapter, 'ro');
         sc.addSnap([xFaucet-1.2, 31.4, zFaucet+0.4], 'Kraus Part J (3/8"-to-1/4" RO Filter Adapter)');
-        if (activeCam === 'roTubes' || activeCam === 'iso') {
+        if (activeCam === 'iso') {
           sc.addLabel([xFaucet-1.2, 32.4, zFaucet+1.1], 'Kraus Part J (3/8"->1/4" RO QC)', '#0284c7', 'ro');
         }
       }
@@ -1070,7 +1071,7 @@
       sc.addSweptTube(sprayLoop, 0.21, 8, MATS.matteBlack, 'sink');
       sc.addFrustum([xFaucet-1.5, 19.8, 3.85], [xFaucet-1.5, 17.4, 3.85], 0.78, 0.78, 12, MATS.weightBlk, 'sink');
       sc.addSnap([xFaucet-1.5, 18.6, 3.85], 'Kraus Pull-Down Counterweight (Clears Waterdrop & P-Trap!)');
-      if (activeCam === 'roTubes' || activeCam === 'iso') {
+      if (activeCam === 'iso') {
         sc.addLabel([xFaucet-1.5, 18.5, 4.8], 'Kraus Sprayer Weight (Rear Chase)', '#d97706', 'sink');
       }
 
@@ -1090,7 +1091,7 @@
         };
         sc.addSweptTube(makeLoop([xFaucet+0.4, 35.1, zFaucet], [xColdStop, yColdTop, zColdStop], -20.8, 27.6, 2.5, 1.85, 1), 0.22, 8, MATS.braid, 'sink');
         sc.addSweptTube(makeLoop([xFaucet-0.4, 35.1, zFaucet], [xHotStop, yHotTop, zHotStop], -26.2, 26.8, 2.3, 1.80, -1), 0.22, 8, MATS.braid, 'sink');
-        if (activeCam === 'iso' || activeCam === 'roTubes') {
+        if (activeCam === 'iso') {
           sc.addLabel([-20.8, 27.6, 3.3], '26" Braids (1 Gentle 3.7" Loop)', '#0284c7', 'sink');
         }
       }
@@ -1282,7 +1283,7 @@
       sc.addFrustum([xSink - 0.85, yAgMid, zS], [xSink - 1.95, yAgMid, zS], 0.72, 0.64, 12, MATS.airGapWht, 'dwv');
       sc.addFrustum([xSink - 1.95, yAgMid, zS], [xSink - 2.54, yAgMid, zS], 0.34, 0.26, 10, MATS.airGapWin, 'dwv');
       sc.addSnap([xSink - 2.54, yAgMid, zS], 'AirGap ET112-001 Left 1/4" RO Waste Port (3-1/2" W x 4" H Spec)');
-      if (activeCam !== 'supports' && activeCam !== 'drainCuts' && activeCam !== 'cleanoutBox') {
+      if (activeCam !== 'supports' && activeCam !== 'drainCuts' && activeCam !== 'cleanoutBox' && activeCam !== 'roTubes') {
         sc.addLabel([xSink - 3.6, yAgMid + 0.85, zS + 0.5], 'AirGap ET112-001 (4" H x 3-1/2" W, Red Waste IN)', '#2563eb', 'dwv');
       }
 
@@ -1439,7 +1440,7 @@
           buildOpti18Plus(sc);
           buildHydroMasterValve(sc, -13.2, 2.0, true);
           buildHydroMasterValve(sc,  -7.2, 2.0, false);
-          if (activeCam !== 'gasketAnim' && activeCam !== 'faucet' && activeCam !== 'drainCuts') {
+          if (activeCam !== 'gasketAnim' && activeCam !== 'faucet' && activeCam !== 'drainCuts' && activeCam !== 'roTubes') {
             sc.addLabel([-10.2, 34.8, 2.5], 'OPTIMAL OPTI 18+ (Left=HOT, Right=COLD)', '#1e293b', 'heater');
           }
         } else {
@@ -1506,13 +1507,13 @@
         const yFeedSide = yStop + 1.90;
         sc.addFrustum([xColdStop, yStop+1.15, zColdStop], [xColdStop, yStop+2.65, zColdStop], 0.42, 0.42, 6, MATS.chrome, 'ro');
         sc.addFrustum([xColdStop-0.95, yFeedSide, zColdStop], [xColdStop, yFeedSide, zColdStop], 0.30, 0.30, 8, MATS.chrome, 'ro');
-        if (activeCam === 'roTubes' || activeCam === 'iso') {
+        if (activeCam === 'iso') {
           sc.addLabel([xColdStop, yStop+3.2, zColdStop+1.0], 'Waterdrop 3/8" Feed Tee (Cold Stop)', '#0284c7', 'ro');
         }
       }
       if (showRO && activeStep >= 8 && !drawTopMode) {
-        sc.addBox(-33.70, -27.79, 16.5, 30.48, 3.0 + cabSlideZ, 20.33 + cabSlideZ, MATS.roUnit, 'ro');
-        sc.addBox(-33.30, -28.19, 17.0, 29.9, 20.33 + cabSlideZ, 20.58 + cabSlideZ, MATS.roFace, 'ro');
+        sc.addBox(-33.70, -27.79, 16.5, 30.48, 3.0 + cabSlideZ, 20.33 + cabSlideZ, activeCam === 'roTubes' ? MATS.roGhost : MATS.roUnit, 'ro');
+        sc.addBox(-33.30, -28.19, 17.0, 29.9, 20.33 + cabSlideZ, 20.58 + cabSlideZ, activeCam === 'roTubes' ? MATS.roGhost : MATS.roFace, 'ro');
         sc.addBox(-33.0, -29.8, 26.0, 29.5, 0.1, 1.6, MATS.gfciGood, 'ro');
         if (cabSlideZ < 0.1) {
           sc.addBox(-32.4, -30.5, 26.6, 28.4, 1.6, 3.0, MATS.powerCord, 'ro');
@@ -1540,14 +1541,18 @@
         sc.addSnap(pInPort, 'Waterdrop Rear IN Port (Thick 3/8" White Tube)');
         sc.addSnap(pFPort,  'Waterdrop Rear F Port (Thin 1/4" Pure White Tube)');
         sc.addSnap(pWPort,  'Waterdrop Rear W Port (Thin 1/4" RED Waste Tube)');
-        if (activeCam !== 'gasketAnim' && activeCam !== 'faucet' && activeCam !== 'drainCuts') {
+        if (activeCam !== 'gasketAnim' && activeCam !== 'faucet' && activeCam !== 'drainCuts' && activeCam !== 'roTubes') {
           sc.addLabel([-30.8, 24.0, 21.0], 'Waterdrop G2P600 (Slid Back on 9-1/2" Deck!)', '#334155', 'ro');
         }
         if (activeCam === 'roTubes') {
-          sc.addLabel([-28.6, 22.2, 2.8], 'THICK 3/8" White -> IN Port', '#334155', 'ro');
-          sc.addLabel([-28.6, 29.8, 3.4], 'THIN 1/4" White -> F Port -> Kraus Part J', '#0284c7', 'ro');
-          sc.addLabel([-27.3, pAg[1] - 0.8, 9.2], 'THIN 1/4" RED -> W Port -> AirGap ET112', '#dc2626', 'ro');
-          sc.addLabel([-31.4, 30.3, 2.2], 'Relocated 120V GFCI', '#059669', 'ro');
+          // 7 crisp, non-overlapping step-by-step connection callouts (100% BARE & DRY!)
+          sc.addLabel([xHotStop - 0.8, yStop - 1.5, zHotStop + 0.8], '1. HOT Stop -> Hot Braid (BARE!)', '#dc2626', 'ro');
+          sc.addLabel([xColdStop + 3.4, yStop + 2.3, zColdStop + 1.0], '2. COLD Stop -> Feed Tee -> Cold Braid (BARE!)', '#0284c7', 'ro');
+          sc.addLabel([-32.2, 20.8, 2.4], '3. THICK 3/8" WHITE -> IN Port (+Blue Clip)', '#334155', 'ro');
+          sc.addLabel([-24.2, 32.8, 3.2], '4. THIN 1/4" WHITE -> F Port -> Kraus Part J (BARE QC)', '#0369a1', 'ro');
+          sc.addLabel([-24.2, 25.4, 12.2], '5. THIN 1/4" RED -> W Port -> AirGap ET112 (Push 5/8")', '#b91c1c', 'ro');
+          sc.addLabel([xFaucet - 0.5, 17.6, 5.8], '6. Kraus QuickWeight (Rear Chase)', '#d97706', 'ro');
+          sc.addLabel([-32.6, 30.8, 1.8], '7. 120V GFCI (Plug In LAST)', '#059669', 'ro');
         } else if (activeCam === 'gasketAnim') {
           sc.addLabel([pWasteEnd[0] - 1.5, pWasteEnd[1] - 0.7, pWasteEnd[2]], '1/4" RED Waste Tube (Push 5/8" IN)', '#dc2626', 'ro');
         }
@@ -1610,11 +1615,15 @@
     }
 
     function updateAnimCallout() {
-      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || activeCam === 'drainCuts' || activeCam === 'cleanoutBox' || animPlaying || animProgress < 0.99 || uncutTest || cabSlideZ > 0.1);
+      const showBox = (activeCam === 'gasketAnim' || activeCam === 'ptrapJoin' || activeCam === 'drainCuts' || activeCam === 'cleanoutBox' || activeCam === 'roTubes' || animPlaying || animProgress < 0.99 || uncutTest || cabSlideZ > 0.1);
       animCallout.classList.toggle('hidden', !showBox);
       if (!showBox) return;
       if (cabSlideZ > 0.1) {
         animCallout.innerHTML = '<strong style="color:#34d399;">STRAIGHT-OUT DECOUPLE TEST (+14" FORWARD):</strong> Bottom &amp; Middle U-slots slide straight past the 17" ABS pipe; <strong>Opti 18+ &amp; valve handles</strong> clear the 30-3/8" right cut; <strong>FYNDIG bowl (+1-3/8") &amp; top rear rail (+5-3/8")</strong> glide cleanly OVER the 29" AAV &amp; 33-1/2" Opti top! ZERO collisions!';
+        return;
+      }
+      if (activeCam === 'roTubes' && !uncutTest) {
+        animCallout.innerHTML = '<strong style="color:#38bdf8;">SEALING RULE (EVERY JOINT HERE = 100% BARE &amp; DRY - ZERO TAPE, ZERO GOO!):</strong> Remove loose BrassCraft nuts/ferrules from BOTH stops first. Internal rubber gaskets seal the Feed Tee &amp; Kraus braids. Cut PE tubes square, push to hard stop (3/4" for 3/8" IN, 5/8" for 1/4" F &amp; W), snap on blue lock clips, check dry, plug into GFCI, then <strong>flush filtered water 30 min!</strong>';
         return;
       }
       if (uncutTest) {
@@ -1714,7 +1723,7 @@
       if (activeCam === 'ptrapJoin')  return [-23.0, 17.6, 12.6];
       if (activeCam === 'drainCuts')   return [-20.5, 20.6, 11.4];
       if (activeCam === 'cleanoutBox') return [-37.0, -2.0, 9.5];
-      if (activeCam === 'roTubes')     return [-26.5, 24.5, 8.0];
+      if (activeCam === 'roTubes')     return [-26.2, 24.8, 5.8];
       return [-20.8, 21.8, 8.5];
     }
     const LIGHT_DIR = V3.norm([0.35, 0.68, 0.70]);
@@ -1959,7 +1968,7 @@
       if (v === 'ptrapJoin')   { yaw = -0.22; pitch = 0.05; panX = 0; panY = 12; zoom = 2.85; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'PIECE B (2-1/2") -> TOP OF DEARBORN P-TRAP (4 PRE-LOADED RINGS!)'; }
       if (v === 'drainCuts')   { yaw = -0.58; pitch = 0.14; panX = -6; panY = 12; zoom = 2.08; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ARM -> ABS & AAV: MOLDED LIP (NO WASHER) -> BLUE WASHER #4 -> SAN TEE -> 29" AAV'; }
       if (v === 'cleanoutBox') { yaw = -0.34; pitch = 0.24; panX = 12; panY = -10; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SAND NDS 107BC 6" CLEANOUT BOX (4-5/8" LEFT OF CABINET, PLUG UP IN OPEN GRAVEL!)'; }
-      if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (9-1/2" DECK!) + RED PEX @ 26" WALL + RO TUBING'; }
+      if (v === 'roTubes')    { yaw = -0.58; pitch = 0.14; panX = 4; panY = 12; zoom = 1.84; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'SHUTOFFS -> WATERDROP G2P600 (X-RAY) -> KRAUS KFF-1610MB & AIRGAP (100% BARE & DRY!)'; }
       if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.52; panX = -6; panY = 10; zoom = 1.54; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'BOTTOM SHELF CUT ROUTE (STEP 2): START 6-3/8" FROM RIGHT (7-3/8" WALL) -> FOLLOW YELLOW DOTTED LINES!'; }
       if (v === 'drawMid')    { yaw = 0.0;   pitch = 1.52; panX = -6; panY = 10; zoom = 1.54; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'MIDDLE SHELF CUT ROUTE (STEP 3): START 3-1/2" FROM RIGHT (4-1/2" WALL) -> FOLLOW YELLOW DOTTED LINES!'; }
       if (v === 'supports')   { yaw = -0.44; pitch = -0.14; panX = 0; panY = -10; zoom = 1.55; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'FOAMGLAS SUPPORTS: REAR BED + 2 FRONT LEG PADS + 2x 3-1/8" BLOCKS FLANKING ABS U-SLOT'; }
