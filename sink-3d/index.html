@@ -1682,7 +1682,7 @@
       sc.addFrustum([xStack, yCoup + 0.76, zStack], [xStack, yCoup + 0.92, zStack], 1.17, 1.17, 12, MATS.cementOrg, 'dwv');
       sc.addFrustum([xStack, yCoup + 0.1, zStack], [xStack, Math.max(yCoup + 1.2, yDropTop), zStack], 0.95, 0.95, 12, showDrainCuts ? MATS.reuseGrn : MATS.absBlack, 'dwv');
       if (showDrainCuts && !uncutTest && (activeCam === 'drainCuts' || activeStep === 5)) {
-        sc.addDim([xStack+1.4, yDropTop, zStack], [xStack+1.4, yCoup + 0.1, zStack], 'Upper Extension: Measure Live Coupler -> San Tee!', '#059669', [5.0, -0.5, 0]);
+        sc.addDim([xStack+1.4, yDropTop, zStack], [xStack+1.4, yCoup + 0.1, zStack], 'Upper Stub: Measure Live Coupler -> San Tee', '#059669', [6.2, -0.5, 0]);
         sc.addLabel([xStack+4.2, yCoup - 1.2, zStack], '1-1/2" ABS Coupler (Glue Both Ends w/ ABS Cement)', '#334155', 'dwv');
       }
       sc.addSnap([xStack, yCoup, zStack], '1-1/2" ABS Coupler Center');
@@ -1836,7 +1836,7 @@
       if (uncutTest) {
         sc.addLabel([xU, jOuterBotY - 0.8, zUJ + 1.4], 'COLLISION! UNCUT 6" CRASHES THRU 16.5" SHELF!', '#b91c1c', 'dwv');
       } else if (activeCam === 'drainCuts' || activeCam === 'gasketAnim' || activeCam === 'iso') {
-        sc.addLabel([xU, jOuterBotY - 0.5, zUJ + 1.2], 'Dearborn J-Bend (+1-1/4" Clear, Molded Lip = No Washer!)', '#15803d', 'dwv');
+        sc.addLabel([xU - 2.6, jOuterBotY - 0.5, zUJ + 1.2], 'Dearborn J-Bend (+1-1/4" Clear)', '#15803d', 'dwv');
       }
 
       // J. CUT #3: WHITE 1-1/2" TUBULAR ARM (1.50" OD) -> BLACK FEMALE HUB TRAP ADAPTER -> 2" BLACK ABS BRIDGE STUB (1.90" OD) -> SAN TEE!
