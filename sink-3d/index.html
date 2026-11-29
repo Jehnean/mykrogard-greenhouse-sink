@@ -838,7 +838,7 @@
         sc.addLine([xR, yd, zRear], [xR, yd, zFrontEdge], '#38bdf8', 1.6, dashBox);
         // Right-wall source-of-truth gap reference (North wall X=0 -> cabinet right edge X=-1.0")
         sc.addLine([0.0, yd, zRear - 1.5], [0.0, yd, zFrontEdge], '#a855f7', 1.4, [4, 4]);
-        sc.addDim([0.0, yd, zRear], [xR, yd, zRear], '1" Wall', '#c084fc', [1.8, 0, -1.6], dashRef, 1.8);
+        sc.addDim([0.0, yd, zRear + 11.0], [xR, yd, zRear + 11.0], '1" Wall Gap', '#c084fc', [4.2, 0, 0.0], dashRef, 1.8);
 
         // 2. Green dotted intact rear approach edges (Start here from Right Edge -> Cut #1, and finish Left Wing!)
         sc.addDim([xR, yd, zRear], [xCR, yd, zRear], cfg.rWingTxt, '#10b981', [0.6, 0, -1.7], dashCut, 2.4);
