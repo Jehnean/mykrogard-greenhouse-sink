@@ -664,7 +664,7 @@
         title: 'Draw & Cut Bottom Shelf (2 Notches + Hole)',
         cam: 'drawBot',
         seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (zero tape/glue).',
-        cut: 'Notch 1A = 2-5/8" to 12-1/2" L (3-1/4" D) | KEEP 5" BRIDGE (12-1/2" to 17-1/2" L) | Notch 1B = 17-1/2" to 28" L (3-1/4" D) | Cut #2 = 2-1/4" ABS Hole @ 17" Dead Center, 9-1/4" from Rear Edge.',
+        cut: 'Notch 1A = 4-1/2" to 12-1/2" L (8" W x 3-1/4" D) | KEEP 5" BRIDGE (12-1/2" to 17-1/2" L) | Notch 1B = 17-1/2" to 28" L (10-1/2" W x 3-1/4" D) | Cut #2 = 2-1/4" ABS Hole @ 17" Dead Center, 9-1/4" from Rear Edge.',
         text: 'Keeping the 5" center bridge intact preserves its factory downturned steel lip (~52x stiffer than one wide notch, zero metal bending!), and resting it on the 3-1/8" center paver block transfers heavy loads straight to the floor.'
       },
       {
@@ -807,18 +807,20 @@
       if (step >= 3) sc.addBox(xL+legW, xR-legW, 34.4, 35.2, zBack, zBack+0.8, MATS.cabFrame, 'cabinet');
 
       // Bottom Shelf (Y = 3.125" .. 4.0" AFF, FLUSH TO REAR OF L-LEGS @ Z=0.3")
+      // Left intact wing widened to 4-1/2" (0" to 4-1/2" L -> X = -34.875" .. -30.375")! Notch 1A = 4-1/2" .. 12-1/2" (8" W)
+      const x1AL = -30.375; // 4-1/2" intact steel from far-left edge!
       sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, 3.55, zFront-0.14, MATS.cabShelf, 'cabinet');
-      sc.addBox(xL+0.14, -32.25, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
+      sc.addBox(xL+0.14, x1AL, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
       sc.addBox(-22.375, -17.375, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
       sc.addBox(-6.875, xR-0.14, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
 
       const lipMat = showSup ? MATS.lipGood : MATS.cabFrame;
-      sc.addBox(xL+0.14, -32.25, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(xL+0.14, x1AL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
       sc.addBox(-22.375, -17.375, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
       sc.addBox(-6.875, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
       sc.addBox(xL+0.14, xR-0.14, 3.125, 4.0, zFront-0.28, zFront-0.14, MATS.cabFrame, 'cabinet');
 
-      [[-32.25, -22.375], [-17.375, -6.875]].forEach(([a, b]) => {
+      [[x1AL, -22.375], [-17.375, -6.875]].forEach(([a, b]) => {
         sc.addBox(a, b, 3.35, 4.08, 3.43, 3.67, MATS.notchTrim, 'cabinet');
         sc.addBox(a-0.11, a+0.11, 3.35, 4.08, zBack, 3.55, MATS.notchTrim, 'cabinet');
         sc.addBox(b-0.11, b+0.11, 3.35, 4.08, zBack, 3.55, MATS.notchTrim, 'cabinet');
@@ -826,17 +828,17 @@
       sc.addFrustum([xStack, 3.35, zStack], [xStack, 4.08, zStack], 1.25, 1.25, 14, MATS.notchTrim, 'cabinet', false, false);
 
       if (showSharpie) {
-        sc.addBox(-32.25, -22.375, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
+        sc.addBox(x1AL, -22.375, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
         sc.addBox(-17.375, -6.875, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
         sc.addFrustum([xStack, 3.55, zStack], [xStack, 4.06, zStack], 1.125, 1.125, 16, MATS.wasteCut, 'sharpie');
         if (activeCam === 'drawBot' || activeStep === 2) {
           const yd = 4.25;
-          sc.addDim([xL, yd, -1.2], [-32.25, yd, -1.2], '2-5/8"', '#10b981');
-          sc.addDim([-32.25, yd, -1.2], [-22.375, yd, -1.2], '1A: 9-7/8" W', '#ef4444');
+          sc.addDim([xL, yd, -1.2], [x1AL, yd, -1.2], '4-1/2" LEFT', '#10b981');
+          sc.addDim([x1AL, yd, -1.2], [-22.375, yd, -1.2], '1A: 8" W', '#ef4444');
           sc.addDim([-22.375, yd, -1.2], [-17.375, yd, -1.2], 'KEEP 5" BRIDGE', '#10b981');
           sc.addDim([-17.375, yd, -1.2], [-6.875, yd, -1.2], '1B: 10-1/2" W', '#ef4444');
           sc.addDim([-6.875, yd, -1.2], [xR, yd, -1.2], '5-7/8"', '#10b981');
-          sc.addDim([-32.25, yd, zBack], [-32.25, yd, 3.55], '3-1/4" D', '#ef4444', [-2.2, 0, 0]);
+          sc.addDim([x1AL, yd, zBack], [x1AL, yd, 3.55], '3-1/4" DEEP', '#ef4444', [2.6, 0, 2.2]);
           sc.addDim([xL, yd, zStack], [xStack, yd, zStack], '17" Dead Center', '#38bdf8', [0, 0, 2.0]);
           sc.addDim([xStack, yd, zBack], [xStack, yd, zStack], '9-1/4" Rear (9-1/2" Wall)', '#38bdf8', [3.6, 0, 0]);
         }
@@ -1384,7 +1386,8 @@
         // Gently curved 1/2" red hot PEX-A S-bend (R>=4") sweeping inward toward blue cold riser -> passes Cut #3 @ 11-1/2" L!
         sc.addSweptTube(sampleCubic([-27.0, 8.1, 1.0], [-27.0, 12.2, 1.0], [xHotStop, 12.2, 1.0], [xHotStop, yStop-0.5, 1.0], 14), 0.34, 10, MATS.pexRed, 'hotStack');
         buildAngleStop(sc, xHotStop, yStop, zHotStop, true);
-        sc.addSweptTube(sampleCubic([-28.1, 7.0, 1.0], [-30.0, 7.0, 1.0], [-30.4, 5.4, 1.2], [-30.4, -8.0, 1.6], 14), 0.34, 10, MATS.pexRed, 'hotStack');
+        // Red 1/2" hot PEX floor drop snakes cleanly down at X=-29.3" (5-9/16" from Left -> clears widened 4-1/2" left intact wing by +1"!)
+        sc.addSweptTube(sampleCubic([-28.1, 7.0, 1.0], [-29.0, 7.0, 1.0], [-29.3, 5.4, 1.2], [-29.3, -8.0, 1.6], 14), 0.34, 10, MATS.pexRed, 'hotStack');
 
         const coldHosePts = sampleCubic([-7.2, 10.45, 2.0], [-7.2, 5.4, 1.1], [-9.8, 5.2, 1.0], [-15.65, 5.2, 1.0], 22);
         if (!drawTopMode) sc.addCorrugatedHose(coldHosePts, 0.44, 0.56, 'coldStack');
