@@ -661,11 +661,11 @@
       },
       {
         num: 2, id: 'botCut', tag: 'SHARPIE: 4" SHELF', tagStyle: 'background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose);',
-        title: 'Draw & Cut Bottom Shelf (2 Notches + Hole)',
+        title: 'Draw & Cut Bottom Shelf (3 Tight Notches + 2 Bridges)',
         cam: 'drawBot',
         seal: 'Press amber YANRUIPRO EPDM edge trim onto every cut steel edge (zero tape/glue).',
-        cut: 'Notch 1A = 4-1/2" to 12-1/2" L (8" W x 3-1/4" D) | KEEP 5" BRIDGE (12-1/2" to 17-1/2" L) | Notch 1B = 17-1/2" to 28" L (10-1/2" W x 3-1/4" D) | Cut #2 = 2-1/4" ABS Hole @ 17" Dead Center, 9-1/4" from Rear Edge.',
-        text: 'Keeping the 5" center bridge intact preserves its factory downturned steel lip (~52x stiffer than one wide notch, zero metal bending!), and resting it on the 3-1/8" center paver block transfers heavy loads straight to the floor.'
+        cut: '4-1/4" DEEP! Left Wing 0..4-1/2" | 1A (Red PEX): 4-1/2"..7-1/2" (3" W) | BRIDGE #1: 7-1/2"..12-1/4" (4-3/4"!) | 1B (3/4" Cold + Metal PRV): 12-1/4"..17-1/2" (5-1/4" W) | BRIDGE #2: 17-1/2"..19-3/4" (2-1/4"!) | 1C (3 Elec): 19-3/4"..27-1/2" (7-3/4" W) | Right Wing 27-1/2"..33-7/8" (6-3/8"!) | Cut #2 ABS Hole @ 17" Center, 9-1/4" Rear.',
+        text: 'Putting a 90 on the 3/4" cold line at 13-14" L opens up TWO intact steel bridges (4-3/4" + 2-1/4") and keeps 52.8% of the factory rear lip intact! Set 3-1/8" paver/FOAMGLAS blocks under Bridge #1 & Bridge #2.'
       },
       {
         num: 3, id: 'midCut', tag: 'NARROW CUT #3', tagStyle: 'background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);',
@@ -747,8 +747,8 @@
       sc.addFrustum([x, 11.2, z], [x, 10.75, z], 0.70, 0.70, 6, MATS.ss, grp);
       sc.addFrustum([x, 10.75, z], [x, 10.45, z], 0.52, 0.52, 10, MATS.ssDark, grp);
       if (isHot) {
-        const xPrv = x - 2.9;
-        sc.addFrustum([x-0.65, 13.1, z], [x-1.6, 13.1, z], 0.52, 0.52, 10, MATS.tapeBlue, 'prv');
+        const xPrv = -18.5; // Measured solid metal PRV drain @ 18-19" from North Wall (inside Notch 1B!)
+        sc.addFrustum([x-0.65, 13.1, z], [xPrv+0.4, 13.1, z], 0.52, 0.52, 10, MATS.tapeBlue, 'prv');
         sc.addFrustum([xPrv, 14.0, z], [xPrv, 12.3, z], 0.68, 0.68, 12, MATS.brassBright, 'prv');
         sc.addBox(xPrv-1.2, xPrv-0.5, 12.7, 13.8, z-0.12, z+0.12, MATS.chrome, 'prv');
         sc.addFrustum([xPrv, 12.3, z], [xPrv, 11.9, z], 0.52, 0.52, 10, MATS.tapeBlue, 'prv');
@@ -780,10 +780,13 @@
       sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zBack, zBack+pad+0.4, MATS.paverPad, 'support');
       sc.addBox(xL-0.5, xL+pad, -0.35, 0.0, zFront-pad-0.4, zFront+0.5, MATS.paverPad, 'support');
       sc.addBox(xR-pad, xR+0.5, -0.35, 0.0, zFront-pad-0.4, zFront+0.5, MATS.paverPad, 'support');
-      sc.addBox(-22.1, -17.65, 0.0, 3.125, zBack+0.25, 4.6, MATS.centerBlk, 'support');
-      sc.addSnap([-19.875, 3.125, 2.4], 'Center Support Block Top (3-1/8" H under 5" Bridge)');
+      // Two 3-1/8" paver/FOAMGLAS blocks under BOTH intact rear bridges (Bridge #1: 7-1/2"..12-1/4" L, Bridge #2: 17-1/2"..19-3/4" L)
+      sc.addBox(-27.2, -22.8, 0.0, 3.125, zBack+0.25, 4.55, MATS.centerBlk, 'support');
+      sc.addBox(-17.3, -15.2, 0.0, 3.125, zBack+0.25, 4.55, MATS.centerBlk, 'support');
+      sc.addSnap([-25.0, 3.125, 2.4], 'Bridge #1 Support Block Top (3-1/8" H under 4-3/4" Bridge)');
+      sc.addSnap([-16.25, 3.125, 2.4], 'Bridge #2 Support Block Top (3-1/8" H under 2-1/4" Bridge)');
       if (activeCam === 'supports' || activeCam === 'iso') {
-        sc.addLabel([-19.9, 1.55, 5.1], '3-1/8" Paver/FOAMGLAS Center Block', '#059669', 'support');
+        sc.addLabel([-25.0, 1.55, 5.1], '3-1/8" Paver/FOAMGLAS Blocks (Under 2 Bridges)', '#059669', 'support');
       }
       if (step >= 3 && showCabinet) {
         [-31.5, -4.5].forEach(bx => {
@@ -807,40 +810,51 @@
       if (step >= 3) sc.addBox(xL+legW, xR-legW, 34.4, 35.2, zBack, zBack+0.8, MATS.cabFrame, 'cabinet');
 
       // Bottom Shelf (Y = 3.125" .. 4.0" AFF, FLUSH TO REAR OF L-LEGS @ Z=0.3")
-      // Left intact wing widened to 4-1/2" (0" to 4-1/2" L -> X = -34.875" .. -30.375")! Notch 1A = 4-1/2" .. 12-1/2" (8" W)
-      const x1AL = -30.375; // 4-1/2" intact steel from far-left edge!
-      sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, 3.55, zFront-0.14, MATS.cabShelf, 'cabinet');
-      sc.addBox(xL+0.14, x1AL, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
-      sc.addBox(-22.375, -17.375, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
-      sc.addBox(-6.875, xR-0.14, 3.4, 4.0, zBack, 3.55, MATS.cabShelf, 'cabinet');
+      // MEASURED 3-NOTCH / 2-BRIDGE LAYOUT @ 4-1/4" DEEP (zCutBot = 4.55", keeps 52.8% of rear lip intact!):
+      //   Left Wing: 0..4-1/2" (-34.875..-30.375) | 1A Red PEX: 4-1/2"..7-1/2" (3" W) | Bridge #1: 7-1/2"..12-1/4" (4-3/4" W)
+      //   1B Cold+PRV: 12-1/4"..17-1/2" (5-1/4" W) | Bridge #2: 17-1/2"..19-3/4" (2-1/4" W) | 1C 3 Elec: 19-3/4"..27-1/2" (7-3/4" W) | Right Wing: 6-3/8"
+      const zCutBot = zBack + 4.25; // 4-1/4" deep from rear edge (clears below-grade foam bump-out!)
+      const x1AL = -30.375, x1AR = -27.375; // Notch 1A: 4-1/2" .. 7-1/2" L (3" W)
+      const x1BL = -22.625, x1BR = -17.375; // Notch 1B: 12-1/4" .. 17-1/2" L (5-1/4" W)
+      const x1CL = -15.125, x1CR = -7.375;  // Notch 1C: 19-3/4" .. 27-1/2" L (7-3/4" W)
+      sc.addBox(xL+0.14, xR-0.14, 3.4, 4.0, zCutBot, zFront-0.14, MATS.cabShelf, 'cabinet');
+      sc.addBox(xL+0.14, x1AL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet'); // Left Wing (4-1/2")
+      sc.addBox(x1AR, x1BL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');    // Bridge #1 (4-3/4")
+      sc.addBox(x1BR, x1CL, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet');    // Bridge #2 (2-1/4")
+      sc.addBox(x1CR, xR-0.14, 3.4, 4.0, zBack, zCutBot, MATS.cabShelf, 'cabinet'); // Right Wing (6-3/8")
 
       const lipMat = showSup ? MATS.lipGood : MATS.cabFrame;
       sc.addBox(xL+0.14, x1AL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
-      sc.addBox(-22.375, -17.375, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
-      sc.addBox(-6.875, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(x1AR, x1BL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(x1BR, x1CL, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
+      sc.addBox(x1CR, xR-0.14, 3.125, 4.0, zBack, zBack+0.14, lipMat, 'cabinet');
       sc.addBox(xL+0.14, xR-0.14, 3.125, 4.0, zFront-0.28, zFront-0.14, MATS.cabFrame, 'cabinet');
 
-      [[x1AL, -22.375], [-17.375, -6.875]].forEach(([a, b]) => {
-        sc.addBox(a, b, 3.35, 4.08, 3.43, 3.67, MATS.notchTrim, 'cabinet');
-        sc.addBox(a-0.11, a+0.11, 3.35, 4.08, zBack, 3.55, MATS.notchTrim, 'cabinet');
-        sc.addBox(b-0.11, b+0.11, 3.35, 4.08, zBack, 3.55, MATS.notchTrim, 'cabinet');
+      [[x1AL, x1AR], [x1BL, x1BR], [x1CL, x1CR]].forEach(([a, b]) => {
+        sc.addBox(a, b, 3.35, 4.08, zCutBot-0.12, zCutBot+0.12, MATS.notchTrim, 'cabinet');
+        sc.addBox(a-0.11, a+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
+        sc.addBox(b-0.11, b+0.11, 3.35, 4.08, zBack, zCutBot, MATS.notchTrim, 'cabinet');
       });
       sc.addFrustum([xStack, 3.35, zStack], [xStack, 4.08, zStack], 1.25, 1.25, 14, MATS.notchTrim, 'cabinet', false, false);
 
       if (showSharpie) {
-        sc.addBox(x1AL, -22.375, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
-        sc.addBox(-17.375, -6.875, 3.55, 4.04, zBack, 3.45, MATS.wasteCut, 'sharpie');
+        sc.addBox(x1AL, x1AR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
+        sc.addBox(x1BL, x1BR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
+        sc.addBox(x1CL, x1CR, 3.55, 4.04, zBack, zCutBot-0.10, MATS.wasteCut, 'sharpie');
         sc.addFrustum([xStack, 3.55, zStack], [xStack, 4.06, zStack], 1.125, 1.125, 16, MATS.wasteCut, 'sharpie');
         if (activeCam === 'drawBot' || activeStep === 2) {
           const yd = 4.25;
-          sc.addDim([xL, yd, -1.2], [x1AL, yd, -1.2], '4-1/2" LEFT', '#10b981');
-          sc.addDim([x1AL, yd, -1.2], [-22.375, yd, -1.2], '1A: 8" W', '#ef4444');
-          sc.addDim([-22.375, yd, -1.2], [-17.375, yd, -1.2], 'KEEP 5" BRIDGE', '#10b981');
-          sc.addDim([-17.375, yd, -1.2], [-6.875, yd, -1.2], '1B: 10-1/2" W', '#ef4444');
-          sc.addDim([-6.875, yd, -1.2], [xR, yd, -1.2], '5-7/8"', '#10b981');
-          sc.addDim([x1AL, yd, zBack], [x1AL, yd, 3.55], '3-1/4" DEEP', '#ef4444', [2.6, 0, 2.2]);
+          // Staggered 2-tier dims so all 7 widths are 100% crisp with ZERO overlap!
+          sc.addDim([xL, yd, -1.0],   [x1AL, yd, -1.0], '4-1/2" L', '#10b981');
+          sc.addDim([x1AL, yd, -3.0], [x1AR, yd, -3.0], '1A: 3" (Red)', '#ef4444');
+          sc.addDim([x1AR, yd, -1.0], [x1BL, yd, -1.0], 'BRIDGE #1: 4-3/4"', '#10b981');
+          sc.addDim([x1BL, yd, -3.0], [x1BR, yd, -3.0], '1B: 5-1/4" (Cold+PRV)', '#ef4444');
+          sc.addDim([x1BR, yd, -1.0], [x1CL, yd, -1.0], 'BR #2: 2-1/4"', '#10b981');
+          sc.addDim([x1CL, yd, -3.0], [x1CR, yd, -3.0], '1C: 7-3/4" (3 Elec)', '#ef4444');
+          sc.addDim([x1CR, yd, -1.0], [xR, yd, -1.0],   '6-3/8" R', '#10b981');
+          sc.addDim([x1AL, yd, zBack], [x1AL, yd, zCutBot], '4-1/4" DEEP', '#ef4444', [-2.6, 0, 1.2]);
           sc.addDim([xL, yd, zStack], [xStack, yd, zStack], '17" Dead Center', '#38bdf8', [0, 0, 2.0]);
-          sc.addDim([xStack, yd, zBack], [xStack, yd, zStack], '9-1/4" Rear (9-1/2" Wall)', '#38bdf8', [3.6, 0, 0]);
+          sc.addDim([xStack, yd, zBack], [xStack, yd, zStack], '9-1/4" Rear (9-1/2" Wall)', '#38bdf8', [4.2, 0, 0]);
         }
       }
 
@@ -1355,8 +1369,10 @@
         });
       }
 
-      // Temporary 120V conduit
-      sc.addFrustum([-9.2, -10, 1.4], [-9.2, 8.5, 1.4], 0.38, 0.38, 8, MATS.conduit, 'env');
+      // 3 Measured Electrical Conduits (8" to 14-1/2" from North Wall -> X = -8.5", -11.2", -14.0", inside Notch 1C!)
+      [-8.5, -11.2, -14.0].forEach(ex => {
+        sc.addFrustum([ex, -10, 2.4], [ex, 8.5, 2.4], 0.42, 0.42, 8, MATS.conduit, 'env');
+      });
       if (activeStep < 3) {
         sc.addBox(-9.5, -6.2, 4.2, 8.6, 2.2, 4.5, MATS.hazardBox, 'env');
         sc.addLabel([-7.8, 6.4, 5.0], '120V Box (Relocate Wed!)', '#dc2626', 'env');
@@ -1372,7 +1388,8 @@
             sc.addLabel([-10.2, 34.8, 2.5], 'OPTIMAL OPTI 18+ (Left=HOT, Right=COLD)', '#1e293b', 'heater');
           }
         } else {
-          sc.addFrustum([-16.1, 1.0, 2.0], [-16.1, activeCam === 'drawMid' ? 19.0 : 6.8, 2.0], 0.525, 0.525, 12, MATS.ss, 'prv');
+          // Measured Solid Metal PRV Drain Pipe @ 18-19" from North Wall (X = -18.5", inside Notch 1B!)
+          sc.addFrustum([-18.5, 1.0, 2.4], [-18.5, activeCam === 'drawMid' ? 19.0 : 6.8, 2.4], 0.525, 0.525, 12, MATS.ss, 'prv');
         }
       }
 
@@ -1386,8 +1403,8 @@
         // Gently curved 1/2" red hot PEX-A S-bend (R>=4") sweeping inward toward blue cold riser -> passes Cut #3 @ 11-1/2" L!
         sc.addSweptTube(sampleCubic([-27.0, 8.1, 1.0], [-27.0, 12.2, 1.0], [xHotStop, 12.2, 1.0], [xHotStop, yStop-0.5, 1.0], 14), 0.34, 10, MATS.pexRed, 'hotStack');
         buildAngleStop(sc, xHotStop, yStop, zHotStop, true);
-        // Red 1/2" hot PEX floor drop snakes cleanly down at X=-29.3" (5-9/16" from Left -> clears widened 4-1/2" left intact wing by +1"!)
-        sc.addSweptTube(sampleCubic([-28.1, 7.0, 1.0], [-29.0, 7.0, 1.0], [-29.3, 5.4, 1.2], [-29.3, -8.0, 1.6], 14), 0.34, 10, MATS.pexRed, 'hotStack');
+        // Measured 1/2" Red Hot PEX floor drop @ 28-29" from North Wall (X = -28.5" = 6-3/8" from Left, dead inside Notch 1A!)
+        sc.addSweptTube(sampleCubic([-28.1, 7.0, 1.0], [-28.5, 6.8, 1.4], [-28.5, 5.2, 2.2], [-28.5, -8.0, 2.4], 14), 0.34, 10, MATS.pexRed, 'hotStack');
 
         const coldHosePts = sampleCubic([-7.2, 10.45, 2.0], [-7.2, 5.4, 1.1], [-9.8, 5.2, 1.0], [-15.65, 5.2, 1.0], 22);
         if (!drawTopMode) sc.addCorrugatedHose(coldHosePts, 0.44, 0.56, 'coldStack');
@@ -1397,13 +1414,9 @@
         sc.addSweptTube(sampleCubic([-19.85, 6.3, 1.0], [-19.85, 7.4, 2.2], [-19.85, 9.6, 2.0], [xColdStop, yStop-0.5, zColdStop], 14), 0.34, 10, MATS.pexBlue, 'coldStack');
         buildAngleStop(sc, xColdStop, yStop, zColdStop, false);
 
-        const R = 5.50, cxArc = -20.95, cyArc = 5.2 - R, pexArc = [];
-        for (let i = 0; i <= 14; i++) {
-          const th = (Math.PI / 2) + (Math.PI / 2) * (i / 14);
-          pexArc.push([cxArc + R * Math.cos(th), cyArc + R * Math.sin(th), 1.0 + 0.12 * (i / 14)]);
-        }
-        pexArc.push([cxArc - R, -9.0, 1.15]);
-        sc.addSweptTube(pexArc, 0.46, 10, MATS.pexWhite, 'coldStack');
+        // Measured 3/4" Blue Cold PEX drop w/ 90-deg elbow @ 21-22" from North Wall (X = -21.5" = 13-3/8" from Left, dead inside Notch 1B!)
+        sc.addSweptTube([[-20.9, 5.2, 1.2], [-21.5, 5.2, 2.2], [-21.5, -9.0, 2.4]], 0.46, 10, MATS.pexBlue, 'coldStack');
+        sc.addFrustum([-21.5, 4.9, 2.2], [-21.5, 5.5, 2.2], 0.58, 0.58, 10, MATS.brass, 'coldStack'); // 90-deg elbow
       }
 
       // 3. Structural Supports
@@ -1885,9 +1898,9 @@
       if (v === 'drainCuts')   { yaw = -0.58; pitch = 0.14; panX = -6; panY = 12; zoom = 2.08; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'ARM -> ABS & AAV: MOLDED LIP (NO WASHER) -> BLUE WASHER #4 -> SAN TEE -> 29" AAV'; }
       if (v === 'cleanoutBox') { yaw = -0.34; pitch = 0.24; panX = 12; panY = -10; zoom = 2.35; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SAND NDS 107BC 6" CLEANOUT BOX (4-5/8" LEFT OF CABINET, PLUG UP IN OPEN GRAVEL!)'; }
       if (v === 'roTubes')    { yaw = -0.52; pitch = 0.16; panX = 0; panY = 10; zoom = 1.92; statusBadge.className = 'pill pill-cold'; statusBadge.textContent = 'WATERDROP G2P600 (SLID BACK ON 9-1/2" DECK!) + CURVED RED PEX + RO TUBING'; }
-      if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.42; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'SHARPIE TEMPLATE: BOTTOM SHELF (4" AFF) - 2 NOTCHES + 5" BRIDGE'; }
+      if (v === 'drawBot')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 18; zoom = 1.40; statusBadge.className = 'pill pill-hot'; statusBadge.textContent = 'TAPE TEMPLATE: BOTTOM SHELF (4-1/4" DEEP) - 3 TIGHT NOTCHES + 2 INTACT BRIDGES (52.8% KEPT!)'; }
       if (v === 'drawMid')    { yaw = 0.0;   pitch = 1.50; panX = 0; panY = 8; zoom = 1.42; statusBadge.className = 'pill pill-warn'; statusBadge.textContent = 'SHARPIE TEMPLATE: MIDDLE SHELF CUT #3 NARROWED TO 9-1/2"..28-3/4" (FULL RO DECK!)'; }
-      if (v === 'supports')   { yaw = -0.42; pitch = -0.16; panX = 0; panY = -14; zoom = 1.60; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'STRUCTURAL SUPPORTS: 5" INTACT LIP + 3-1/8" PAVER BLOCK + 4 CORNER PADS'; }
+      if (v === 'supports')   { yaw = -0.42; pitch = -0.16; panX = 0; panY = -14; zoom = 1.60; statusBadge.className = 'pill pill-ok'; statusBadge.textContent = 'STRUCTURAL SUPPORTS: 2 INTACT BRIDGES (4-3/4" + 2-1/4") + 3-1/8" PAVER BLOCKS + 4 PADS'; }
       if (v === 'front')      { yaw = 0.0;   pitch = 0.02; panX = 0; panY = 0; zoom = 1.02; }
       if (v === 'side')       { yaw = -1.35; pitch = 0.08; panX = 0; panY = 0; zoom = 1.02; }
       zoomReadout.textContent = `${Math.round(zoom * 100)}%`;
